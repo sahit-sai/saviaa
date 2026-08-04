@@ -3,26 +3,20 @@
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Mobile Nav Toggle
+  // Mobile Nav Toggle (3-lines hamburger menu)
   const mobileNavToggle = document.getElementById('mobile-nav-toggle');
   const navMenu = document.querySelector('.nav-menu');
 
   if (mobileNavToggle && navMenu) {
-    mobileNavToggle.addEventListener('click', () => {
+    mobileNavToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
       navMenu.classList.toggle('active');
-      if (navMenu.classList.contains('active')) {
-        navMenu.style.display = 'flex';
-        navMenu.style.flexDirection = 'column';
-        navMenu.style.position = 'absolute';
-        navMenu.style.top = '100%';
-        navMenu.style.left = '0';
-        navMenu.style.width = '100%';
-        navMenu.style.background = '#FDFBF7';
-        navMenu.style.padding = '2rem';
-        navMenu.style.borderBottom = '1px solid var(--border-light)';
-        navMenu.style.boxShadow = '0 10px 30px rgba(0,0,0,0.1)';
-      } else {
-        navMenu.style.display = '';
+    });
+
+    // Close menu when clicking outside
+    document.addEventListener('click', (e) => {
+      if (navMenu.classList.contains('active') && !navMenu.contains(e.target) && !mobileNavToggle.contains(e.target)) {
+        navMenu.classList.remove('active');
       }
     });
   }
