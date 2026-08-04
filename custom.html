@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bespoke Made-to-Measure Studio | SAVIAA Boutique</title>
+  <meta name="description" content="Design your custom saree blouse or ethnic garment in the SAVIAA Made-to-Measure studio. Select fabrics, necklines, sleeve cuts, and submit custom measurements.">
+  
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/editorial.css">
+
+  <style>
+    .step-indicator-bar {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+    .step-indicator {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+    .step-indicator.active {
+      color: var(--accent-gold);
+      font-weight: 700;
+    }
+    .step-indicator-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid currentColor;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+    }
+    .custom-pane-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: var(--space-xl);
+    }
+    .custom-summary-box {
+      background-color: var(--bg-offwhite);
+      border: 1px solid var(--border-light);
+      padding: 2rem;
+      position: sticky;
+      top: 6rem;
+    }
+    @media (max-width: 992px) {
+      .custom-pane-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header class="header">
+    <div class="container flex-between">
+      <a href="index.html" class="brand-logo">
+        SAVIAA
+        <span>BOUTIQUE</span>
+      </a>
+
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="shop.html" class="nav-link">Collections</a></li>
+          <li><a href="custom.html" class="nav-link active">Bespoke Studio</a></li>
+          <li><a href="bridal.html" class="nav-link">Bridal Couture</a></li>
+          <li><a href="about.html" class="nav-link">Heritage & Craft</a></li>
+          <li><a href="contact.html" class="nav-link">Ateliers</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button id="open-wishlist-btn" class="icon-btn">&hearts; <span class="badge-count wishlist-count">0</span></button>
+        <button id="open-cart-btn" class="icon-btn">
+          <svg width="18" height="20" viewBox="0 0 18 20" fill="none"><path d="M1 5H17V19H1V5Z" stroke="currentColor" stroke-width="1.5"/><path d="M5 7V4C5 2.34315 6.34315 1 8 1H10C11.6569 1 13 2.34315 13 4V7" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span class="badge-count cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="customizer-root" class="section-padding" style="padding-top: 9rem;">
+    <div class="container">
+      <div style="text-align: center; max-width: 750px; margin: 0 auto 3rem;">
+        <span class="subheading">INTERACTIVE FIT STUDIO</span>
+        <h1 style="font-weight: 300;">Craft Your Bespoke Blouse</h1>
+        <p>Follow our 3-step configurator to select your luxury fabric, neckline silhouette, and body measurement profile.</p>
+      </div>
+
+      <!-- Step Indicators -->
+      <div class="step-indicator-bar">
+        <div class="step-indicator active" data-step="1">
+          <span class="step-indicator-num">1</span>
+          <span>Fabric & Craft</span>
+        </div>
+        <div class="step-indicator" data-step="2">
+          <span class="step-indicator-num">2</span>
+          <span>Neckline & Sleeves</span>
+        </div>
+        <div class="step-indicator" data-step="3">
+          <span class="step-indicator-num">3</span>
+          <span>Measurements Profile</span>
+        </div>
+      </div>
+
+      <div class="custom-pane-grid">
+        <!-- Main Form Panes -->
+        <div>
+          <!-- Step 1: Fabric & Craft -->
+          <div class="step-pane" id="step-pane-1">
+            <h3 style="font-family: var(--font-serif); font-size: 1.75rem; margin-bottom: 1rem;">Step 1: Choose Your Foundation Fabric</h3>
+            <p style="font-size: 0.85rem; margin-bottom: 2rem;">Select from our hand-woven silk and velvet base materials.</p>
+
+            <div class="option-grid">
+              <div class="option-card custom-option selected" data-group="fabric" data-name="Pure Raw Silk" data-price="8500">
+                <img src="assets/saviaa_fabric_textures.png" alt="Pure Raw Silk" />
+                <div class="option-card-name">Pure Raw Silk</div>
+                <div style="font-size: 0.7rem; color: var(--accent-gold); margin-top: 0.25rem;">+₹8,500</div>
+              </div>
+
+              <div class="option-card custom-option" data-group="fabric" data-name="Deep Burgundy Velvet" data-price="10500">
+                <img src="assets/saviaa_fabric_textures.png" alt="Royal Velvet" />
+                <div class="option-card-name">Royal Velvet</div>
+                <div style="font-size: 0.7rem; color: var(--accent-gold); margin-top: 0.25rem;">+₹10,500</div>
+              </div>
+
+              <div class="option-card custom-option" data-group="fabric" data-name="Chanderi Tissue Silk" data-price="7500">
+                <img src="assets/saviaa_fabric_textures.png" alt="Chanderi Silk" />
+                <div class="option-card-name">Chanderi Silk</div>
+                <div style="font-size: 0.7rem; color: var(--accent-gold); margin-top: 0.25rem;">+₹7,500</div>
+              </div>
+
+              <div class="option-card custom-option" data-group="fabric" data-name="Banarasi Zari Brocade" data-price="12000">
+                <img src="assets/saviaa_fabric_textures.png" alt="Banarasi Brocade" />
+                <div class="option-card-name">Banarasi Brocade</div>
+                <div style="font-size: 0.7rem; color: var(--accent-gold); margin-top: 0.25rem;">+₹12,000</div>
+              </div>
+            </div>
+
+            <div style="margin-top: 3rem; text-align: right;">
+              <button class="btn-primary btn-next-step">Proceed to Neckline & Sleeves &rarr;</button>
+            </div>
+          </div>
+
+          <!-- Step 2: Necklines & Sleeves -->
+          <div class="step-pane" id="step-pane-2" style="display: none;">
+            <h3 style="font-family: var(--font-serif); font-size: 1.75rem; margin-bottom: 1rem;">Step 2: Neckline Cut & Sleeve Embroidery</h3>
+            
+            <h4 style="font-size: 1.1rem; margin-top: 2rem; margin-bottom: 1rem;">Front & Back Neckline Cut</h4>
+            <div class="option-grid">
+              <div class="option-card custom-option selected" data-group="neckline" data-name="Deep U-Neck Zardozi" data-price="4500">
+                <div class="option-card-name" style="margin-top: 0.5rem;">Deep U-Neck Zardozi</div>
+                <div style="font-size: 0.7rem; color: var(--accent-gold);">+₹4,500</div>
+              </div>
+              <div class="option-card custom-option" data-group="neckline" data-name="Regal Sweetheart Cut" data-price="5000">
+                <div class="option-card-name" style="margin-top: 0.5rem;">Regal Sweetheart Cut</div>
+                <div style="font-size: 0.7rem; color: var(--accent-gold);">+₹5,000</div>
+              </div>
+              <div class="option-card custom-option" data-group="neckline" data-name="High Boat Neck Cutwork" data-price="4000">
+                <div class="option-card-name" style="margin-top: 0.5rem;">High Boat Neck Cutwork</div>
+                <div style="font-size: 0.7rem; color: var(--accent-gold);">+₹4,000</div>
+              </div>
+              <div class="option-card custom-option" data-group="neckline" data-name="Sheer Illusion Back" data-price="6000">
+                <div class="option-card-name" style="margin-top: 0.5rem;">Sheer Illusion Back</div>
+                <div style="font-size: 0.7rem; color: var(--accent-gold);">+₹6,000</div>
+              </div>
+            </div>
+
+            <h4 style="font-size: 1.1rem; margin-top: 2rem; margin-bottom: 1rem;">Sleeve Length & Motif</h4>
+            <div class="option-grid">
+              <div class="option-card custom-option selected" data-group="sleeve" data-name="Elbow-Length Heavy Border" data-price="3000">
+                <div class="option-card-name" style="margin-top: 0.5rem;">Elbow-Length Heavy Border</div>
+                <div style="font-size: 0.7rem; color: var(--accent-gold);">+₹3,000</div>
+              </div>
+              <div class="option-card custom-option" data-group="sleeve" data-name="Full Length Maggam Sleeve" data-price="5500">
+                <div class="option-card-name" style="margin-top: 0.5rem;">Full Length Maggam</div>
+                <div style="font-size: 0.7rem; color: var(--accent-gold);">+₹5,500</div>
+              </div>
+              <div class="option-card custom-option" data-group="sleeve" data-name="Cap Sleeve Zari Motif" data-price="2500">
+                <div class="option-card-name" style="margin-top: 0.5rem;">Cap Sleeve Zari Motif</div>
+                <div style="font-size: 0.7rem; color: var(--accent-gold);">+₹2,500</div>
+              </div>
+            </div>
+
+            <div style="margin-top: 3rem; display: flex; justify-content: space-between;">
+              <button class="btn-secondary btn-prev-step">&larr; Back</button>
+              <button class="btn-primary btn-next-step">Enter Measurements &rarr;</button>
+            </div>
+          </div>
+
+          <!-- Step 3: Measurement Input -->
+          <div class="step-pane" id="step-pane-3" style="display: none;">
+            <div class="flex-between" style="margin-bottom: 1.5rem;">
+              <h3 style="font-family: var(--font-serif); font-size: 1.75rem;">Step 3: Precise Body Measurements</h3>
+              <button id="unit-toggle" class="btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.7rem;">Unit: IN</button>
+            </div>
+
+            <div class="grid grid-2">
+              <div class="form-group">
+                <label class="form-label">Full Bust <span class="unit-label">(in)</span></label>
+                <input type="number" step="0.5" name="bust" class="form-input measurement-input" placeholder="e.g. 36.0" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Underbust / Ribcage <span class="unit-label">(in)</span></label>
+                <input type="number" step="0.5" name="underbust" class="form-input measurement-input" placeholder="e.g. 30.5" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Shoulder Width <span class="unit-label">(in)</span></label>
+                <input type="number" step="0.5" name="shoulder" class="form-input measurement-input" placeholder="e.g. 14.5" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Armhole Circumference <span class="unit-label">(in)</span></label>
+                <input type="number" step="0.5" name="armhole" class="form-input measurement-input" placeholder="e.g. 16.0" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Front Neck Depth <span class="unit-label">(in)</span></label>
+                <input type="number" step="0.5" name="neckDepth" class="form-input measurement-input" placeholder="e.g. 7.5" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Blouse Length <span class="unit-label">(in)</span></label>
+                <input type="number" step="0.5" name="blouseLength" class="form-input measurement-input" placeholder="e.g. 14.0" />
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-top: 1.5rem;">
+              <label class="form-label">Special Customization Request / Fitting Notes</label>
+              <textarea class="form-textarea" rows="3" placeholder="Specify padding preferences, hook closure placement (front/back), or embroidery adjustments..."></textarea>
+            </div>
+
+            <div style="margin-top: 3rem; display: flex; justify-content: space-between;">
+              <button class="btn-secondary btn-prev-step">&larr; Back</button>
+              <button id="submit-custom-order" class="btn-gold">Add Custom Order To Bag &rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Custom Summary Box Sidebar -->
+        <div>
+          <div class="custom-summary-box">
+            <span class="subheading" style="font-size: 0.65rem;">YOUR CUSTOMIZATIONS</span>
+            <h3 style="font-family: var(--font-serif); font-size: 1.5rem; margin-bottom: 1rem;">Bespoke Summary</h3>
+            
+            <div style="font-size: 0.85rem; display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-light); padding-bottom: 1.5rem;">
+              <div>
+                <span style="color: var(--text-light); font-size: 0.75rem; text-transform: uppercase;">Base Tailoring</span>
+                <p style="font-weight: 500;">SAVIAA Atelier Master Craft (₹12,000)</p>
+              </div>
+
+              <div>
+                <span style="color: var(--text-light); font-size: 0.75rem; text-transform: uppercase;">Fabric Chosen</span>
+                <p id="summary-fabric" style="font-weight: 600; color: var(--accent-gold);">Pure Raw Silk</p>
+              </div>
+
+              <div>
+                <span style="color: var(--text-light); font-size: 0.75rem; text-transform: uppercase;">Neckline & Sleeves</span>
+                <p id="summary-style" style="font-weight: 500;">Deep U-Neck Zardozi | Elbow-Length</p>
+              </div>
+
+              <div>
+                <span style="color: var(--text-light); font-size: 0.75rem; text-transform: uppercase;">Measurement Profile</span>
+                <p id="summary-measurements" style="font-weight: 500;">Pending entry</p>
+              </div>
+            </div>
+
+            <div class="flex-between" style="font-size: 1.25rem; font-family: var(--font-serif); font-weight: 600;">
+              <span>Total Investment</span>
+              <span id="custom-total-price" style="color: var(--text-primary);">₹28,000</span>
+            </div>
+            <p style="font-size: 0.7rem; color: var(--text-light); margin-top: 0.5rem; text-align: right;">Includes complimentary anti-tarnish storage box & trial seam margins.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer style="background-color: var(--text-primary); color: var(--text-ivory); padding: 4rem 0 2rem; border-top: 1px solid var(--border-dark);">
+    <div class="container text-center flex-between" style="font-size: 0.75rem; color: var(--text-light);">
+      <p>&copy; 2026 SAVIAA Boutique. Made-to-Measure Bespoke Studio.</p>
+      <a href="index.html" class="link-underline" style="color: var(--accent-gold);">Back to Main Atelier</a>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/store.js"></script>
+  <script src="js/customizer.js"></script>
+  <script src="js/animations.js"></script>
+</body>
+</html>

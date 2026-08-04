@@ -1,7 +1,7 @@
-.DS_Store
-temp_*
+# Node / Python / OS junk
 node_modules/
-dist/
-build/
-*.log
-.gemini/
+__pycache__/
+*.pyc
+.DS_Store
+.vscode/
+.idea/

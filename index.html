@@ -3,141 +3,483 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SAVIAA | Saree Blouse Boutique Visakhapatnam & Pendurthi</title>
-  <meta name="description" content="SAVIAA is Visakhapatnam and Pendurthi's premium saree blouse tailoring boutique. Offering ready-stitched blouses, signature Savia collections, and custom doorstep tailoring.">
-  <link rel="canonical" href="https://saviaa.in/">
-
-  <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/components.css">
-
-  <script type="application/ld+json">
-  [
-    {
-      "@context": "https://schema.org",
-      "@type": "LocalBusiness",
-      "name": "SAVIAA Saree Blouse Boutique",
-      "url": "https://saviaa.in",
-      "telephone": "+917842410691",
-      "priceRange": "₹₹",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Opp. State Bank, Pendurthi Bypass Junction",
-        "addressLocality": "Visakhapatnam",
-        "addressRegion": "Andhra Pradesh",
-        "postalCode": "531173",
-        "addressCountry": "IN"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 17.8094,
-        "longitude": 83.1972
-      },
-      "openingHoursSpecification": {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-        "opens": "10:00",
-        "closes": "20:00"
-      },
-      "sameAs": [
-        "https://www.instagram.com/savia_tailors/",
-        "https://www.youtube.com/@SaviaTailors"
-      ]
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What saree blouse services does SAVIAA offer in Visakhapatnam?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "SAVIAA provides three specialized saree blouse offerings: ready-stitched blouses available for instant purchase, the signature Savia-designed collection, and bespoke custom blouse stitching with doorstep measurement visits across Visakhapatnam and Pendurthi."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How does doorstep blouse measurement work in Vizag and Pendurthi?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Our master tailors visit your home in Visakhapatnam or Pendurthi to take exact body measurements, collect saree fabrics, discuss necklines and embroidery work, and deliver the finished, fitted blouse directly to your doorstep."
-          }
-        }
-      ]
-    }
-  ]
-  </script>
+  <title>SAVIAA Boutique | Luxury Designer Blouses & Made-to-Measure Couture</title>
+  <meta name="description" content="SAVIAA Boutique is a luxury Indian fashion atelier specializing in handcrafted designer blouses, custom Made-to-Measure stitching, and royal bridal couture.">
+  
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/editorial.css">
 </head>
 <body>
 
   <!-- Navigation Header -->
   <header class="header">
-    <div class="container nav">
-      <a href="index.html" class="logo"><span class="logo-text">SAVIAA</span></a>
-      <nav aria-label="Main Navigation">
-        <!-- Injected by main.js -->
+    <div class="container flex-between">
+      <a href="index.html" class="brand-logo">
+        SAVIAA
+        <span>BOUTIQUE</span>
+      </a>
+
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link active">Home</a></li>
+          <li><a href="shop.html" class="nav-link">Shop Collection</a></li>
+          <li><a href="customizer.html" class="nav-link">Customize Blouse</a></li>
+          <li><a href="bridal.html" class="nav-link">Bridal Couture</a></li>
+          <li><a href="atelier.html" class="nav-link">Boutique & Atelier</a></li>
+          <li><a href="appointments.html" class="nav-link">Book Appointment</a></li>
+        </ul>
       </nav>
-      <div class="nav-actions">
-        <a href="book-stitching.html" class="btn btn-primary" style="padding: 0.5rem 1.2rem;">Book Tailor</a>
+
+      <div class="header-actions">
+        <button id="open-wishlist-btn" class="icon-btn" aria-label="Saved Wishlist">&hearts; <span class="badge-count wishlist-count">0</span></button>
+        <button id="open-cart-btn" class="icon-btn" aria-label="Atelier Bag">
+          <svg width="18" height="20" viewBox="0 0 18 20" fill="none"><path d="M1 5H17V19H1V5Z" stroke="currentColor" stroke-width="1.5"/><path d="M5 7V4C5 2.34315 6.34315 1 8 1H10C11.6569 1 13 2.34315 13 4V7" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span class="badge-count cart-count">0</span>
+        </button>
+        <button id="mobile-nav-toggle" class="icon-btn" aria-label="Toggle Menu" style="display: none;">&#9776;</button>
       </div>
     </div>
   </header>
 
-  <main>
-    <!-- 01 · HERO — THE ATELIER INDEX (WITH MEASURING-TAPE MARGIN MOTIF & FRAUNCES + MULISH) -->
-    <section class="section-padding hairline-bottom measuring-tape-margin" style="background-color: var(--paper);">
-      <!-- Measuring Tape Margin Ruler Ticks -->
-      <div class="measuring-tape-ticks"></div>
+  <!-- 1. OPTION 1: FULL-BLEED LUXURY BANNER HERO SECTION -->
+  <section class="hero-fullbleed-banner">
+    <!-- Background Lifestyle Photo -->
+    <div class="hero-fullbleed-bg">
+      <img src="assets/saviaa_hero_editorial.png" alt="SAVIAA Luxury Fashion House Editorial" />
+    </div>
 
-      <div class="container grid-12" style="align-items: center; position: relative;">
-        
-        <!-- COL 1-7: Fraunces Headline & Atelier Metadata -->
-        <div class="col-span-7 animate-on-scroll" style="padding-right: var(--spacing-md); display: flex; flex-direction: column; justify-content: center;">
-          <span class="kicker" style="margin-bottom: 0.75rem; display: block;">01 / SAVIAA BOUTIQUE ATELIER</span>
-          
-          <h1 style="font-size: var(--fs-hero-title); line-height: 1.08; color: var(--ink); margin-bottom: 1.25rem; font-weight: 400;">
-            Every saree deserves a blouse <em class="serif-accent">handcrafted</em> for your body.
-          </h1>
+    <!-- Soft Warm Overlay -->
+    <div class="hero-fullbleed-overlay"></div>
 
-          <p style="font-size: 1.1rem; color: var(--muted); max-width: 52ch; margin-bottom: 2rem; font-weight: 400;">
-            SAVIAA is Visakhapatnam’s dedicated boutique for saree blouses. Discover ready-stitched silk sizes, our signature Savia-designed pattern collection, or schedule a doorstep measurement tailor to your home in Vizag or Pendurthi.
-          </p>
+    <!-- Centered Content Block -->
+    <div class="hero-fullbleed-content fade-up">
+      <div class="hero-fullbleed-tag">NEW DELHI &amp; MUMBAI ATELIERS &bull; MADE-TO-MEASURE</div>
+      
+      <h1 class="hero-fullbleed-title">
+        Handcrafted <em>Zardozi</em> Blouses &amp; Royal Bridal Couture
+      </h1>
 
-          <div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;">
-            <a href="book-stitching.html" class="btn btn-primary">Book Doorstep Fit</a>
-            <a href="ready-made.html" class="btn btn-outline">Explore Ready Collection</a>
-          </div>
+      <p class="hero-fullbleed-subtitle">
+        Elevate your saree ensemble with tailored Mulberry raw silks, hand-stitched bullion zari embroidery, and precision fit custom stitching.
+      </p>
 
-          <div class="tabular-nums" style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line);">
-            VISAKHAPATNAM & PENDURTHI • EST. 2026 • 17.8094° N, 83.1972° E
-          </div>
+      <div class="hero-fullbleed-cta">
+        <a href="shop.html" class="btn-gold">Shop Collection &rarr;</a>
+        <a href="customizer.html" class="btn-primary">Customize Your Blouse</a>
+      </div>
+
+      <div class="hero-feature-bar">
+        <div class="hero-feature-item">
+          <span>&#10003;</span> Made to Measure Precision Fit
+        </div>
+        <div class="hero-feature-item">
+          <span>&#10003;</span> 100% Pure Mulberry Silk &amp; Velvet
+        </div>
+        <div class="hero-feature-item">
+          <span>&#10003;</span> Worldwide Express Box Delivery
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. FEATURED BLOUSES (Bestsellers Grid) -->
+  <section class="section-padding bg-offwhite">
+    <div class="container">
+      <div class="flex-between" style="margin-bottom: 3rem;">
+        <div>
+          <span class="subheading">MOST LOVED CREATIONS</span>
+          <h2>Featured Designer Blouses</h2>
+        </div>
+        <a href="shop.html" class="btn-secondary" style="padding: 0.65rem 1.5rem; font-size: 0.65rem;">View All Bestsellers &rarr;</a>
+      </div>
+
+      <div id="featured-products-grid" class="grid grid-4">
+        <!-- Dynamically rendered via app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. CUSTOMIZE YOUR BLOUSE -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="grid grid-2" style="align-items: center; gap: var(--space-xl);">
+        <div class="img-wrapper fade-up" style="aspect-ratio: 4/5; border: 1px solid var(--border-gold);">
+          <img src="assets/saviaa_artisan_craft.png" alt="Made-to-Measure Customization" />
         </div>
 
-        <!-- COL 8-12: Full-Height Model Photography Frame with Soft Radius & Caption Tab -->
-        <div class="col-span-5 animate-on-scroll" style="padding-left: var(--spacing-sm);">
-          <div class="fashion-image-frame" style="aspect-ratio: 4 / 5; width: 100%; border-radius: var(--radius-md);">
-            <img 
-              src="assets/images/hero_saree_blouse.png" 
-              alt="SAVIAA handcrafted silk saree blouse styling and precision fit" 
-              loading="eager" 
-              width="800" 
-              height="1000">
-            <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 1.25rem; background: linear-gradient(transparent, rgba(38,34,30,0.85)); color: #FFFFFF; border-bottom-left-radius: var(--radius-md); border-bottom-right-radius: var(--radius-md);">
-              <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--brass); font-weight: 500;">SIGNATURE CRAFT</span>
-              <p style="color: #FFFFFF; font-size: 0.95rem; font-family: var(--font-headings); font-weight: 400; margin-top: 0.2rem;">Kanchipuram Raw Silk & Handcrafted Necklines</p>
+        <div class="fade-up">
+          <span class="subheading">MADE-TO-MEASURE FIT STUDIO</span>
+          <h2 style="margin-bottom: 1.5rem;">Customize Your Blouse Down to the Last Stitch</h2>
+          <p style="margin-bottom: 2rem;">Why settle for off-the-rack sizing? In our Made-to-Measure studio, choose your fabric, neckline silhouette, sleeve length, and enter custom measurements.</p>
+
+          <div class="grid grid-2" style="gap: 1.25rem; margin-bottom: 2.5rem; font-size: 0.85rem;">
+            <div style="padding: 1rem; border: 1px solid var(--border-light); background: var(--bg-offwhite);">
+              <h4 style="font-family: var(--font-serif); font-size: 1.1rem; margin-bottom: 0.35rem;">Neck Designs</h4>
+              <p style="font-size: 0.75rem;">Deep U, Sweetheart, Boat Neck, Cutwork, Sheer Back</p>
+            </div>
+            <div style="padding: 1rem; border: 1px solid var(--border-light); background: var(--bg-offwhite);">
+              <h4 style="font-family: var(--font-serif); font-size: 1.1rem; margin-bottom: 0.35rem;">Sleeve Styles</h4>
+              <p style="font-size: 0.75rem;">Elbow length, Cap sleeve, Full Maggam, Sleeveless</p>
+            </div>
+            <div style="padding: 1rem; border: 1px solid var(--border-light); background: var(--bg-offwhite);">
+              <h4 style="font-family: var(--font-serif); font-size: 1.1rem; margin-bottom: 0.35rem;">Pure Fabrics</h4>
+              <p style="font-size: 0.75rem;">Mulberry Raw Silk, Velvet, Chanderi Tissue, Organza</p>
+            </div>
+            <div style="padding: 1rem; border: 1px solid var(--border-light); background: var(--bg-offwhite);">
+              <h4 style="font-family: var(--font-serif); font-size: 1.1rem; margin-bottom: 0.35rem;">Precise Fit</h4>
+              <p style="font-size: 0.75rem;">Bust, Underbust, Shoulder, Armhole (IN / CM)</p>
             </div>
           </div>
+
+          <a href="customizer.html" class="btn-gold">Start Designing &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SAVIAA DESIGNER COLLECTION -->
+  <section class="section-padding bg-offwhite">
+    <div class="container">
+      <div style="text-align: center; max-width: 700px; margin: 0 auto 3.5rem;">
+        <span class="subheading">CURATED ARCHIVES</span>
+        <h2>SAVIAA Designer Collections</h2>
+        <p>Explore thematic collections tailored for grand weddings, festive celebrations, and executive wardrobes.</p>
+      </div>
+
+      <div class="grid grid-4">
+        <div class="product-card fade-up">
+          <div class="product-card-img img-wrapper">
+            <img src="assets/saviaa_bridal_trousseau.png" alt="Bridal Collection" />
+            <span class="product-card-badge">Bridal Vault</span>
+          </div>
+          <div class="product-card-content text-center">
+            <h3 class="product-card-title"><a href="shop.html?cat=bridal">Bridal Collection</a></h3>
+            <p style="font-size: 0.8rem;">Opulent velvet and silk lehengas with heavy Zardozi.</p>
+          </div>
         </div>
 
-      </div>
-    </section>
-  </main>
+        <div class="product-card fade-up">
+          <div class="product-card-img img-wrapper">
+            <img src="assets/saviaa_blouse_collection.png" alt="Festive Edit" />
+            <span class="product-card-badge">Festive Edit</span>
+          </div>
+          <div class="product-card-content text-center">
+            <h3 class="product-card-title"><a href="shop.html?cat=festive">Festive Silk Edit</a></h3>
+            <p style="font-size: 0.8rem;">Kanchipuram & Chanderi silk sarees paired with zari blouses.</p>
+          </div>
+        </div>
 
-  <!-- Global Footer -->
-  <footer class="footer">
-    <!-- Injected by main.js -->
+        <div class="product-card fade-up">
+          <div class="product-card-img img-wrapper">
+            <img src="assets/saviaa_hero_editorial.png" alt="Office Collection" />
+            <span class="product-card-badge">Workwear</span>
+          </div>
+          <div class="product-card-content text-center">
+            <h3 class="product-card-title"><a href="shop.html?cat=office">Office Collection</a></h3>
+            <p style="font-size: 0.8rem;">High-collared structural blouses for executive sarees.</p>
+          </div>
+        </div>
+
+        <div class="product-card fade-up">
+          <div class="product-card-img img-wrapper">
+            <img src="assets/saviaa_fabric_textures.png" alt="Everyday Elegance" />
+            <span class="product-card-badge">Pret</span>
+          </div>
+          <div class="product-card-content text-center">
+            <h3 class="product-card-title"><a href="shop.html?cat=pret">Everyday Elegance</a></h3>
+            <p style="font-size: 0.8rem;">Lightweight organza drapes and soft linen blouses.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SHOP BY CATEGORY -->
+  <section class="section-padding">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: 3.5rem;">
+        <span class="subheading">QUICK DISCOVERY</span>
+        <h2>Shop By Category</h2>
+      </div>
+
+      <div class="grid grid-3" style="gap: 1.5rem;">
+        <a href="shop.html?cat=bridal" class="img-wrapper" style="aspect-ratio: 16/9; position: relative; display: flex; align-items: center; justify-content: center;">
+          <img src="assets/saviaa_bridal_trousseau.png" alt="Bridal Blouses" />
+          <div style="position: absolute; inset: 0; background: rgba(28,27,26,0.35);"></div>
+          <h3 style="position: relative; z-index: 2; color: white; font-size: 1.6rem; letter-spacing: 0.1em;">Bridal Blouses</h3>
+        </a>
+
+        <a href="shop.html?cat=party" class="img-wrapper" style="aspect-ratio: 16/9; position: relative; display: flex; align-items: center; justify-content: center;">
+          <img src="assets/saviaa_blouse_collection.png" alt="Party Wear" />
+          <div style="position: absolute; inset: 0; background: rgba(28,27,26,0.35);"></div>
+          <h3 style="position: relative; z-index: 2; color: white; font-size: 1.6rem; letter-spacing: 0.1em;">Party Wear</h3>
+        </a>
+
+        <a href="shop.html?cat=silk" class="img-wrapper" style="aspect-ratio: 16/9; position: relative; display: flex; align-items: center; justify-content: center;">
+          <img src="assets/saviaa_fabric_textures.png" alt="Silk Blouses" />
+          <div style="position: absolute; inset: 0; background: rgba(28,27,26,0.35);"></div>
+          <h3 style="position: relative; z-index: 2; color: white; font-size: 1.6rem; letter-spacing: 0.1em;">Silk Blouses</h3>
+        </a>
+
+        <a href="shop.html?cat=cotton" class="img-wrapper" style="aspect-ratio: 16/9; position: relative; display: flex; align-items: center; justify-content: center;">
+          <img src="assets/saviaa_artisan_craft.png" alt="Cotton Blouses" />
+          <div style="position: absolute; inset: 0; background: rgba(28,27,26,0.35);"></div>
+          <h3 style="position: relative; z-index: 2; color: white; font-size: 1.6rem; letter-spacing: 0.1em;">Cotton Blouses</h3>
+        </a>
+
+        <a href="shop.html?cat=office" class="img-wrapper" style="aspect-ratio: 16/9; position: relative; display: flex; align-items: center; justify-content: center;">
+          <img src="assets/saviaa_hero_editorial.png" alt="Office Wear" />
+          <div style="position: absolute; inset: 0; background: rgba(28,27,26,0.35);"></div>
+          <h3 style="position: relative; z-index: 2; color: white; font-size: 1.6rem; letter-spacing: 0.1em;">Office Wear</h3>
+        </a>
+
+        <a href="shop.html?cat=sleeveless" class="img-wrapper" style="aspect-ratio: 16/9; position: relative; display: flex; align-items: center; justify-content: center;">
+          <img src="assets/saviaa_blouse_collection.png" alt="Sleeveless" />
+          <div style="position: absolute; inset: 0; background: rgba(28,27,26,0.35);"></div>
+          <h3 style="position: relative; z-index: 2; color: white; font-size: 1.6rem; letter-spacing: 0.1em;">Sleeveless</h3>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. WHY SAVIAA -->
+  <section class="section-padding bg-offwhite">
+    <div class="container">
+      <div style="text-align: center; max-width: 700px; margin: 0 auto 3.5rem;">
+        <span class="subheading">THE SAVIAA PROMISE</span>
+        <h2>Why Choose SAVIAA</h2>
+      </div>
+
+      <div class="grid grid-4" style="gap: 1.5rem; text-align: center;">
+        <div style="padding: 2rem 1.5rem; background: var(--bg-ivory); border: 1px solid var(--border-light);">
+          <div style="font-size: 2rem; color: var(--accent-gold); margin-bottom: 0.75rem;">&#9988;</div>
+          <h4 style="font-family: var(--font-serif); font-size: 1.25rem; margin-bottom: 0.5rem;">Made to Measure</h4>
+          <p style="font-size: 0.8rem;">Precision custom fitting tailored to your exact measurements.</p>
+        </div>
+
+        <div style="padding: 2rem 1.5rem; background: var(--bg-ivory); border: 1px solid var(--border-light);">
+          <div style="font-size: 2rem; color: var(--accent-gold); margin-bottom: 0.75rem;">&#10024;</div>
+          <h4 style="font-family: var(--font-serif); font-size: 1.25rem; margin-bottom: 0.5rem;">Premium Fabrics</h4>
+          <p style="font-size: 0.8rem;">100% handloom mulberry silk, Chanderi tissue, and micro velvet.</p>
+        </div>
+
+        <div style="padding: 2rem 1.5rem; background: var(--bg-ivory); border: 1px solid var(--border-light);">
+          <div style="font-size: 2rem; color: var(--accent-gold); margin-bottom: 0.75rem;">&#9733;</div>
+          <h4 style="font-family: var(--font-serif); font-size: 1.25rem; margin-bottom: 0.5rem;">Expert Tailoring</h4>
+          <p style="font-size: 0.8rem;">Built-in cup lining with 2-inch built-in inner seam margins.</p>
+        </div>
+
+        <div style="padding: 2rem 1.5rem; background: var(--bg-ivory); border: 1px solid var(--border-light);">
+          <div style="font-size: 2rem; color: var(--accent-gold); margin-bottom: 0.75rem;">&#9992;</div>
+          <h4 style="font-family: var(--font-serif); font-size: 1.25rem; margin-bottom: 0.5rem;">Global Express</h4>
+          <p style="font-size: 0.8rem;">Worldwide express delivery in anti-tarnish luxury storage boxes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. VISIT OUR BOUTIQUE -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="grid grid-2" style="gap: var(--space-xl); align-items: center;">
+        <div class="img-wrapper fade-up" style="aspect-ratio: 4/3; border: 1px solid var(--border-light);">
+          <img src="assets/saviaa_atelier_interior.png" alt="SAVIAA Boutique Interior" />
+        </div>
+
+        <div class="fade-up">
+          <span class="subheading">FLAGSHIP ATELIERS</span>
+          <h2 style="margin-bottom: 1.5rem;">Visit Our Boutique Suites</h2>
+          <p style="margin-bottom: 1.5rem;">Experience our tranquil fitting suites in New Delhi and Mumbai. Meet with master stylists and touch pure handloom silk swatches in person.</p>
+          
+          <div style="margin-bottom: 1.5rem; font-size: 0.85rem; border-top: 1px solid var(--border-light); padding-top: 1rem;">
+            <p><strong>New Delhi:</strong> Mehrauli Heritage District, Arch 14 (Mon – Sat: 11am – 7pm)</p>
+            <p style="margin-top: 0.5rem;"><strong>Mumbai:</strong> Kala Ghoda Art Precinct, Forbes St (Tue – Sun: 11am – 8pm)</p>
+          </div>
+
+          <a href="https://maps.google.com" target="_blank" class="btn-primary">Get Directions &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. BOOK AN APPOINTMENT -->
+  <section class="section-padding bg-dark">
+    <div class="container-narrow">
+      <div style="text-align: center; margin-bottom: 3rem;">
+        <span class="subheading" style="color: var(--accent-gold-light);">RESERVE A PRIVATE SESSION</span>
+        <h2 style="color: var(--text-ivory);">Book an Appointment</h2>
+        <p style="color: var(--bg-sand);">Schedule a private session for bridal consultation, in-store measurements, or global virtual styling.</p>
+      </div>
+
+      <form id="appointment-form" style="background-color: #242321; padding: 2.5rem; border: 1px solid var(--border-dark);">
+        <div class="grid grid-2">
+          <div class="form-group">
+            <label class="form-label" style="color: var(--bg-sand);">Full Name</label>
+            <input type="text" name="name" required class="form-input" style="background: #1C1B1A; color: white; border-color: var(--border-dark);" placeholder="Your Name" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" style="color: var(--bg-sand);">WhatsApp Contact</label>
+            <input type="tel" name="phone" required class="form-input" style="background: #1C1B1A; color: white; border-color: var(--border-dark);" placeholder="+91 98765 43210" />
+          </div>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="form-group">
+            <label class="form-label" style="color: var(--bg-sand);">Session Type</label>
+            <select name="service" class="form-select" style="background: #1C1B1A; color: white; border-color: var(--border-dark);">
+              <option value="Bridal Consultation">Bridal Consultation</option>
+              <option value="Measurement Appointment">In-Store Measurement Appointment</option>
+              <option value="Styling Session">Styling Session</option>
+              <option value="Virtual Consultation">Global Virtual HD Consultation</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" style="color: var(--bg-sand);">Preferred Date</label>
+            <input type="date" name="date" required class="form-input" style="background: #1C1B1A; color: white; border-color: var(--border-dark);" />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-gold" style="width: 100%; margin-top: 1rem;">Confirm Private Session Request &rarr;</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 9. CUSTOMER LOVE -->
+  <section class="section-padding bg-offwhite">
+    <div class="container">
+      <div style="text-align: center; max-width: 700px; margin: 0 auto 3.5rem;">
+        <span class="subheading">CLIENT REVIEWS & INSTAGRAM</span>
+        <h2>Customer Love</h2>
+      </div>
+
+      <div class="grid grid-3" style="gap: 2rem; margin-bottom: 4rem;">
+        <div style="padding: 2rem; background: var(--bg-ivory); border: 1px solid var(--border-light);">
+          <div style="color: var(--accent-gold); margin-bottom: 0.75rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p style="font-family: var(--font-serif); font-size: 1.1rem; font-style: italic; margin-bottom: 1rem;">"The Zardozi work on my bridal blouse caught the Lake Como sunset perfectly. Zero fitting adjustments needed."</p>
+          <span style="font-size: 0.75rem; font-weight: 600; text-transform: uppercase;">&mdash; Ananya K., Lake Como Bride</span>
+        </div>
+
+        <div style="padding: 2rem; background: var(--bg-ivory); border: 1px solid var(--border-light);">
+          <div style="color: var(--accent-gold); margin-bottom: 0.75rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p style="font-family: var(--font-serif); font-size: 1.1rem; font-style: italic; margin-bottom: 1rem;">"Submitted measurements online for a custom raw silk blouse. Delivered to London in 10 days in an anti-tarnish box."</p>
+          <span style="font-size: 0.75rem; font-weight: 600; text-transform: uppercase;">&mdash; Rhea M., London</span>
+        </div>
+
+        <div style="padding: 2rem; background: var(--bg-ivory); border: 1px solid var(--border-light);">
+          <div style="color: var(--accent-gold); margin-bottom: 0.75rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p style="font-family: var(--font-serif); font-size: 1.1rem; font-style: italic; margin-bottom: 1rem;">"SAVIAA is the only atelier that understands modern saree draping and structural sweetheart necklines."</p>
+          <span style="font-size: 0.75rem; font-weight: 600; text-transform: uppercase;">&mdash; Priya S., Mumbai</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. LUXURY FOOTER -->
+  <footer style="background-color: var(--text-primary); color: var(--text-ivory); padding: var(--space-xl) 0 var(--space-md); border-top: 1px solid var(--border-dark);">
+    <div class="container">
+      <div class="grid grid-4" style="margin-bottom: 4rem;">
+        <div>
+          <a href="index.html" class="brand-logo" style="color: var(--text-ivory);">
+            SAVIAA
+            <span>BOUTIQUE</span>
+          </a>
+          <p style="color: var(--bg-sand); font-size: 0.85rem; margin-top: 1rem;">Luxury Indian fashion atelier specializing in handcrafted designer blouses, made-to-measure tailoring, and royal bridal couture.</p>
+        </div>
+
+        <div>
+          <h4 style="font-family: var(--font-sans); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--accent-gold); margin-bottom: 1.25rem;">Quick Links</h4>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.85rem; color: var(--bg-sand);">
+            <li><a href="shop.html">Shop Collection</a></li>
+            <li><a href="customizer.html">Customize Your Blouse</a></li>
+            <li><a href="bridal.html">Bridal Suite</a></li>
+            <li><a href="appointments.html">Book Appointment</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 style="font-family: var(--font-sans); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--accent-gold); margin-bottom: 1.25rem;">Flagship Ateliers</h4>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.85rem; color: var(--bg-sand);">
+            <li>New Delhi: Mehrauli District</li>
+            <li>Mumbai: Kala Ghoda Fort</li>
+            <li>WhatsApp Concierge: +91 98765 43210</li>
+            <li>Instagram: @saviaaboutique</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 style="font-family: var(--font-sans); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--accent-gold); margin-bottom: 1.25rem;">Join The Atelier Gazette</h4>
+          <p style="color: var(--bg-sand); font-size: 0.8rem; margin-bottom: 1rem;">Receive private invitations to new bridal collections and trunk shows.</p>
+          <div style="display: flex; border-bottom: 1px solid var(--accent-gold);">
+            <input type="email" placeholder="Your email address" style="background: none; border: none; padding: 0.5rem 0; color: white; width: 100%; font-size: 0.85rem;" />
+            <button style="background: none; border: none; color: var(--accent-gold); cursor: pointer; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.15em;">Join</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex-between" style="padding-top: 2rem; border-top: 1px solid var(--border-dark); font-size: 0.75rem; color: var(--text-light);">
+        <p style="color: var(--text-light);">&copy; 2026 SAVIAA Boutique. All Rights Reserved.</p>
+        <div style="display: flex; gap: 1.5rem;">
+          <a href="#" style="color: var(--text-light);">Privacy Policy</a>
+          <a href="#" style="color: var(--text-light);">Terms of Service</a>
+        </div>
+      </div>
+    </div>
   </footer>
 
-  <script src="assets/js/main.js"></script>
+  <!-- Drawer & Modal Overlays -->
+  <div id="drawer-overlay" class="drawer-overlay"></div>
+
+  <!-- Cart Drawer -->
+  <div id="cart-drawer" class="drawer">
+    <div class="drawer-header">
+      <h3 style="font-family: var(--font-serif); font-size: 1.5rem;">Your Atelier Bag</h3>
+      <button class="close-drawer-btn icon-btn">&times;</button>
+    </div>
+    <div class="drawer-body" id="cart-drawer-items"></div>
+    <div class="drawer-footer">
+      <div class="flex-between" style="margin-bottom: 1rem; font-weight: 600;">
+        <span>Subtotal</span>
+        <span id="cart-drawer-subtotal">₹0</span>
+      </div>
+      <a href="cart.html" class="btn-primary" style="width: 100%; text-align: center;">Proceed to Checkout</a>
+    </div>
+  </div>
+
+  <!-- Wishlist Drawer -->
+  <div id="wishlist-drawer" class="drawer">
+    <div class="drawer-header">
+      <h3 style="font-family: var(--font-serif); font-size: 1.5rem;">Saved Wishlist</h3>
+      <button class="close-drawer-btn icon-btn">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <p style="font-family: var(--font-serif); font-style: italic; text-align: center; padding: 2rem 0;">Saved items will appear here.</p>
+    </div>
+  </div>
+
+  <!-- Quick View Modal -->
+  <div id="modal-overlay" class="drawer-overlay"></div>
+  <div id="quickview-modal" class="drawer" style="right: 50%; transform: translate(50%, -50%) scale(0.9); top: 50%; height: auto; max-height: 90vh; border-radius: 0; max-width: 800px; opacity: 0; pointer-events: none; transition: all 0.3s ease;">
+    <div style="padding: 2rem; position: relative;">
+      <button class="close-modal-btn icon-btn" style="position: absolute; top: 1rem; right: 1rem; font-size: 1.5rem;">&times;</button>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+        <div class="img-wrapper" style="aspect-ratio: 3/4;">
+          <img id="qv-img" src="" alt="Product Quick View" />
+        </div>
+        <div>
+          <span id="qv-category" class="subheading" style="font-size: 0.65rem;"></span>
+          <h2 id="qv-title" style="font-size: 2rem; margin-bottom: 0.5rem;"></h2>
+          <p id="qv-price" style="font-size: 1.25rem; font-weight: 600; color: var(--accent-gold); margin-bottom: 1rem;"></p>
+          <p id="qv-description" style="font-size: 0.85rem; margin-bottom: 1.5rem;"></p>
+          <button id="qv-add-btn" class="btn-primary" style="width: 100%;">Add to Atelier Bag</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/store.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>

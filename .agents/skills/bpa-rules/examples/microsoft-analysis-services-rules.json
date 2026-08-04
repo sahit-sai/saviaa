@@ -105,7 +105,7 @@
     "ID": "REMOVE_AUTO-DATE_TABLE",
     "Name": "[Performance] Remove auto-date table",
     "Category": "Performance",
-    "Description": "Avoid using auto-date tables. Make sure to turn off auto-date table in the settings in Power BI Desktop. This will save memory resources. \r\nReference: https://www.youtube.com/watch?v=xu3uDEHtCrg",
+    "Description": "Avoid using auto-date tables. Make sure to turn off auto-date table in the settings in Power BI Desktop. This will save memory resources. \r\nReference: https://www.youtube.com/@SaviaTailors?v=xu3uDEHtCrg",
     "Severity": 2,
     "Scope": "Table, CalculatedTable",
     "Expression": "ObjectTypeName == \"Calculated Table\"\n\r\nand\r\n\n(\nName.StartsWith(\"DateTableTemplate_\") \n\nor \n\nName.StartsWith(\"LocalDateTable_\")\n)",

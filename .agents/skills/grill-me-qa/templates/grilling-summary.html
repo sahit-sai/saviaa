@@ -290,8 +290,1001 @@
     ::-webkit-scrollbar-thumb { background: var(--border-accent); border-radius: 3px; }
     ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
   </style>
+
+<style id="smaller-top-announcement-bar-font-css">
+/* Decreased Top Announcement Bar Font Size (9.5px) */
+.saviaa-top-announcement-bar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  width: 100% !important;
+  height: 28px !important;
+  margin: 0 !important;
+  padding: 0 16px !important;
+  box-sizing: border-box !important;
+  background-color: #141210 !important;
+  color: #FFFFFF !important;
+  font-family: Montserrat, -apple-system, sans-serif !important;
+  font-size: 9.5px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.15em !important;
+  text-transform: uppercase !important;
+  position: relative !important;
+  z-index: 10001 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.saviaa-top-announcement-bar span {
+  font-size: 9.5px !important;
+  color: #FFFFFF !important;
+}
+</style>
+
+
+
+<style id="master-responsive-alignment-css">
+/* --- 1. DESKTOP VIEWPORT (>= 991px) --- */
+@media screen and (min-width: 991px) {
+  .saviaa-mobile-hamburger-btn {
+    display: none !important;
+  }
+  .saviaa-nav-menu-wrap {
+    display: flex !important;
+  }
+  .saviaa-header-container {
+    padding: 0 36px !important;
+    height: 64px !important;
+  }
+  .saviaa-logo-link {
+    margin-left: 24px !important;
+  }
+  img.saviaa-logo-img {
+    height: 38px !important;
+    max-height: 42px !important;
+    width: auto !important;
+  }
+}
+
+/* --- 2. TABLET VIEWPORT (577px - 990px) --- */
+@media screen and (min-width: 577px) and (max-width: 990px) {
+  .saviaa-top-announcement-bar {
+    font-size: 8.5px !important;
+    letter-spacing: 0.12em !important;
+    padding: 6px 12px !important;
+    height: 28px !important;
+  }
+  .saviaa-header-container {
+    padding: 0 24px !important;
+    height: 58px !important;
+  }
+  .saviaa-nav-menu-wrap {
+    display: none !important;
+  }
+  .saviaa-mobile-hamburger-btn {
+    display: flex !important;
+  }
+  .saviaa-logo-link {
+    margin-left: 0 !important;
+  }
+  img.saviaa-logo-img {
+    height: 34px !important;
+    max-height: 38px !important;
+    width: auto !important;
+  }
+  .saviaa-actions-wrap {
+    gap: 16px !important;
+  }
+}
+
+/* --- 3. MOBILE VIEWPORT (< 576px) --- */
+@media screen and (max-width: 576px) {
+  .saviaa-top-announcement-bar {
+    font-size: 8px !important;
+    letter-spacing: 0.1em !important;
+    padding: 4px 8px !important;
+    height: 26px !important;
+  }
+  .saviaa-header-container {
+    padding: 0 16px !important;
+    height: 54px !important;
+  }
+  .saviaa-nav-menu-wrap {
+    display: none !important;
+  }
+  .saviaa-mobile-hamburger-btn {
+    display: flex !important;
+  }
+  .saviaa-logo-link {
+    margin-left: 0 !important;
+  }
+  img.saviaa-logo-img {
+    height: 30px !important;
+    max-height: 34px !important;
+    width: auto !important;
+  }
+  .saviaa-actions-wrap {
+    gap: 12px !important;
+  }
+}
+</style>
+<style id="saviaa-single-clean-header-css">
+:root {
+  --font-body-family: Montserrat, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-heading-family: Montserrat, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body, button, input, select, textarea {
+  font-family: Montserrat, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+}
+
+/* Floating Initial Header Position (top: 31px right below 1st announcement bar) */
+header.saviaa-main-header,
+.saviaa-main-header {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: absolute !important;
+  top: 31px !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  z-index: 10000 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease !important;
+  border-bottom: 1px solid transparent !important;
+  box-sizing: border-box !important;
+}
+
+.saviaa-header-container {
+  max-width: 1600px !important;
+  margin: 0 auto !important;
+  padding: 0 40px !important;
+  height: 66px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  box-sizing: border-box !important;
+}
+
+/* Logo Sizing */
+.saviaa-logo-link {
+  display: flex !important;
+  align-items: center !important;
+  text-decoration: none !important;
+  flex-shrink: 0 !important;
+}
+
+.saviaa-logo-img {
+  height: 36px !important;
+  max-height: 38px !important;
+  width: auto !important;
+  object-fit: contain !important;
+}
+
+.saviaa-main-header:not(.is-scrolled) .saviaa-logo-white {
+  display: block !important;
+}
+.saviaa-main-header:not(.is-scrolled) .saviaa-logo-black {
+  display: none !important;
+}
+
+.saviaa-main-header.is-scrolled .saviaa-logo-white {
+  display: none !important;
+}
+.saviaa-main-header.is-scrolled .saviaa-logo-black {
+  display: block !important;
+}
+
+/* Centered Menu Navigation */
+.saviaa-nav-menu-wrap {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-grow: 1 !important;
+  margin: 0 20px !important;
+}
+
+.saviaa-nav-list {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 28px !important;
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.saviaa-nav-item {
+  list-style: none !important;
+  position: relative !important;
+  display: inline-block !important;
+}
+
+.saviaa-nav-link {
+  font-family: Montserrat, -apple-system, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.18em !important;
+  color: #FFFFFF !important;
+  text-decoration: none !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  white-space: nowrap !important;
+  padding: 12px 0 !important;
+  transition: color 0.3s ease !important;
+  cursor: pointer !important;
+}
+
+.saviaa-nav-link svg {
+  stroke: #FFFFFF !important;
+  fill: none !important;
+  transition: stroke 0.3s ease !important;
+}
+
+.saviaa-actions-wrap {
+  display: flex !important;
+  align-items: center !important;
+  gap: 20px !important;
+  flex-shrink: 0 !important;
+}
+
+.saviaa-action-btn {
+  background: none !important;
+  border: none !important;
+  cursor: pointer !important;
+  padding: 4px !important;
+  color: #FFFFFF !important;
+  display: flex !important;
+  align-items: center !important;
+  text-decoration: none !important;
+  transition: color 0.3s ease !important;
+}
+
+.saviaa-action-btn svg {
+  stroke: #FFFFFF !important;
+  fill: none !important;
+  transition: stroke 0.3s ease !important;
+}
+
+/* Submenu Dropdowns */
+.saviaa-nav-item:hover .saviaa-submenu {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translateY(0) !important;
+  pointer-events: auto !important;
+}
+
+.saviaa-submenu {
+  position: absolute !important;
+  top: 100% !important;
+  left: 0 !important;
+  background: #FFFFFF !important;
+  min-width: 210px !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12) !important;
+  border: 1px solid #EAE6DF !important;
+  padding: 12px 0 !important;
+  list-style: none !important;
+  margin: 0 !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transform: translateY(8px) !important;
+  transition: all 0.25s ease !important;
+  z-index: 10005 !important;
+  pointer-events: none !important;
+}
+
+.saviaa-submenu li {
+  list-style: none !important;
+}
+
+.saviaa-submenu a {
+  display: block !important;
+  padding: 9px 24px !important;
+  font-family: Montserrat, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  color: #1A1816 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.12em !important;
+  text-decoration: none !important;
+  transition: background 0.2s ease, color 0.2s ease !important;
+}
+
+.saviaa-submenu a:hover {
+  background: #FAF7F2 !important;
+  color: #000000 !important;
+}
+
+/* Scrolled Sticky State (> 40px) */
+.saviaa-main-header.is-scrolled {
+  position: fixed !important;
+  top: 0 !important;
+  background-color: #FFFFFF !important;
+  background: #FFFFFF !important;
+  border-bottom: 1px solid #EAE6DF !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08) !important;
+}
+
+.saviaa-main-header.is-scrolled .saviaa-nav-link {
+  color: #1A1816 !important;
+}
+.saviaa-main-header.is-scrolled .saviaa-nav-link svg {
+  stroke: #1A1816 !important;
+}
+.saviaa-main-header.is-scrolled .saviaa-action-btn {
+  color: #1A1816 !important;
+}
+.saviaa-main-header.is-scrolled .saviaa-action-btn svg {
+  stroke: #1A1816 !important;
+}
+</style>
+<style id="smaller-top-announcement-bar-font-css">
+/* Decreased Top Announcement Bar Font Size (9.5px) */
+.saviaa-top-announcement-bar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  width: 100% !important;
+  height: 28px !important;
+  margin: 0 !important;
+  padding: 0 16px !important;
+  box-sizing: border-box !important;
+  background-color: #141210 !important;
+  color: #FFFFFF !important;
+  font-family: Montserrat, -apple-system, sans-serif !important;
+  font-size: 9.5px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.15em !important;
+  text-transform: uppercase !important;
+  position: relative !important;
+  z-index: 10001 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.saviaa-top-announcement-bar span {
+  font-size: 9.5px !important;
+  color: #FFFFFF !important;
+}
+</style>
+<style id="saviaa-logo-right-shift-css">
+/* Shift SAVIAA Logo Slightly to the Right */
+.saviaa-logo-link {
+  margin-left: 24px !important;
+  display: flex !important;
+  align-items: center !important;
+  text-decoration: none !important;
+  flex-shrink: 0 !important;
+}
+
+img.saviaa-logo-img,
+.saviaa-logo-white,
+.saviaa-logo-black {
+  height: 11px !important;
+  max-height: 12px !important;
+  width: auto !important;
+  object-fit: contain !important;
+}
+
+.saviaa-header-container {
+  height: 50px !important;
+  min-height: 50px !important;
+  padding: 0 36px !important;
+}
+</style>
+<style id="saviaa-responsive-mobile-tablet-css">
+/* --- TABLET & MOBILE RESPONSIVE STYLES (screen width < 990px) --- */
+@media screen and (max-width: 990px) {
+  /* Announcement Bar Mobile Optimization */
+  .saviaa-top-announcement-bar {
+    font-size: 8.5px !important;
+    letter-spacing: 0.1em !important;
+    padding: 0 10px !important;
+    height: auto !important;
+    min-height: 28px !important;
+    line-height: 1.3 !important;
+    word-break: break-word !important;
+  }
+
+  /* Header Container Tablet Optimization */
+  .saviaa-header-container {
+    padding: 0 20px !important;
+    height: 54px !important;
+  }
+
+  .saviaa-logo-link {
+    margin-left: 0 !important;
+  }
+
+  .saviaa-nav-list {
+    gap: 16px !important;
+  }
+
+  .saviaa-nav-link {
+    font-size: 9.5px !important;
+    letter-spacing: 0.12em !important;
+  }
+}
+
+/* --- MOBILE SPECIFIC STYLES (screen width < 768px) --- */
+@media screen and (max-width: 768px) {
+  /* Announcement Bar Small Screen */
+  .saviaa-top-announcement-bar {
+    font-size: 8px !important;
+    letter-spacing: 0.08em !important;
+    padding: 4px 8px !important;
+  }
+
+  header.saviaa-main-header,
+  .saviaa-main-header {
+    top: 28px !important;
+  }
+
+  .saviaa-header-container {
+    padding: 0 16px !important;
+    height: 50px !important;
+  }
+
+  /* Hide Horizontal Nav Items on Small Mobile to prevent overflow, keep Hamburger Drawer */
+  .saviaa-nav-menu-wrap {
+    display: none !important;
+  }
+
+  /* Mobile Hamburger Icon Toggle */
+  .saviaa-mobile-hamburger-btn {
+    display: flex !important;
+    align-items: center !important;
+    background: none !important;
+    border: none !important;
+    color: #FFFFFF !important;
+    cursor: pointer !important;
+    padding: 4px !important;
+    margin-right: 8px !important;
+  }
+
+  .saviaa-main-header.is-scrolled .saviaa-mobile-hamburger-btn {
+    color: #1A1816 !important;
+  }
+
+  .saviaa-logo-img {
+    height: 16px !important;
+    max-height: 18px !important;
+  }
+
+  .saviaa-actions-wrap {
+    gap: 12px !important;
+  }
+}
+
+/* --- DESKTOP DISPLAY (screen width >= 769px) --- */
+@media screen and (min-width: 769px) {
+  .saviaa-mobile-hamburger-btn {
+    display: none !important;
+  }
+}
+</style>
+<style id="saviaa-luxury-mobile-drawer-css">
+/* --- LUXURY MOBILE & TABLET SLIDE-OUT DRAWER --- */
+.saviaa-mobile-drawer-overlay {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background: rgba(0, 0, 0, 0.6) !important;
+  backdrop-filter: blur(4px) !important;
+  z-index: 9999999 !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transition: opacity 0.3s ease, visibility 0.3s ease !important;
+}
+
+.saviaa-mobile-drawer-overlay.is-active {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.saviaa-mobile-drawer {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 82% !important;
+  max-width: 380px !important;
+  height: 100vh !important;
+  background: #FFFFFF !important;
+  z-index: 10000000 !important;
+  transform: translateX(-100%) !important;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  box-shadow: 10px 0 40px rgba(0, 0, 0, 0.15) !important;
+  overflow-y: auto !important;
+}
+
+.saviaa-mobile-drawer-overlay.is-active .saviaa-mobile-drawer {
+  transform: translateX(0) !important;
+}
+
+.saviaa-drawer-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 18px 24px !important;
+  border-bottom: 1px solid #F0ECE1 !important;
+}
+
+.saviaa-drawer-title {
+  font-family: Montserrat, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.22em !important;
+  color: #1A1816 !important;
+  text-transform: uppercase !important;
+}
+
+.saviaa-drawer-close-btn {
+  background: none !important;
+  border: none !important;
+  font-size: 22px !important;
+  color: #1A1816 !important;
+  cursor: pointer !important;
+  padding: 4px 8px !important;
+}
+
+.saviaa-drawer-search {
+  padding: 16px 24px 8px 24px !important;
+}
+
+.saviaa-drawer-search-input {
+  width: 100% !important;
+  padding: 10px 14px !important;
+  font-family: Montserrat, sans-serif !important;
+  font-size: 11px !important;
+  border: 1px solid #EAE6DF !important;
+  border-radius: 4px !important;
+  outline: none !important;
+  box-sizing: border-box !important;
+}
+
+.saviaa-drawer-menu {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 12px 0 !important;
+  flex-grow: 1 !important;
+}
+
+.saviaa-drawer-item {
+  border-bottom: 1px solid #F8F5EE !important;
+}
+
+.saviaa-drawer-link {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 14px 24px !important;
+  font-family: Montserrat, sans-serif !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.16em !important;
+  color: #1A1816 !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+}
+
+.saviaa-drawer-accordion-btn {
+  background: none !important;
+  border: none !important;
+  font-size: 14px !important;
+  color: #1A1816 !important;
+  cursor: pointer !important;
+}
+
+.saviaa-drawer-submenu {
+  display: none !important;
+  background: #FAF8F5 !important;
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 8px 0 8px 36px !important;
+}
+
+.saviaa-drawer-item.is-open .saviaa-drawer-submenu {
+  display: block !important;
+}
+
+.saviaa-drawer-submenu a {
+  display: block !important;
+  padding: 8px 0 !important;
+  font-family: Montserrat, sans-serif !important;
+  font-size: 11px !important;
+  color: #555555 !important;
+  text-decoration: none !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.12em !important;
+}
+
+.saviaa-drawer-footer {
+  padding: 24px !important;
+  background: #FAF8F5 !important;
+  border-top: 1px solid #F0ECE1 !important;
+}
+
+.saviaa-drawer-footer-link {
+  display: block !important;
+  font-family: Montserrat, sans-serif !important;
+  font-size: 11px !important;
+  color: #1A1816 !important;
+  text-decoration: none !important;
+  margin-bottom: 8px !important;
+  letter-spacing: 0.08em !important;
+}
+
+/* --- TABLET & MOBILE NAVBAR BREAKPOINTS --- */
+@media screen and (max-width: 990px) {
+  .saviaa-top-announcement-bar {
+    font-size: 8.5px !important;
+    letter-spacing: 0.1em !important;
+    padding: 0 10px !important;
+    height: 28px !important;
+  }
+
+  .saviaa-header-container {
+    padding: 0 20px !important;
+    height: 54px !important;
+  }
+
+  /* Center Logo on Tablet & Mobile */
+  .saviaa-nav-menu-wrap {
+    display: none !important;
+  }
+
+  .saviaa-mobile-hamburger-btn {
+    display: flex !important;
+    align-items: center !important;
+    background: none !important;
+    border: none !important;
+    color: #FFFFFF !important;
+    cursor: pointer !important;
+    padding: 6px !important;
+  }
+
+  .saviaa-main-header.is-scrolled .saviaa-mobile-hamburger-btn {
+    color: #1A1816 !important;
+  }
+
+  .saviaa-logo-link {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  .saviaa-logo-img {
+    height: 22px !important;
+    max-height: 24px !important;
+  }
+
+  .saviaa-actions-wrap {
+    gap: 14px !important;
+  }
+}
+</style>
+<style id="master-responsive-alignment-css">
+/* --- 1. DESKTOP VIEWPORT (>= 991px) --- */
+@media screen and (min-width: 991px) {
+  .saviaa-mobile-hamburger-btn {
+    display: none !important;
+  }
+  .saviaa-nav-menu-wrap {
+    display: flex !important;
+  }
+  .saviaa-header-container {
+    padding: 0 36px !important;
+    height: 64px !important;
+  }
+  .saviaa-logo-link {
+    margin-left: 24px !important;
+  }
+  img.saviaa-logo-img {
+    height: 38px !important;
+    max-height: 42px !important;
+    width: auto !important;
+  }
+}
+
+/* --- 2. TABLET VIEWPORT (577px - 990px) --- */
+@media screen and (min-width: 577px) and (max-width: 990px) {
+  .saviaa-top-announcement-bar {
+    font-size: 8.5px !important;
+    letter-spacing: 0.12em !important;
+    padding: 6px 12px !important;
+    height: 28px !important;
+  }
+  .saviaa-header-container {
+    padding: 0 24px !important;
+    height: 58px !important;
+  }
+  .saviaa-nav-menu-wrap {
+    display: none !important;
+  }
+  .saviaa-mobile-hamburger-btn {
+    display: flex !important;
+  }
+  .saviaa-logo-link {
+    margin-left: 0 !important;
+  }
+  img.saviaa-logo-img {
+    height: 34px !important;
+    max-height: 38px !important;
+    width: auto !important;
+  }
+  .saviaa-actions-wrap {
+    gap: 16px !important;
+  }
+}
+
+/* --- 3. MOBILE VIEWPORT (< 576px) --- */
+@media screen and (max-width: 576px) {
+  .saviaa-top-announcement-bar {
+    font-size: 8px !important;
+    letter-spacing: 0.1em !important;
+    padding: 4px 8px !important;
+    height: 26px !important;
+  }
+  .saviaa-header-container {
+    padding: 0 16px !important;
+    height: 54px !important;
+  }
+  .saviaa-nav-menu-wrap {
+    display: none !important;
+  }
+  .saviaa-mobile-hamburger-btn {
+    display: flex !important;
+  }
+  .saviaa-logo-link {
+    margin-left: 0 !important;
+  }
+  img.saviaa-logo-img {
+    height: 30px !important;
+    max-height: 34px !important;
+    width: auto !important;
+  }
+  .saviaa-actions-wrap {
+    gap: 12px !important;
+  }
+}
+</style>
+
+<style id="saviaa-svg-icon-restrain-css">
+/* Prevent Giant Expanded SVG Icons Across All Templates */
+svg.icon,
+.icon,
+svg.icon-filter-slider,
+.icon-filter-slider,
+svg.icon-filter,
+.facet-checkbox svg,
+.facets svg {
+  width: 18px !important;
+  height: 18px !important;
+  max-width: 20px !important;
+  max-height: 20px !important;
+  display: inline-block !important;
+  vertical-align: middle !important;
+  object-fit: contain !important;
+}
+</style>
+
+
+<style id="saviaa-unified-master-header-css">
+/* Master SAVIAA Top Announcement Bar */
+.saviaa-top-announcement-bar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 28px !important;
+  background-color: #1A1816 !important;
+  color: #FFFFFF !important;
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 9.5px !important;
+  letter-spacing: 0.15em !important;
+  text-transform: uppercase !important;
+  font-weight: 500 !important;
+  width: 100% !important;
+  z-index: 1001 !important;
+  position: relative !important;
+  top: 0 !important;
+  left: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.saviaa-announcement-text {
+  color: #FFFFFF !important;
+  font-size: 9.5px !important;
+  letter-spacing: 0.15em !important;
+  text-transform: uppercase !important;
+  font-weight: 500 !important;
+  text-align: center !important;
+}
+
+/* Master SAVIAA Navigation Header */
+.saviaa-main-header {
+  width: 100% !important;
+  z-index: 1000 !important;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease !important;
+  box-sizing: border-box !important;
+}
+
+/* Subpage Header Solid White Bar */
+body:not(.home-page) .saviaa-main-header,
+.saviaa-main-header.is-scrolled {
+  position: relative !important;
+  top: 0 !important;
+  background-color: #FFFFFF !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06) !important;
+}
+
+body:not(.home-page) .saviaa-nav-link,
+.saviaa-main-header.is-scrolled .saviaa-nav-link {
+  color: #1A1816 !important;
+}
+
+body:not(.home-page) .saviaa-action-btn,
+.saviaa-main-header.is-scrolled .saviaa-action-btn {
+  color: #1A1816 !important;
+}
+
+/* Homepage Overlay Floating Header */
+body.home-page .saviaa-main-header:not(.is-scrolled) {
+  position: absolute !important;
+  top: 28px !important;
+  left: 0 !important;
+  background-color: transparent !important;
+}
+
+body.home-page .saviaa-main-header:not(.is-scrolled) .saviaa-nav-link {
+  color: #FFFFFF !important;
+}
+
+body.home-page .saviaa-main-header:not(.is-scrolled) .saviaa-action-btn {
+  color: #FFFFFF !important;
+}
+
+/* Header Container Alignment */
+.saviaa-header-container {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  height: 64px !important;
+  padding: 0 36px !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Navigation Links */
+.saviaa-nav-menu-wrap {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 28px !important;
+}
+
+.saviaa-nav-link {
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 11px !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+  transition: opacity 0.2s ease !important;
+}
+
+/* Logo Image Dimensions */
+img.saviaa-logo-img {
+  height: 38px !important;
+  max-height: 42px !important;
+  width: auto !important;
+  display: block !important;
+  object-fit: contain !important;
+}
+</style>
+
 </head>
 <body>
+<div class="saviaa-top-announcement-bar" style="position: relative !important;">
+    <span>COMPLIMENTARY SHIPPING ACROSS INDIA &nbsp;|&nbsp; INTERNATIONAL SHIPPING AVAILABLE &nbsp;|&nbsp; <span class="wh-highlight">WHATSAPP: +91 78424 10691</span></span>
+  </div>
+<header class="saviaa-main-header is-scrolled" style="position: relative !important; top: 0 !important; background: #FFFFFF !important; box-shadow: 0 1px 3px rgba(0,0,0,0.06) !important;">
+    <div class="saviaa-header-container">
+      
+      <!-- Left: SAVIAA Brand Logo (White & Black variants) -->
+      
+      <!-- Mobile Hamburger Drawer Toggle (Mobile only) -->
+      <button class="saviaa-mobile-hamburger-btn" onclick="toggleSaviaaDrawer(true)" aria-label="Open Mobile Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+<a href="../index.html" class="saviaa-logo-link" aria-label="SAVIAA Home">
+        <img src="../assets/images/saviaa%20white%20logo.png?v=6" alt="SAVIAA" class="saviaa-logo-img saviaa-logo-white" style="height: 11px !important; max-height: 12px !important; width: auto !important; object-fit: contain !important;">
+        <img src="../assets/images/saviaa%20black%20logo.png?v=6" alt="SAVIAA" class="saviaa-logo-img saviaa-logo-black" style="height: 11px !important; max-height: 12px !important; width: auto !important; object-fit: contain !important;">
+      </a>
+
+      <!-- Center: Navigation Menu Center-Aligned -->
+      <nav class="saviaa-nav-menu-wrap" aria-label="Main Navigation">
+        <ul class="saviaa-nav-list">
+          
+          <li class="saviaa-nav-item">
+            <a href="https://saviaa.co/collections/in-full-bloom-pret" class="saviaa-nav-link">
+              COLLECTION
+              <svg width="9" height="5" viewBox="0 0 10 6"><path d="M1 1L5 5L9 1" stroke-width="1.3"/></svg>
+            </a>
+            <ul class="saviaa-submenu">
+              <li><a href="https://saviaa.co/collections/in-full-bloom-pret">In Full Bloom Pret</a></li>
+              <li><a href="https://saviaa.co/collections/varnam">Varnam</a></li>
+              <li><a href="https://saviaa.co/collections/in-full-bloom">In Full Bloom</a></li>
+              <li><a href="https://saviaa.co/collections/a-reverie">A Reverie</a></li>
+              <li><a href="https://saviaa.co/collections/wilderness">Wilderness</a></li>
+            </ul>
+          </li>
+
+          <li class="saviaa-nav-item">
+            <a href="https://saviaa.co/collections/lehenga-set" class="saviaa-nav-link">
+              CATEGORIES
+              <svg width="9" height="5" viewBox="0 0 10 6"><path d="M1 1L5 5L9 1" stroke-width="1.3"/></svg>
+            </a>
+            <ul class="saviaa-submenu">
+              <li><a href="https://saviaa.co/collections/lehenga-set">Lehenga Set</a></li>
+              <li><a href="https://saviaa.co/collections/saree">Saree</a></li>
+              <li><a href="https://saviaa.co/collections/kurta-set">Kurta Set</a></li>
+              <li><a href="https://saviaa.co/collections/skirt-set">Skirt Set</a></li>
+              <li><a href="https://saviaa.co/collections/gown">Gown</a></li>
+              <li><a href="https://saviaa.co/collections/sharara-set">Sharara Set</a></li>
+              <li><a href="https://saviaa.co/collections/anarkali">Anarkali</a></li>
+            </ul>
+          </li>
+
+          <li class="saviaa-nav-item">
+            <a href="https://saviaa.co/collections/in-full-bloom-men" class="saviaa-nav-link">
+              SHOP MEN
+            </a>
+          </li>
+
+          <li class="saviaa-nav-item">
+            <a href="https://saviaa.co/pages/our-celebrity" class="saviaa-nav-link">
+              CELEBRITY SPOTLIGHT
+            </a>
+          </li>
+
+          <li class="saviaa-nav-item">
+            <a href="https://saviaa.co/pages/about-us" class="saviaa-nav-link">
+              ABOUT THE DESIGNER
+            </a>
+          </li>
+
+          <li class="saviaa-nav-item">
+            <a href="https://saviaa.co/pages/contact" class="saviaa-nav-link">
+              CONTACT US
+            </a>
+          </li>
+
+        </ul>
+      </nav>
+
+      <!-- Far Right Action Icons -->
+      <div class="saviaa-actions-wrap">
+        <button onclick="alert('Search SAVIAA...')" class="saviaa-action-btn" aria-label="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" stroke-width="1.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <a href="https://saviaa.co/customer_authentication/redirect" target="_blank" class="saviaa-action-btn" aria-label="Account">
+          <svg width="20" height="20" viewBox="0 0 24 24" stroke-width="1.4"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </a>
+        <button onclick="alert('Shopping Cart Bag: 0 Items')" class="saviaa-action-btn" aria-label="Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" stroke-width="1.4"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        </button>
+      </div>
+
+    </div>
+  </header>
   <div class="container">
 
     <!-- ════════ HEADER ════════ -->
@@ -558,5 +1551,47 @@
     </div>
 
   </div>
+<div class="saviaa-mobile-drawer-overlay" id="saviaaDrawerOverlay">
+  <div class="saviaa-mobile-drawer">
+    <div class="saviaa-drawer-header">
+      <span class="saviaa-drawer-title">SAVIAA</span>
+      <button class="saviaa-drawer-close-btn" onclick="toggleSaviaaDrawer(false)">&times;</button>
+    </div>
+<script id="saviaa-drawer-js">
+function toggleSaviaaDrawer(open) {
+  const overlay = document.getElementById('saviaaDrawerOverlay');
+  if (overlay) {
+    if (open) {
+      overlay.classList.add('is-active');
+      document.body.style.overflow = 'hidden';
+    } else {
+      overlay.classList.remove('is-active');
+      document.body.style.overflow = '';
+    }
+  }
+}
+
+function toggleDrawerSubmenu(itemId) {
+  const item = document.getElementById(itemId);
+  if (item) {
+    item.classList.toggle('is-open');
+    const btn = item.querySelector('.saviaa-drawer-accordion-btn');
+    if (btn) {
+      btn.textContent = item.classList.contains('is-open') ? '−' : '+';
+    }
+  }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  const overlay = document.getElementById('saviaaDrawerOverlay');
+  if (overlay) {
+    overlay.addEventListener('click', function(e) {
+      if (e.target === overlay) {
+        toggleSaviaaDrawer(false);
+      }
+    });
+  }
+});
+</script>
 </body>
 </html>
