@@ -84,13 +84,46 @@
 }
 
 .header .container {
-  max-width: 100% !important;
-  padding-left: 1.5vw !important;
-  padding-right: 1.5vw !important;
+  max-width: 1440px !important;
+  margin: 0 auto !important;
+  padding-left: 2.5rem !important;
+  padding-right: 2.5rem !important;
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
   flex-wrap: nowrap !important;
+  position: relative !important;
+  min-height: 48px !important;
+}
+
+.brand-logo {
+  font-family: var(--font-serif-thin);
+  font-size: 2.1rem;
+  letter-spacing: 0.25em;
+  margin-right: -0.25em;
+  text-transform: uppercase;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--text-primary);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.brand-logo span {
+  display: block;
+  width: 100%;
+  font-family: var(--font-sans);
+  font-size: 0.5rem;
+  letter-spacing: 0.55em;
+  margin-right: -0.55em;
+  color: var(--accent-gold);
+  text-align: center;
+  margin-top: 3px;
+  font-weight: 500;
 }
 
 .nav-menu {
@@ -98,16 +131,18 @@
   align-items: center !important;
   flex-wrap: nowrap !important;
   white-space: nowrap !important;
-  gap: 1.15rem !important;
+  gap: 2rem !important;
   list-style: none !important;
+  margin: 0 auto !important;
 }
 
 .nav-link {
   white-space: nowrap !important;
-  font-size: 0.65rem !important;
-  letter-spacing: 0.12em !important;
+  font-size: 0.7rem !important;
+  letter-spacing: 0.16em !important;
   font-weight: 600 !important;
   text-transform: uppercase !important;
+  transition: color var(--transition-fast);
 }
 
 .header-actions {
@@ -115,7 +150,8 @@
   align-items: center !important;
   flex-wrap: nowrap !important;
   white-space: nowrap !important;
-  gap: 0.75rem !important;
+  gap: 1rem !important;
+  flex-shrink: 0;
 }
 
 .nav-link {
