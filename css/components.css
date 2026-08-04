@@ -4,6 +4,7 @@
    ========================================================================== */
 
 /* 1. Header & Luxury Navigation */
+/* Header Base Styling */
 .header {
   position: fixed;
   top: 0;
@@ -11,38 +12,26 @@
   width: 100%;
   z-index: 100;
   padding: 1.5rem 0;
-  transition: padding var(--transition-medium), background-color var(--transition-medium), border-color var(--transition-medium);
-  background-color: rgba(253, 251, 247, 0.94);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(232, 226, 215, 0.5);
+  transition: padding 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  background-color: transparent;
 }
 
-.header.scrolled {
-  padding: 0.85rem 0;
-  background-color: rgba(253, 251, 247, 0.97);
-  border-bottom: 1px solid var(--border-light);
-  box-shadow: var(--shadow-subtle);
-}
-
-/* Floating Transparent Header Modifier */
+/* Initial Transparent Header with Black Text */
 .header-transparent {
-  background-color: transparent !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  border-bottom: none !important;
+  background-color: transparent;
+  border-bottom: none;
 }
 
 .header-transparent .brand-logo {
-  color: #FFFFFF !important;
+  color: #1C1B1A !important;
 }
 
 .header-transparent .brand-logo span {
-  color: #E8DFD1 !important;
+  color: #C5A059 !important;
 }
 
 .header-transparent .nav-link {
-  color: rgba(255, 255, 255, 0.92) !important;
+  color: #1C1B1A !important;
 }
 
 .header-transparent .nav-link:hover,
@@ -51,7 +40,18 @@
 }
 
 .header-transparent .icon-btn {
-  color: #FFFFFF !important;
+  color: #1C1B1A !important;
+}
+
+/* Solid Background when Started Scrolling */
+.header.scrolled,
+.header-transparent.scrolled {
+  padding: 0.9rem 0 !important;
+  background-color: #FDFBF7 !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border-bottom: 1px solid rgba(232, 226, 215, 0.9) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06) !important;
 }
 
 .brand-logo {
