@@ -58,22 +58,29 @@
   font-family: var(--font-serif-thin);
   font-size: 2.1rem;
   letter-spacing: 0.25em;
+  margin-right: -0.25em;
   text-transform: uppercase;
   font-weight: 300;
   line-height: 1;
   color: var(--text-primary);
-  display: inline-block;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
 }
 
 .brand-logo span {
   display: block;
+  width: 100%;
   font-family: var(--font-sans);
-  font-size: 0.52rem;
+  font-size: 0.5rem;
   letter-spacing: 0.55em;
+  margin-right: -0.55em;
   color: var(--accent-gold);
   text-align: center;
-  margin-top: 2px;
-  font-weight: 400;
+  margin-top: 3px;
+  font-weight: 500;
 }
 
 .header .container {
