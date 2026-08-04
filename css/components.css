@@ -528,12 +528,42 @@
 
 /* Mobile responsive rules */
 @media (max-width: 992px) {
+  .header .container {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding-left: 1.25rem !important;
+    padding-right: 1.25rem !important;
+  }
+
+  .brand-logo {
+    position: absolute !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    font-size: 1.7rem !important;
+    letter-spacing: 0.22em !important;
+    margin-right: -0.22em !important;
+    text-align: center !important;
+    z-index: 10 !important;
+  }
+
+  .brand-logo span {
+    font-size: 0.42rem !important;
+    letter-spacing: 0.45em !important;
+    margin-right: -0.45em !important;
+  }
+
   .nav-menu {
     display: none;
   }
   
   #mobile-nav-toggle {
     display: flex !important;
+  }
+
+  .header-actions {
+    margin-left: auto !important;
   }
 
   .timeline::before {
@@ -557,16 +587,6 @@
 @media (max-width: 576px) {
   .drawer {
     max-width: 100%;
-  }
-
-  .brand-logo {
-    font-size: 1.75rem;
-    letter-spacing: 0.22em;
-  }
-
-  .brand-logo span {
-    font-size: 0.45rem;
-    letter-spacing: 0.45em;
   }
 
   .btn-primary, .btn-secondary, .btn-gold {
