@@ -569,25 +569,52 @@
     display: flex !important;
     align-items: center !important;
     justify-content: space-between !important;
-    padding-left: 1.25rem !important;
-    padding-right: 1.25rem !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+    min-height: 46px !important;
   }
 
   .brand-logo {
     position: absolute !important;
     left: 50% !important;
-    transform: translateX(-50%) !important;
-    font-size: 1.7rem !important;
-    letter-spacing: 0.22em !important;
-    margin-right: -0.22em !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    font-size: 1.35rem !important;
+    letter-spacing: 0.18em !important;
+    margin-right: -0.18em !important;
     text-align: center !important;
-    z-index: 10 !important;
+    z-index: 5 !important;
+    white-space: nowrap !important;
   }
 
   .brand-logo span {
-    font-size: 0.42rem !important;
-    letter-spacing: 0.45em !important;
-    margin-right: -0.45em !important;
+    font-size: 0.38rem !important;
+    letter-spacing: 0.4em !important;
+    margin-right: -0.4em !important;
+    margin-top: 1px !important;
+  }
+
+  /* Hide Search & Account icons on mobile to prevent navbar collision */
+  .header-actions .icon-btn:nth-child(1),
+  .header-actions .icon-btn:nth-child(2) {
+    display: none !important;
+  }
+
+  .header-actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.65rem !important;
+    margin-left: auto !important;
+    z-index: 10 !important;
+  }
+
+  #mobile-nav-toggle {
+    display: flex !important;
+    order: -1 !important;
+    font-size: 1.25rem !important;
+    padding: 0.2rem !important;
+    cursor: pointer !important;
+    z-index: 10 !important;
   }
 
   .nav-menu {
