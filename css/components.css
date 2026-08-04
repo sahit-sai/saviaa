@@ -25,6 +25,35 @@
   box-shadow: var(--shadow-subtle);
 }
 
+/* Floating Transparent Header Modifier */
+.header-transparent {
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: none !important;
+}
+
+.header-transparent .brand-logo {
+  color: #FFFFFF !important;
+}
+
+.header-transparent .brand-logo span {
+  color: #E8DFD1 !important;
+}
+
+.header-transparent .nav-link {
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+.header-transparent .nav-link:hover,
+.header-transparent .nav-link.active {
+  color: #C5A059 !important;
+}
+
+.header-transparent .icon-btn {
+  color: #FFFFFF !important;
+}
+
 .brand-logo {
   font-family: var(--font-serif-thin);
   font-size: 2.1rem;
