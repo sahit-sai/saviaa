@@ -1,473 +1,1885 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SAVIAA Boutique | Luxury Designer Blouses & Made-to-Measure Couture</title>
-  <meta name="description" content="SAVIAA Boutique is a luxury Indian fashion atelier specializing in handcrafted designer blouses, custom Made-to-Measure stitching, and royal bridal couture.">
-  
-  <link rel="stylesheet" href="css/main.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/editorial.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saviaa · Custom blouses, Visakhapatnam</title>
+<meta name="description" content="Saviaa is a custom blouse atelier in Pendurthi, Visakhapatnam. Saree blouses cut to your measurements, plus bridal, festive and occasion wear.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%237A1F3D'/><text x='50' y='64' font-family='sans-serif' font-size='42' font-weight='600' text-anchor='middle' fill='%23F7F4EF'>S</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="dns-prefetch" href="https://images.unsplash.com">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1600&q=75" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bone:#F7F4EF; --ink:#111111; --stone:#6B6662; --line:#E4DED6; --wine:#7A1F3D;
+  --sans:"Space Grotesk","Helvetica Neue",Arial,sans-serif;
+  --gut:max(20px,3.2vw);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bone);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+.cap{font-size:11px;line-height:16px;letter-spacing:.24em;text-transform:uppercase;font-weight:500}
+.link{display:inline-block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;padding-bottom:6px;border-bottom:1px solid currentColor}
+.link:hover{opacity:.7}
+:focus-visible{outline:1px solid var(--wine);outline-offset:4px}
+.px{padding-left:var(--gut);padding-right:var(--gut)}
+.ph{overflow:hidden;background:#E9E3DB;position:relative}
+.ph img{transition:transform 1.4s cubic-bezier(.2,.6,.2,1);content-visibility:auto}
+a:hover .ph img{transform:scale(1.03)}
+.atelier,.measure,.gram,.visit,footer{content-visibility:auto;contain-intrinsic-size:1px 600px}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:10;color:#fff;transition:background .4s,color .4s,border-color .4s;border-bottom:1px solid transparent}
+header.solid{background:var(--bone);color:var(--ink);border-bottom-color:var(--line)}
+.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px}
+.bar nav{display:flex;gap:32px}
+.bar nav:last-child{justify-content:flex-end}
+.bar nav a{font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:500}
+.bar nav a:hover{opacity:.65}
+.logo{width:150px;display:block}
+.logo svg{width:100%;height:auto;display:block}
+.menu{display:none;background:none;border:0;color:inherit;padding:0;cursor:pointer}
+
+/* hero */
+.hero{position:relative;height:max(640px,94vh);color:#fff}
+.hero img{object-position:50% 22%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,0) 28%,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%)}
+.hero .txt{position:absolute;left:var(--gut);right:var(--gut);bottom:56px;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.hero h1{margin:10px 0 0;font-weight:300;font-size:clamp(40px,5vw,68px);line-height:1.02;letter-spacing:-.025em}
+
+/* intro */
+.intro{padding:140px var(--gut);text-align:center}
+.intro p{margin:24px auto 0;max-width:720px;font-size:clamp(22px,2.2vw,30px);line-height:1.4;font-weight:300;letter-spacing:-.01em}
+
+/* collections */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 12px}
+.duo a .ph{aspect-ratio:4/5}
+.duo .meta{display:flex;justify-content:space-between;align-items:baseline;padding:18px 8px 0}
+.duo .meta h2{margin:0;font-weight:300;font-size:26px;letter-spacing:-.01em}
+
+/* bespoke */
+.bespoke{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:center;padding:160px var(--gut)}
+.bespoke .copy{grid-column:2 / span 4;display:flex;flex-direction:column;gap:24px}
+.bespoke h2{margin:0;font-weight:300;font-size:clamp(34px,3.4vw,48px);line-height:1.08;letter-spacing:-.02em}
+.bespoke p{margin:0;color:var(--stone);max-width:400px}
+.bespoke ol{margin:8px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.bespoke li{display:flex;gap:24px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px}
+.bespoke li span{color:var(--stone);width:22px}
+.bespoke .img{grid-column:7 / span 6;aspect-ratio:5/6}
+
+/* products */
+.pieces{padding:0 var(--gut) 150px}
+.pieces .head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:28px}
+.pieces .head h2{margin:0;font-weight:300;font-size:26px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.grid4 .ph{aspect-ratio:3/4}
+.grid4 .t{padding:14px 2px 0;display:flex;justify-content:space-between;gap:12px;font-size:13px}
+.grid4 .t span:last-child{color:var(--stone);white-space:nowrap}
+
+/* atelier */
+.atelier{position:relative;height:min(84vh,820px);color:#fff}
+.atelier img{object-position:50% 30%}
+.atelier::after{content:"";position:absolute;inset:0;background:rgba(17,17,17,.38)}
+.atelier .txt{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:22px;padding:0 var(--gut)}
+.atelier h2{margin:0;font-weight:300;font-size:clamp(34px,4vw,56px);line-height:1.08;letter-spacing:-.02em;max-width:820px}
+
+/* journal / instagram */
+.gram{padding:140px var(--gut) 120px}
+.gram .head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:28px;gap:16px;flex-wrap:wrap}
+.gram .head h2{margin:0;font-weight:300;font-size:26px}
+.grid6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.grid6 .ph{aspect-ratio:1}
+
+/* visit */
+.visit{border-top:1px solid var(--line);padding:90px var(--gut);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.visit h3{margin:0 0 14px;font-weight:400;font-size:15px}
+.visit p{margin:0;color:var(--stone)}
+
+footer{background:var(--ink);color:#d8d3cc;padding:80px var(--gut) 32px}
+footer .top{display:flex;justify-content:space-between;gap:48px;flex-wrap:wrap;align-items:flex-start}
+footer .logo{width:220px;color:var(--bone)}
+footer .cols{display:flex;gap:72px;flex-wrap:wrap}
+footer .cols div{display:flex;flex-direction:column;gap:10px;font-size:13px}
+footer .cols .cap{color:#8f8a85;margin-bottom:6px}
+footer .cols a:hover{color:#fff}
+footer .bottom{margin-top:72px;padding-top:22px;border-top:1px solid #2a2726;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;color:#8f8a85}
+
+@media (max-width:980px){
+  .bar nav{display:none}
+  .menu{display:block}
+  .bar{grid-template-columns:auto 1fr auto}
+  .logo{justify-self:center;width:120px}
+  .duo{grid-template-columns:minmax(0,1fr)}
+  .bespoke{padding:100px var(--gut)}
+  .bespoke .copy,.bespoke .img{grid-column:1 / -1}
+  .bespoke .img{order:-1}
+  .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid6{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .visit{grid-template-columns:minmax(0,1fr)}
+  .intro{padding:96px var(--gut)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+/* tailor's tape: scroll progress, 0–150 cm */
+.tape{position:fixed;top:0;left:0;right:0;height:28px;z-index:11;background:#F1EBDF;border-bottom:1px solid #D9CFBF;overflow:hidden}
+.tape .strip{position:absolute;top:0;left:50%;height:100%;width:calc(150 * 40px + 2px);will-change:transform;
+  background:
+    repeating-linear-gradient(90deg,#111 0 1px,transparent 1px 40px) 0 0/100% 12px no-repeat,
+    repeating-linear-gradient(90deg,#111 0 1px,transparent 1px 20px) 0 0/100% 7px no-repeat,
+    repeating-linear-gradient(90deg,rgba(17,17,17,.55) 0 1px,transparent 1px 4px) 0 0/100% 4px no-repeat}
+.tape .strip span{position:absolute;top:12px;font-size:9px;line-height:14px;font-weight:500;color:#111;transform:translateX(-50%);font-variant-numeric:tabular-nums}
+.tape .marker{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--wine)}
+.tape .read{position:absolute;right:var(--gut);top:6px;font-size:9px;line-height:16px;letter-spacing:.2em;font-weight:500;color:var(--wine);background:#F1EBDF;padding-left:10px;text-transform:uppercase;font-variant-numeric:tabular-nums}
+header{top:28px!important}
+
+/* hero with the wordmark set full width */
+.hero .txt{bottom:auto;top:auto;display:block}
+.hero .row{position:absolute;left:var(--gut);right:var(--gut);bottom:calc(var(--wmh) + 64px);z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.hero .row p{margin:0;max-width:340px;font-size:15px;line-height:24px;opacity:.92}
+.hero .wm{position:absolute;left:var(--gut);right:var(--gut);bottom:36px;z-index:1;color:var(--bone)}
+.hero .wm svg{width:100%;height:auto;display:block}
+.hero{--wmh:calc((100vw - 2 * var(--gut)) * 0.172)}
+
+/* lookbook rail */
+.look{padding:0 0 150px}
+.look .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:0 var(--gut);margin-bottom:28px;flex-wrap:wrap}
+.look .head h2{margin:0;font-weight:300;font-size:clamp(34px,3.4vw,48px);line-height:1.05;letter-spacing:-.02em}
+.look .ctrl{display:flex;gap:8px;align-items:center}
+.look .ctrl button{width:48px;height:48px;border:1px solid var(--ink);background:transparent;cursor:pointer;display:grid;place-items:center}
+.look .ctrl button:hover{background:var(--ink);color:var(--bone)}
+.look .ctrl .count{font-size:12px;letter-spacing:.2em;margin-right:16px;font-variant-numeric:tabular-nums}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gut);scrollbar-width:none;scroll-padding-left:var(--gut)}
+.rail::-webkit-scrollbar{display:none}
+.rail figure{margin:0;flex:0 0 clamp(260px,30vw,460px);scroll-snap-align:start}
+.rail figure:nth-child(even){margin-top:72px}
+.rail .ph{aspect-ratio:3/4}
+.rail figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:14px;font-size:13px}
+.rail figcaption b{font-weight:500}
+.rail figcaption span{color:var(--stone)}
+
+/* chalk notes over product photos */
+.grid4 .ph{position:relative}
+.chalk{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .5s}
+.chalk svg{width:100%;height:100%}
+.chalk text{font-family:var(--sans);font-size:11px;letter-spacing:.12em;fill:#fff;text-transform:uppercase}
+a:hover .chalk,a:focus-visible .chalk{opacity:1}
+a:hover .ph img{filter:brightness(.82)}
+.hint{font-size:12px;color:var(--stone)}
+
+/* measure: every field is a tape */
+.measure{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;padding:150px var(--gut);border-top:1px solid var(--line)}
+.measure .copy{grid-column:1 / span 4;display:flex;flex-direction:column;gap:22px;align-self:start;position:sticky;top:150px}
+.measure h2{margin:0;font-weight:300;font-size:clamp(34px,3.4vw,48px);line-height:1.08;letter-spacing:-.02em}
+.measure .copy p{margin:0;color:var(--stone);max-width:380px}
+.measure .panel{grid-column:6 / span 7}
+.mhead{display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--ink)}
+.seg button{border:0;background:transparent;padding:8px 16px;font:inherit;font-size:11px;letter-spacing:.2em;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bone)}
+.mrows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+.mrow{padding:22px 0 18px;border-bottom:1px solid var(--line)}
+.mrow .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.mrow label{font-size:14px}
+.mrow output{font-size:22px;font-weight:300;font-variant-numeric:tabular-nums;color:var(--ink)}
+.mrow output.unset{color:#B9B2AA}
+.mrow output small{font-size:11px;letter-spacing:.18em;margin-left:4px;color:var(--stone)}
+.tapein{-webkit-appearance:none;appearance:none;width:100%;height:30px;margin:0;cursor:ew-resize;background:
+  repeating-linear-gradient(90deg,#111 0 1px,transparent 1px 10%) 0 0/100% 12px no-repeat,
+  repeating-linear-gradient(90deg,rgba(17,17,17,.55) 0 1px,transparent 1px 2.5%) 0 0/100% 6px no-repeat,
+  #F1EBDF}
+.tapein::-webkit-slider-runnable-track{height:30px;background:transparent}
+.tapein::-moz-range-track{height:30px;background:transparent}
+.tapein::-webkit-slider-thumb{-webkit-appearance:none;width:3px;height:30px;background:var(--wine);border:0}
+.tapein::-moz-range-thumb{width:3px;height:30px;background:var(--wine);border:0;border-radius:0}
+.tapein.unset::-webkit-slider-thumb{background:#B9B2AA}
+.tapein.unset::-moz-range-thumb{background:#B9B2AA}
+.tapein:focus-visible{outline:1px solid var(--wine);outline-offset:3px}
+.mscale{display:flex;justify-content:space-between;font-size:10px;color:var(--stone);margin-top:4px;font-variant-numeric:tabular-nums}
+.mnotes{margin-top:28px}
+.mnotes label{display:block;font-size:14px;margin-bottom:8px}
+.mnotes textarea{width:100%;border:0;border-bottom:1px solid var(--ink);background:transparent;font:inherit;font-size:15px;resize:vertical;padding:8px 0;min-height:44px}
+.mnotes textarea:focus{outline:none;border-bottom-color:var(--wine)}
+.mfoot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:32px}
+.mfoot span{font-size:13px;color:var(--stone)}
+.btn-w{display:inline-flex;gap:14px;align-items:center;background:var(--wine);color:var(--bone);border:0;padding:17px 26px;font:inherit;font-size:11px;letter-spacing:.24em;text-transform:uppercase;cursor:pointer}
+.btn-w:hover{background:#5E1630}
+
+/* lookbook progress tape */
+.lprog{margin:36px var(--gut) 0;position:relative;height:14px;background:
+  repeating-linear-gradient(90deg,#111 0 1px,transparent 1px 40px) 0 0/100% 14px no-repeat,
+  repeating-linear-gradient(90deg,rgba(17,17,17,.45) 0 1px,transparent 1px 8px) 0 0/100% 6px no-repeat;border-top:1px solid #111}
+.lprog i{position:absolute;left:0;top:-1px;height:3px;background:var(--wine);width:16.6%;transition:width .4s}
+
+/* hem: a tape running along the top of the footer */
+.hem{height:30px;background:#F1EBDF;border-top:1px solid #D9CFBF;position:relative;overflow:hidden}
+.hem .s{position:absolute;inset:0;background:
+  repeating-linear-gradient(90deg,#111 0 1px,transparent 1px 40px) 0 0/100% 12px no-repeat,
+  repeating-linear-gradient(90deg,#111 0 1px,transparent 1px 20px) 0 0/100% 7px no-repeat,
+  repeating-linear-gradient(90deg,rgba(17,17,17,.55) 0 1px,transparent 1px 4px) 0 0/100% 4px no-repeat}
+.hem span{position:absolute;top:13px;font-size:9px;line-height:14px;font-weight:500;transform:translateX(-50%);font-variant-numeric:tabular-nums}
+footer .huge{margin-top:96px;color:var(--bone)}
+footer .huge svg{width:100%;height:auto;display:block}
+
+@media (max-width:980px){
+  .hero .row{bottom:calc(var(--wmh) + 48px)}
+  .measure .copy,.measure .panel{grid-column:1 / -1}
+  .measure .copy{position:static}
+  .mrows{grid-template-columns:minmax(0,1fr)}
+  .rail figure:nth-child(even){margin-top:0}
+  .tape .read{display:none}
+}
+
+/* ===== shop ===== */
+.bagbtn{background:none;border:0;color:inherit;font:inherit;font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;cursor:pointer;padding:0}
+.bagbtn:hover{opacity:.65}
+main[data-view="page"]{padding-top:104px;min-height:70vh}
+.crumbs{display:flex;gap:10px;font-size:12px;color:var(--stone);padding:28px var(--gut) 0}
+.crumbs a:hover{color:var(--ink)}
+.pill{padding:10px 16px;border:1px solid var(--line);background:transparent;font:inherit;font-size:13px;line-height:18px;cursor:pointer;color:var(--ink);transition:border-color .2s,background .2s,color .2s}
+.pill:hover{border-color:var(--ink)}
+.pill[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bone)}
+.pill small{color:inherit;opacity:.7;margin-left:4px}
+.btn-k{display:inline-flex;justify-content:center;align-items:center;gap:12px;background:var(--ink);color:var(--bone);border:1px solid var(--ink);padding:18px 26px;font:inherit;font-size:11px;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
+.btn-k:hover{background:var(--wine);border-color:var(--wine)}
+.btn-o{display:inline-flex;justify-content:center;align-items:center;gap:12px;background:transparent;color:var(--ink);border:1px solid var(--ink);padding:17px 26px;font:inherit;font-size:11px;letter-spacing:.24em;text-transform:uppercase;cursor:pointer}
+.btn-o:hover{background:var(--ink);color:var(--bone)}
+
+/* listing */
+.shop-head{padding:36px var(--gut) 28px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.shop-head h1{margin:0;font-weight:300;font-size:clamp(44px,6vw,88px);line-height:.95;letter-spacing:-.035em}
+.shop-head p{margin:12px 0 0;color:var(--stone);max-width:420px}
+.toolbar{position:sticky;top:104px;z-index:5;background:var(--bone);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px var(--gut);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.toolbar .f{display:flex;gap:6px;flex-wrap:wrap}
+.toolbar select{font:inherit;font-size:13px;border:1px solid var(--line);background:transparent;padding:10px 12px;color:var(--ink)}
+.toolbar .n{font-size:12px;color:var(--stone);font-variant-numeric:tabular-nums}
+.plp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 12px;padding:28px var(--gut) 120px}
+.plp .ph{aspect-ratio:3/4;position:relative}
+.plp .ph .img2{position:absolute;inset:0;opacity:0;transition:opacity .6s}
+.plp a:hover .img2{opacity:1}
+.plp .tg{position:absolute;left:12px;top:12px;background:var(--bone);font-size:10px;letter-spacing:.22em;text-transform:uppercase;padding:6px 9px;font-weight:500}
+.plp .t{display:flex;justify-content:space-between;gap:12px;padding-top:14px;font-size:14px}
+.plp .t span:last-child{font-variant-numeric:tabular-nums}
+.plp .sub{font-size:12px;color:var(--stone);margin-top:2px}
+.plp .quickadd{position:absolute;left:12px;right:12px;bottom:12px;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
+.plp a:hover .quickadd,.plp a:focus-within .quickadd{opacity:1;transform:none}
+.empty{padding:80px var(--gut);text-align:center;color:var(--stone)}
+
+/* product page */
+.pdp{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;padding:24px var(--gut) 120px;align-items:start}
+.gal{grid-column:1 / span 7;display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px}
+.thumbs{display:flex;flex-direction:column;gap:8px}
+.thumbs button{padding:0;border:1px solid transparent;background:none;cursor:pointer;aspect-ratio:3/4;overflow:hidden}
+.thumbs button[aria-pressed="true"]{border-color:var(--ink)}
+.mainimg{aspect-ratio:4/5;position:relative;cursor:zoom-in}
+.mainimg img{transition:transform .5s}
+.mainimg.zoom img{transform:scale(1.8);cursor:zoom-out}
+.info{grid-column:9 / span 4;position:sticky;top:124px;display:flex;flex-direction:column;gap:22px}
+.info h1{margin:0;font-weight:300;font-size:clamp(30px,2.6vw,40px);line-height:1.1;letter-spacing:-.02em}
+.info .price{font-size:20px;font-variant-numeric:tabular-nums}
+.info .price small{font-size:12px;color:var(--stone);margin-left:8px}
+.info .desc{margin:0;color:var(--stone)}
+.og{display:flex;flex-direction:column;gap:10px}
+.og .lbl{display:flex;justify-content:space-between;font-size:13px}
+.og .lbl span{color:var(--stone)}
+.og .row{display:flex;gap:6px;flex-wrap:wrap}
+.cols-sw{display:flex;gap:10px}
+.cols-sw button{width:34px;height:34px;border-radius:50%;border:0;cursor:pointer;position:relative}
+.cols-sw button[aria-pressed="true"]::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid var(--ink)}
+.sizes select{font:inherit;border:1px solid var(--line);background:transparent;padding:10px 12px}
+.ptapes{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border-top:1px solid var(--line)}
+.ptapes .mrow{padding:14px 0 10px}
+.ptapes .mrow output{font-size:18px}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--ink)}
+.qty button{width:40px;height:44px;border:0;background:none;font:inherit;font-size:18px;cursor:pointer}
+.qty span{min-width:28px;text-align:center;font-variant-numeric:tabular-nums}
+.addrow{display:flex;gap:10px}
+.addrow .btn-k{flex:1}
+.acc details{border-top:1px solid var(--line);padding:16px 0}
+.acc details:last-child{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;font-size:14px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";color:var(--wine)}
+.acc details[open] summary::after{content:"–"}
+.acc p{margin:10px 0 0;color:var(--stone);font-size:14px}
+.note{font-size:12px;color:var(--stone)}
+.related{padding:0 var(--gut) 120px}
+.related h2{margin:0 0 24px;font-weight:300;font-size:26px}
+.related .plp{padding:0;grid-template-columns:repeat(4,minmax(0,1fr))}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(17,17,17,.35);z-index:30}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);background:var(--bone);z-index:31;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.drawer.open{transform:none}
+.dhead{display:flex;justify-content:space-between;align-items:center;padding:24px 24px 20px;border-bottom:1px solid var(--line)}
+.x{background:none;border:0;cursor:pointer;padding:6px;color:var(--ink)}
+.dbody{flex:1;overflow:auto;padding:0 24px}
+.line{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.line .ph{aspect-ratio:3/4}
+.line .nm{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.line .nm span{font-variant-numeric:tabular-nums;white-space:nowrap}
+.line .opts{font-size:12px;color:var(--stone);margin-top:4px;line-height:1.5}
+.line .ctl{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.line .qty button{width:32px;height:32px;font-size:15px}
+.rm{background:none;border:0;font:inherit;font-size:12px;color:var(--stone);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.dfoot{padding:20px 24px 24px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+.sumrow{display:flex;justify-content:space-between;font-size:14px;font-variant-numeric:tabular-nums}
+.sumrow.big{font-size:18px}
+.dempty{padding:60px 0;text-align:center;color:var(--stone);display:flex;flex-direction:column;gap:20px;align-items:center}
+#mnav[hidden]{display:none!important}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:var(--bone);padding:14px 20px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:40}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* checkout */
+.co{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;padding:24px var(--gut) 120px;align-items:start}
+.co form{grid-column:1 / span 7;display:flex;flex-direction:column;gap:40px}
+.co h1{margin:0 0 6px;font-weight:300;font-size:clamp(36px,4vw,56px);letter-spacing:-.03em;line-height:1}
+.fs{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:18px}
+.fs legend{font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;padding:0 0 14px;border-bottom:1px solid var(--ink);width:100%;margin-bottom:6px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld label{font-size:12px;color:var(--stone)}
+.fld input,.fld textarea,.fld select{font:inherit;font-size:16px;border:0;border-bottom:1px solid #BDB2A2;background:transparent;padding:8px 0;color:var(--ink);border-radius:0}
+.fld input:focus,.fld textarea:focus{outline:none;border-bottom-color:var(--wine)}
+.fld .err{font-size:12px;color:#A3262A;min-height:0}
+.fld.bad input{border-bottom-color:#A3262A}
+.radio{display:flex;justify-content:space-between;align-items:center;gap:16px;border:1px solid var(--line);padding:16px 18px;cursor:pointer}
+.radio:has(input:checked){border-color:var(--ink)}
+.radio input{accent-color:var(--wine);margin:0 12px 0 0}
+.radio .l{display:flex;align-items:center;font-size:14px}
+.radio .l small{display:block;color:var(--stone);font-size:12px}
+.radio .r{font-size:14px;font-variant-numeric:tabular-nums}
+.summary{grid-column:9 / span 4;position:sticky;top:124px;background:var(--paper,#fff);padding:28px;display:flex;flex-direction:column;gap:14px}
+.summary .line{grid-template-columns:64px minmax(0,1fr)}
+.summary .line:first-of-type{padding-top:0}
+.done{max-width:720px;margin:0 auto;padding:60px var(--gut) 140px;display:flex;flex-direction:column;gap:22px;text-align:center;align-items:center}
+.done h1{margin:0;font-weight:300;font-size:clamp(40px,5vw,64px);letter-spacing:-.03em;line-height:1}
+.done .no{font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--wine)}
+.done .box{width:100%;text-align:left;border-top:1px solid var(--ink);margin-top:12px}
+
+@media (max-width:980px){
+  .plp{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .related .plp{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gal,.info{grid-column:1 / -1}
+  .info{position:static}
+  .gal{grid-template-columns:minmax(0,1fr)}
+  .thumbs{flex-direction:row;order:2}
+  .thumbs button{width:64px}
+  .co form,.summary{grid-column:1 / -1}
+  .summary{position:static;order:-1}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .toolbar{top:104px}
+  .bar nav:last-child{display:flex}
+  .bar nav:last-child a{display:none}
+}
+
+/* ===== Admin CRM (/saviaa) ===== */
+.crm{padding:24px var(--gut) 120px;max-width:1400px;margin:0 auto}
+.crm-header{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.crm-title{display:flex;flex-direction:column;gap:6px}
+.crm-title h1{margin:0;font-size:clamp(26px,2.8vw,36px);font-weight:300;letter-spacing:-.02em;line-height:1.1}
+.crm-title .sub{font-size:13px;color:var(--stone)}
+.crm-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.crm-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.15em;text-transform:uppercase;padding:6px 12px;background:#EAE4D9;font-weight:500}
+.crm-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--wine);display:inline-block}
+
+.crm-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:28px 0 32px}
+.crm-kpi{background:#FAF7F2;border:1px solid var(--line);padding:20px 22px;display:flex;flex-direction:column;gap:8px}
+.crm-kpi .label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--stone);font-weight:500}
+.crm-kpi .value{font-size:clamp(22px,2.2vw,30px);font-weight:300;font-variant-numeric:tabular-nums;line-height:1.1}
+.crm-kpi .hint{font-size:12px;color:var(--stone)}
+
+.crm-nav{display:flex;gap:8px;border-bottom:1px solid var(--line);margin-bottom:24px;overflow-x:auto}
+.crm-tab{background:none;border:0;border-bottom:2px solid transparent;padding:12px 18px;font:inherit;font-size:13px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;color:var(--stone);font-weight:500;white-space:nowrap;transition:color .2s,border-color .2s}
+.crm-tab:hover{color:var(--ink)}
+.crm-tab.active{color:var(--ink);border-bottom-color:var(--wine)}
+.crm-tab .count{background:#E8E2D8;color:var(--ink);font-size:11px;padding:2px 7px;border-radius:10px;margin-left:6px}
+
+.crm-toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.crm-search{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:#fff;padding:8px 14px;min-width:280px;flex:1;max-width:440px}
+.crm-search input{border:0;outline:none;background:transparent;font:inherit;font-size:14px;width:100%}
+.crm-filters{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.crm-select{border:1px solid var(--line);background:#fff;padding:8px 12px;font:inherit;font-size:13px;border-radius:0;cursor:pointer}
+
+.crm-card{background:#fff;border:1px solid var(--line);overflow:hidden}
+.crm-table-wrap{overflow-x:auto}
+.crm-table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}
+.crm-table th{background:#F3EFE8;padding:14px 18px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;color:var(--stone);border-bottom:1px solid var(--line);white-space:nowrap}
+.crm-table td{padding:18px;border-bottom:1px solid var(--line);vertical-align:top}
+.crm-table tr:hover td{background:#FCFBF9}
+
+.chip{display:inline-block;padding:4px 9px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;border-radius:2px;white-space:nowrap}
+.chip-pending{background:#F7EEDB;color:#8A6200}
+.chip-cutting{background:#E8EDF5;color:#1B4985}
+.chip-tailoring{background:#F4E5EB;color:var(--wine)}
+.chip-fitting{background:#EAE2F8;color:#53298C}
+.chip-shipped{background:#DEF3EB;color:#0F6848}
+.chip-delivered{background:#E2F0D9;color:#2B6E14}
+
+.btn-crm{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;font:inherit;font-size:11px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;border:1px solid var(--ink);background:transparent;color:var(--ink);transition:all .2s;text-decoration:none}
+.btn-crm:hover{background:var(--ink);color:var(--bone)}
+.btn-crm-wine{background:var(--wine);color:var(--bone);border-color:var(--wine)}
+.btn-crm-wine:hover{background:#5E1630;border-color:#5E1630;color:var(--bone)}
+.btn-crm-sm{padding:4px 9px;font-size:11px}
+.btn-crm-danger{border-color:#D8B4B4;color:#A3262A}
+.btn-crm-danger:hover{background:#A3262A;border-color:#A3262A;color:#fff}
+.crm-slip-box{background:#FAF7F2;border:1px dashed var(--line);padding:10px 12px;margin-top:8px;font-size:12px;line-height:1.5;color:var(--ink)}
+
+@media (max-width:980px){
+  .crm-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .crm-header{flex-direction:column}
+}
+@media (max-width:640px){
+  .crm-kpis{grid-template-columns:minmax(0,1fr)}
+  .crm-toolbar{flex-direction:column;align-items:stretch}
+  .crm-search{max-width:none}
+}
+
+/* ===== Booking Page (#/book) ===== */
+.book-wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:36px;padding:24px var(--gut) 120px;align-items:start;max-width:1400px;margin:0 auto}
+.book-form-col{grid-column:1 / span 7;display:flex;flex-direction:column;gap:36px}
+.book-head h1{margin:0 0 10px;font-weight:300;font-size:clamp(32px,3.5vw,48px);letter-spacing:-.025em;line-height:1.08}
+.book-head p{margin:0;color:var(--stone);font-size:15px;max-width:540px}
+
+.service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.service-card{border:1px solid var(--line);background:#fff;padding:18px 20px;cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:border-color .2s,background .2s;position:relative}
+.service-card:hover{border-color:var(--ink)}
+.service-card[aria-pressed="true"]{border-color:var(--wine);background:#FAF4F6}
+.service-card .svc-title{font-weight:500;font-size:14px;color:var(--ink);display:flex;justify-content:space-between;align-items:center}
+.service-card .svc-meta{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--wine);font-weight:500}
+.service-card .svc-desc{font-size:12px;color:var(--stone);margin-top:2px;line-height:1.45}
+
+.date-rail{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.date-pill{border:1px solid var(--line);background:#fff;padding:10px 14px;display:flex;flex-direction:column;align-items:center;min-width:76px;cursor:pointer;font:inherit;transition:all .2s;color:var(--ink)}
+.date-pill:hover{border-color:var(--ink)}
+.date-pill[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--bone)}
+.date-pill .day{font-size:10px;letter-spacing:.15em;text-transform:uppercase;opacity:.7}
+.date-pill .num{font-size:18px;font-weight:400;margin-top:2px}
+
+.slots-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.slot-btn{border:1px solid var(--line);background:#fff;padding:12px 14px;font:inherit;font-size:13px;cursor:pointer;text-align:center;transition:all .2s;font-variant-numeric:tabular-nums;color:var(--ink)}
+.slot-btn:hover{border-color:var(--ink)}
+.slot-btn[aria-pressed="true"]{background:var(--wine);border-color:var(--wine);color:var(--bone)}
+
+.book-aside{grid-column:8 / span 5;position:sticky;top:124px;display:flex;flex-direction:column;gap:24px}
+.atelier-box{background:#fff;border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:18px}
+.atelier-box h3{margin:0;font-size:18px;font-weight:400;letter-spacing:-.01em}
+.atelier-box p{margin:0;font-size:13px;color:var(--stone);line-height:1.6}
+.atelier-box .tip-item{display:flex;gap:12px;font-size:13px;line-height:1.5}
+.atelier-box .tip-item span:first-child{color:var(--wine);font-weight:600}
+
+@media (max-width:980px){
+  .book-form-col,.book-aside{grid-column:1 / -1}
+  .book-aside{position:static}
+  .service-grid{grid-template-columns:minmax(0,1fr)}
+  .slots-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
 </head>
 <body>
 
-  <!-- Floating Transparent Navigation Header -->
-  <header class="header header-transparent">
-    <div class="container flex-between">
-      <!-- Top-Left Elegant Brand Logo -->
-      <a href="index.html" class="brand-logo">
-        SAVIAA
-        <span>BOUTIQUE</span>
-      </a>
+<div class="tape" aria-hidden="true"><div class="strip" id="strip"></div><div class="marker"></div><div class="read" id="read">0 cm</div></div>
+<header id="hdr">
+  <div class="bar px">
+    <button class="menu" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button>
+    <nav aria-label="Shop">
+      <a href="#/shop">Shop all</a>
+      <a href="#/shop/bridal">Bridal</a>
+      <a href="#/shop/festive">Festive</a>
+      <a href="#/shop/party">Party</a>
+    </nav>
+    <a class="logo" href="#/" aria-label="Saviaa home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="136 82 646 111" role="img" aria-label="SAVIAA"><path d="M175.35000000000002 192.1Q164.10000000000002 192.1 155.25000000000003 188.125Q146.40000000000003 184.15 141.3 175.97500000000002Q136.20000000000002 167.8 136.20000000000002 155.2V152.35H145.8V155.2Q145.8 169.75 154.125 176.725Q162.45000000000002 183.7 175.35000000000002 183.7Q188.40000000000003 183.7 195.45000000000002 177.625Q202.5 171.55 202.5 162.1Q202.5 155.8 199.425 151.97500000000002Q196.35000000000002 148.15 190.87500000000003 145.825Q185.40000000000003 143.5 178.20000000000002 141.7L168.60000000000002 139.3Q160.05 137.05 153.3 133.675Q146.55 130.3 142.65000000000003 124.82500000000002Q138.75000000000003 119.35000000000001 138.75000000000003 110.8Q138.75000000000003 102.25 143.175 95.95Q147.60000000000002 89.65 155.40000000000003 86.275Q163.20000000000002 82.9 173.55 82.9Q183.90000000000003 82.9 192.22500000000002 86.5Q200.55 90.10000000000001 205.425 97.075Q210.3 104.05 210.3 114.55V121.60000000000001H200.70000000000002V114.55Q200.70000000000002 106.3 197.10000000000002 101.2Q193.5 96.10000000000001 187.35000000000002 93.7Q181.20000000000002 91.3 173.55 91.3Q162.60000000000002 91.3 155.47500000000002 96.325Q148.35000000000002 101.35000000000001 148.35000000000002 110.8Q148.35000000000002 117.10000000000001 151.27500000000003 120.85000000000001Q154.20000000000002 124.60000000000001 159.52500000000003 126.85Q164.85000000000002 129.1 172.05 130.9L181.65000000000003 133.3Q189.90000000000003 135.25 196.8 138.475Q203.70000000000002 141.7 207.90000000000003 147.325Q212.10000000000002 152.95 212.10000000000002 162.1Q212.10000000000002 171.25 207.52500000000003 178.0Q202.95000000000002 184.75 194.70000000000002 188.425Q186.45000000000002 192.1 175.35000000000002 192.1ZM299.55 85.0 333.3 190.0H323.25L291.9 90.55H290.1L258.75 190.0H248.7L282.45 85.0ZM399.45 190.0 365.7 85.0H375.75L407.1 184.45H408.9L440.25 85.0H450.3L416.55 190.0ZM491.4 190.0V85.0H501.0V190.0ZM592.9499999999999 85.0 626.6999999999999 190.0H616.65L585.3 90.55H583.5L552.15 190.0H542.1L575.85 85.0ZM709.9499999999999 85.0 743.6999999999999 190.0H733.65L702.3 90.55H700.5L669.15 190.0H659.1L692.85 85.0Z" fill="currentColor"/><circle cx="771.9" cy="180.0" r="10" fill="#7A1F3D"/></svg></a>
+    <nav aria-label="Account">
+      <a href="#bespoke">Bespoke</a>
+      <a href="#/book">Book a fitting</a>
+      <button type="button" class="bagbtn" data-cart-open>Bag (<span data-cart-count>0</span>)</button>
+    </nav>
+  </div>
+</header>
 
-      <!-- Single Horizontal Navigation Row -->
-      <nav>
-        <ul class="nav-menu">
-          <li><a href="shop.html" class="nav-link">Shop Collection</a></li>
-          <li><a href="customizer.html" class="nav-link">Customize Blouse</a></li>
-          <li><a href="bridal.html" class="nav-link">Bridal Couture</a></li>
-          <li><a href="atelier.html" class="nav-link">Boutique &amp; Atelier</a></li>
-          <li><a href="appointments.html" class="nav-link">Book Appointment</a></li>
-        </ul>
-      </nav>
+<main id="top" data-view="home">
 
-      <!-- Top-Right Minimalist White Icons -->
-      <div class="header-actions">
-        <button class="icon-btn" aria-label="Search">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        </button>
-        <button class="icon-btn" aria-label="Account">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        </button>
-        <button id="open-wishlist-btn" class="icon-btn" aria-label="Saved Wishlist">&hearts; <span class="badge-count wishlist-count">0</span></button>
-        <button id="open-cart-btn" class="icon-btn" aria-label="Atelier Bag">
-          <svg width="18" height="20" viewBox="0 0 18 20" fill="none"><path d="M1 5H17V19H1V5Z" stroke="currentColor" stroke-width="1.5"/><path d="M5 7V4C5 2.34315 6.34315 1 8 1H10C11.6569 1 13 2.34315 13 4V7" stroke="currentColor" stroke-width="1.5"/></svg>
-          <span class="badge-count cart-count">0</span>
-        </button>
-        <button id="mobile-nav-toggle" class="icon-btn" aria-label="Toggle Menu" style="display: none;">&#9776;</button>
-      </div>
+<section class="hero">
+  <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1600&q=75" fetchpriority="high" decoding="async" alt="Woman in a red and brown silk saree">
+  <div class="row">
+    <div>
+      <div class="cap">The Festive Edit · 2026</div>
+      <p style="margin-top:12px">Blouses cut to one woman's measurements, and finished by hand in Pendurthi.</p>
     </div>
-  </header>
+    <a class="link" href="#/shop">Shop the edit</a>
+  </div>
+  <div class="wm" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="136 82 646 111" role="img" aria-label="SAVIAA"><path d="M175.35000000000002 192.1Q164.10000000000002 192.1 155.25000000000003 188.125Q146.40000000000003 184.15 141.3 175.97500000000002Q136.20000000000002 167.8 136.20000000000002 155.2V152.35H145.8V155.2Q145.8 169.75 154.125 176.725Q162.45000000000002 183.7 175.35000000000002 183.7Q188.40000000000003 183.7 195.45000000000002 177.625Q202.5 171.55 202.5 162.1Q202.5 155.8 199.425 151.97500000000002Q196.35000000000002 148.15 190.87500000000003 145.825Q185.40000000000003 143.5 178.20000000000002 141.7L168.60000000000002 139.3Q160.05 137.05 153.3 133.675Q146.55 130.3 142.65000000000003 124.82500000000002Q138.75000000000003 119.35000000000001 138.75000000000003 110.8Q138.75000000000003 102.25 143.175 95.95Q147.60000000000002 89.65 155.40000000000003 86.275Q163.20000000000002 82.9 173.55 82.9Q183.90000000000003 82.9 192.22500000000002 86.5Q200.55 90.10000000000001 205.425 97.075Q210.3 104.05 210.3 114.55V121.60000000000001H200.70000000000002V114.55Q200.70000000000002 106.3 197.10000000000002 101.2Q193.5 96.10000000000001 187.35000000000002 93.7Q181.20000000000002 91.3 173.55 91.3Q162.60000000000002 91.3 155.47500000000002 96.325Q148.35000000000002 101.35000000000001 148.35000000000002 110.8Q148.35000000000002 117.10000000000001 151.27500000000003 120.85000000000001Q154.20000000000002 124.60000000000001 159.52500000000003 126.85Q164.85000000000002 129.1 172.05 130.9L181.65000000000003 133.3Q189.90000000000003 135.25 196.8 138.475Q203.70000000000002 141.7 207.90000000000003 147.325Q212.10000000000002 152.95 212.10000000000002 162.1Q212.10000000000002 171.25 207.52500000000003 178.0Q202.95000000000002 184.75 194.70000000000002 188.425Q186.45000000000002 192.1 175.35000000000002 192.1ZM299.55 85.0 333.3 190.0H323.25L291.9 90.55H290.1L258.75 190.0H248.7L282.45 85.0ZM399.45 190.0 365.7 85.0H375.75L407.1 184.45H408.9L440.25 85.0H450.3L416.55 190.0ZM491.4 190.0V85.0H501.0V190.0ZM592.9499999999999 85.0 626.6999999999999 190.0H616.65L585.3 90.55H583.5L552.15 190.0H542.1L575.85 85.0ZM709.9499999999999 85.0 743.6999999999999 190.0H733.65L702.3 90.55H700.5L669.15 190.0H659.1L692.85 85.0Z" fill="currentColor"/><circle cx="771.9" cy="180.0" r="10" fill="#7A1F3D"/></svg></div>
+</section>
 
-  <!-- 1. 100VH FULL-SCREEN EDGE-TO-EDGE LUXURY EDITORIAL CAMPAIGN HERO -->
-  <section class="hero-campaign">
-    <!-- Edge-to-Edge Cinematic Fashion Photography -->
-    <div class="hero-campaign-bg">
-      <img src="assets/saviaa_hero_editorial.png" alt="SAVIAA Luxury Fashion Campaign" />
+<section class="intro">
+  <div class="cap" style="color:var(--stone)">The house</div>
+  <p>Saviaa is a blouse atelier in Pendurthi, Visakhapatnam. Every piece is cut to one woman's measurements and finished by hand, to sit beside the saree she loves.</p>
+</section>
+
+<section class="look" id="lookbook">
+  <div class="head">
+    <div><div class="cap" style="color:var(--stone);margin-bottom:14px">Lookbook · six occasions</div><h2>One blouse, made for each of her days.</h2></div>
+    <div class="ctrl"><span class="count" id="count">01 / 06</span><button type="button" id="prev" aria-label="Previous look"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="next" aria-label="Next look"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  </div>
+  <div class="rail" id="rail">
+    <figure><a href="#/product/p5" class="ph" style="display:block"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=600&q=75" alt="Look 01: Pink and orange silk, gold zari"></a><figcaption><b>Look 01 · Bridal</b><span>Pink and orange silk, gold zari</span></figcaption></figure>
+    <figure><a href="#/product/p6" class="ph" style="display:block"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1679006831648-7c9ea12e5807?auto=format&fit=crop&w=600&q=75" alt="Look 02: Green silk, temple jewellery"></a><figcaption><b>Look 02 · Festive</b><span>Green silk, temple jewellery</span></figcaption></figure>
+    <figure><a href="#/product/p7" class="ph" style="display:block"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1641699862936-be9f49b1c38d?auto=format&fit=crop&w=600&q=75" alt="Look 03: Purple and gold, elbow sleeve"></a><figcaption><b>Look 03 · Sangeet</b><span>Purple and gold, elbow sleeve</span></figcaption></figure>
+    <figure><a href="#/product/p2" class="ph" style="display:block"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1678705730064-a7ecbab4b3fb?auto=format&fit=crop&w=600&q=75" alt="Look 04: Ivory with red border"></a><figcaption><b>Look 04 · Pooja</b><span>Ivory with red border</span></figcaption></figure>
+    <figure><a href="#/product/p3" class="ph" style="display:block"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1610189012906-4c0aa9b9781e?auto=format&fit=crop&w=600&q=75" alt="Look 05: Blue and yellow brocade"></a><figcaption><b>Look 05 · Reception</b><span>Blue and yellow brocade</span></figcaption></figure>
+    <figure><a href="#/product/p8" class="ph" style="display:block"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1610047614256-023d7c028d0b?auto=format&fit=crop&w=600&q=75" alt="Look 06: Red and gold, deep back"></a><figcaption><b>Look 06 · Evening</b><span>Red and gold, deep back</span></figcaption></figure>
+  </div>
+  <div class="lprog" aria-hidden="true"><i id="lbar"></i></div>
+</section>
+
+<section class="bespoke" id="bespoke">
+  <div class="copy">
+    <div class="cap" style="color:var(--wine)">Bespoke</div>
+    <h2>Every blouse begins with you.</h2>
+    <p>Bring your saree to the atelier, or start from home. We take your measurements, help you choose the neckline, sleeve and back, and cut a pattern that is yours alone.</p>
+    <ol>
+      <li><span>01</span>Consultation and measurements</li>
+      <li><span>02</span>Design, fabric and lining</li>
+      <li><span>03</span>Trial fitting</li>
+      <li><span>04</span>Final piece, finished by hand</li>
+    </ol>
+    <div><a class="link" href="#/book" style="color:var(--wine)">Book a fitting</a></div>
+  </div>
+  <div class="img ph"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1641699862936-be9f49b1c38d?auto=format&fit=crop&w=800&q=75" alt="Woman in a purple and gold saree"></div>
+</section>
+
+<section class="pieces" id="pieces">
+  <div class="head"><div><h2>New pieces</h2><div class="hint" style="margin-top:6px">Hover a piece to see its sample measurements.</div></div><a class="link" href="#/shop">Shop all</a></div>
+  <div class="grid4">
+    <a href="#/product/p1"><div class="ph"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1610030469839-f909584b43f1?auto=format&fit=crop&w=500&q=75" alt="Red and brown silk saree look"><div class="chalk" aria-hidden="true"><svg viewBox="0 0 300 400" preserveAspectRatio="none"><g fill="none" stroke="#fff" stroke-width="1" stroke-dasharray="4 4"><path d="M120 92 Q150 128 180 92"/><path d="M150 112 L150 150"/><path d="M78 118 L52 196"/><path d="M96 232 L204 232"/></g><text x="160" y="146">Neck 7"</text><text x="20" y="214">Sleeve 10"</text><text x="104" y="252">Waist 28"</text></svg></div></div><div class="t"><span>Raw silk boat-neck blouse</span><span data-price="p1"></span></div></a>
+    <a href="#/product/p2"><div class="ph"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1678705730064-a7ecbab4b3fb?auto=format&fit=crop&w=500&q=75" alt="White and red saree look"><div class="chalk" aria-hidden="true"><svg viewBox="0 0 300 400" preserveAspectRatio="none"><g fill="none" stroke="#fff" stroke-width="1" stroke-dasharray="4 4"><path d="M120 92 Q150 128 180 92"/><path d="M150 112 L150 150"/><path d="M78 118 L52 196"/><path d="M96 232 L204 232"/></g><text x="160" y="146">Neck 6"</text><text x="20" y="214">Sleeve 11"</text><text x="104" y="252">Waist 30"</text></svg></div></div><div class="t"><span>Kanjeevaram-border blouse</span><span data-price="p2"></span></div></a>
+    <a href="#/product/p3"><div class="ph"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1610189012906-4c0aa9b9781e?auto=format&fit=crop&w=500&q=75" alt="Blue and yellow saree look"><div class="chalk" aria-hidden="true"><svg viewBox="0 0 300 400" preserveAspectRatio="none"><g fill="none" stroke="#fff" stroke-width="1" stroke-dasharray="4 4"><path d="M120 92 Q150 128 180 92"/><path d="M150 112 L150 150"/><path d="M78 118 L52 196"/><path d="M96 232 L204 232"/></g><text x="160" y="146">Neck 8"</text><text x="20" y="214">Sleeve 9"</text><text x="104" y="252">Waist 27"</text></svg></div></div><div class="t"><span>Elbow-sleeve brocade blouse</span><span data-price="p3"></span></div></a>
+    <a href="#/product/p4"><div class="ph"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1727430228383-aa1fb59db8bf?auto=format&fit=crop&w=500&q=75" alt="Woman posing in a saree"><div class="chalk" aria-hidden="true"><svg viewBox="0 0 300 400" preserveAspectRatio="none"><g fill="none" stroke="#fff" stroke-width="1" stroke-dasharray="4 4"><path d="M120 92 Q150 128 180 92"/><path d="M150 112 L150 150"/><path d="M78 118 L52 196"/><path d="M96 232 L204 232"/></g><text x="160" y="146">Neck 9"</text><text x="20" y="214">Sleeve 12"</text><text x="104" y="252">Waist 29"</text></svg></div></div><div class="t"><span>Deep-back silk blouse</span><span data-price="p4"></span></div></a>
+  </div>
+</section>
+
+<section class="atelier">
+  <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1610047614256-023d7c028d0b?auto=format&fit=crop&w=1400&q=75" alt="Woman in a red and gold saree seated in a wooden armchair">
+  <div class="txt">
+    <div class="cap">The atelier · Pendurthi, Visakhapatnam</div>
+    <h2>Every woman is shaped differently. Her blouse should be too.</h2>
+    <a class="link" href="#/book">Book a fitting</a>
+  </div>
+</section>
+
+<section class="measure" id="slip">
+  <div class="copy">
+    <div class="cap" style="color:var(--wine)">Start from home</div>
+    <h2>Measure yourself, the way our tailors do.</h2>
+    <p>Slide each tape to your measurement. Fill what you know, skip the rest, and send it to us on WhatsApp. We'll call to check every number before we cut.</p>
+    <a class="link" href="#bespoke">How to measure yourself</a>
+  </div>
+  <form class="panel" id="mForm" autocomplete="off">
+    <div class="mhead"><span class="cap">Your measurements</span><div class="seg" role="group" aria-label="Units"><button type="button" data-u="in" aria-pressed="true">Inches</button><button type="button" data-u="cm" aria-pressed="false">CM</button></div></div>
+    <div class="mrows">
+      <div class="mrow"><div class="top"><label for="m-bust">Bust</label><output class="unset" id="o-bust" for="m-bust">—</output></div><input class="tapein unset" type="range" id="m-bust" data-min="26" data-max="50" min="26" max="50" step="0.25" value="38.0"><div class="mscale"><span id="lo-bust">26</span><span id="hi-bust">50</span></div></div>
+      <div class="mrow"><div class="top"><label for="m-waist">Waist</label><output class="unset" id="o-waist" for="m-waist">—</output></div><input class="tapein unset" type="range" id="m-waist" data-min="22" data-max="46" min="22" max="46" step="0.25" value="34.0"><div class="mscale"><span id="lo-waist">22</span><span id="hi-waist">46</span></div></div>
+      <div class="mrow"><div class="top"><label for="m-shoulder">Shoulder</label><output class="unset" id="o-shoulder" for="m-shoulder">—</output></div><input class="tapein unset" type="range" id="m-shoulder" data-min="12" data-max="18" min="12" max="18" step="0.25" value="15.0"><div class="mscale"><span id="lo-shoulder">12</span><span id="hi-shoulder">18</span></div></div>
+      <div class="mrow"><div class="top"><label for="m-length">Blouse length</label><output class="unset" id="o-length" for="m-length">—</output></div><input class="tapein unset" type="range" id="m-length" data-min="12" data-max="18" min="12" max="18" step="0.25" value="15.0"><div class="mscale"><span id="lo-length">12</span><span id="hi-length">18</span></div></div>
+      <div class="mrow"><div class="top"><label for="m-sleeve">Sleeve length</label><output class="unset" id="o-sleeve" for="m-sleeve">—</output></div><input class="tapein unset" type="range" id="m-sleeve" data-min="0" data-max="24" min="0" max="24" step="0.25" value="12.0"><div class="mscale"><span id="lo-sleeve">0</span><span id="hi-sleeve">24</span></div></div>
+      <div class="mrow"><div class="top"><label for="m-arm">Arm round</label><output class="unset" id="o-arm" for="m-arm">—</output></div><input class="tapein unset" type="range" id="m-arm" data-min="8" data-max="18" min="8" max="18" step="0.25" value="13.0"><div class="mscale"><span id="lo-arm">8</span><span id="hi-arm">18</span></div></div>
+      <div class="mrow"><div class="top"><label for="m-fneck">Front neck depth</label><output class="unset" id="o-fneck" for="m-fneck">—</output></div><input class="tapein unset" type="range" id="m-fneck" data-min="3" data-max="12" min="3" max="12" step="0.25" value="7.5"><div class="mscale"><span id="lo-fneck">3</span><span id="hi-fneck">12</span></div></div>
+      <div class="mrow"><div class="top"><label for="m-bneck">Back neck depth</label><output class="unset" id="o-bneck" for="m-bneck">—</output></div><input class="tapein unset" type="range" id="m-bneck" data-min="3" data-max="14" min="3" max="14" step="0.25" value="8.5"><div class="mscale"><span id="lo-bneck">3</span><span id="hi-bneck">14</span></div></div>
     </div>
+    <div class="mnotes"><label for="m-notes">Anything else?</label><textarea id="m-notes" rows="2" placeholder="Saree colour, the design you have in mind, your event date"></textarea></div>
+    <div class="mfoot"><span id="mCount">0 of 8 measurements added</span><button class="btn-w" type="submit">Send on WhatsApp <span aria-hidden="true">→</span></button></div>
+  </form>
+</section>
 
-    <!-- Soft Ambient Overlay -->
-    <div class="hero-campaign-overlay"></div>
+<section class="gram">
+  <div class="head"><h2>Worn by you</h2><a class="link" href="#top">Follow [INSTAGRAM HANDLE]</a></div>
+  <div class="grid6">
+    <a href="#top" class="ph"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1610202631408-fa6ba0f39ca3?auto=format&fit=crop&w=360&q=75" alt="Customer in a blue and gold outfit"></a>
+    <a href="#top" class="ph"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1706943262454-84ee74854346?auto=format&fit=crop&w=360&q=75" alt="Customer in a yellow and blue saree"></a>
+    <a href="#top" class="ph"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1610047614222-d33c39abfab2?auto=format&fit=crop&w=360&q=75" alt="Customer in a red and white saree"></a>
+    <a href="#top" class="ph"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1610030469668-8e9f641aaf27?auto=format&fit=crop&w=360&q=75" alt="Customer beside a red wall"></a>
+    <a href="#top" class="ph"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1610047592780-aa246f5635c2?auto=format&fit=crop&w=360&q=75" alt="Customer in a white and brown saree"></a>
+    <a href="#top" class="ph"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1609748340041-f5d61e061ebc?auto=format&fit=crop&w=360&q=75" alt="Customer in green and white"></a>
+  </div>
+</section>
 
-    <!-- Right Side Minimalist Editorial Content -->
-    <div class="hero-campaign-content">
-      <div class="hero-campaign-text-block fade-up">
-        <div class="hero-campaign-label">ROYAL BRIDAL COUTURE &bull; SPRING / SUMMER '26</div>
-        <h1 class="hero-campaign-title">Handcrafted Zardozi Blouses</h1>
-        <p class="hero-campaign-subtitle">Pure handloom Mulberry raw silks and bullion zari embroidery, tailored in precision bespoke fitting.</p>
-        <a href="shop.html" class="btn-thin-outline">Shop Collection &rarr;</a>
-      </div>
+<section class="visit" id="visit">
+  <div><h3>The atelier</h3><p>[Street address]<br>Pendurthi, Visakhapatnam</p></div>
+  <div><h3>Fittings by appointment</h3><p>[Opening hours]<br>WhatsApp [+91 number]</p></div>
+  <div><h3>Shop online</h3><p>saviaa.in<br>Delivery across India</p></div>
+</section>
+
+</main>
+<main id="page" data-view="page" hidden></main>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Your bag" aria-hidden="true">
+  <div class="dhead"><span class="cap">Your bag (<span data-cart-count>0</span>)</span><button type="button" class="x" data-cart-close aria-label="Close bag"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <div class="dbody" id="dbody"></div>
+  <div class="dfoot" id="dfoot"></div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="hem" aria-hidden="true"><div class="s"></div><div id="hemNums"></div></div>
+<footer>
+  <div class="top">
+    <div style="max-width:340px;display:flex;flex-direction:column;gap:14px"><span class="cap" style="color:#8f8a85">The atelier</span><p style="margin:0;font-size:22px;line-height:1.35;font-weight:300;color:var(--bone)">Custom blouses, cut to one woman at a time. Pendurthi, Visakhapatnam.</p></div>
+    <div class="cols">
+      <div><span class="cap">Shop</span><a href="#/shop">Shop all</a><a href="#/shop/bridal">Bridal</a><a href="#/shop/festive">Festive</a><a href="#/shop/party">Party</a><a href="#/shop/everyday">Everyday</a></div>
+      <div><span class="cap">Client care</span><a href="#/book">Book a fitting</a><a href="#bespoke">Measurement guide</a><a href="#/book">Contact</a><a href="#/saviaa">Atelier CRM</a></div>
+      <div><span class="cap">Follow</span><a href="#top">Instagram</a><a href="#top">WhatsApp</a></div>
     </div>
-  </section>
+  </div>
+  <div class="huge" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="136 82 646 111" role="img" aria-label="SAVIAA"><path d="M175.35000000000002 192.1Q164.10000000000002 192.1 155.25000000000003 188.125Q146.40000000000003 184.15 141.3 175.97500000000002Q136.20000000000002 167.8 136.20000000000002 155.2V152.35H145.8V155.2Q145.8 169.75 154.125 176.725Q162.45000000000002 183.7 175.35000000000002 183.7Q188.40000000000003 183.7 195.45000000000002 177.625Q202.5 171.55 202.5 162.1Q202.5 155.8 199.425 151.97500000000002Q196.35000000000002 148.15 190.87500000000003 145.825Q185.40000000000003 143.5 178.20000000000002 141.7L168.60000000000002 139.3Q160.05 137.05 153.3 133.675Q146.55 130.3 142.65000000000003 124.82500000000002Q138.75000000000003 119.35000000000001 138.75000000000003 110.8Q138.75000000000003 102.25 143.175 95.95Q147.60000000000002 89.65 155.40000000000003 86.275Q163.20000000000002 82.9 173.55 82.9Q183.90000000000003 82.9 192.22500000000002 86.5Q200.55 90.10000000000001 205.425 97.075Q210.3 104.05 210.3 114.55V121.60000000000001H200.70000000000002V114.55Q200.70000000000002 106.3 197.10000000000002 101.2Q193.5 96.10000000000001 187.35000000000002 93.7Q181.20000000000002 91.3 173.55 91.3Q162.60000000000002 91.3 155.47500000000002 96.325Q148.35000000000002 101.35000000000001 148.35000000000002 110.8Q148.35000000000002 117.10000000000001 151.27500000000003 120.85000000000001Q154.20000000000002 124.60000000000001 159.52500000000003 126.85Q164.85000000000002 129.1 172.05 130.9L181.65000000000003 133.3Q189.90000000000003 135.25 196.8 138.475Q203.70000000000002 141.7 207.90000000000003 147.325Q212.10000000000002 152.95 212.10000000000002 162.1Q212.10000000000002 171.25 207.52500000000003 178.0Q202.95000000000002 184.75 194.70000000000002 188.425Q186.45000000000002 192.1 175.35000000000002 192.1ZM299.55 85.0 333.3 190.0H323.25L291.9 90.55H290.1L258.75 190.0H248.7L282.45 85.0ZM399.45 190.0 365.7 85.0H375.75L407.1 184.45H408.9L440.25 85.0H450.3L416.55 190.0ZM491.4 190.0V85.0H501.0V190.0ZM592.9499999999999 85.0 626.6999999999999 190.0H616.65L585.3 90.55H583.5L552.15 190.0H542.1L575.85 85.0ZM709.9499999999999 85.0 743.6999999999999 190.0H733.65L702.3 90.55H700.5L669.15 190.0H659.1L692.85 85.0Z" fill="currentColor"/><circle cx="771.9" cy="180.0" r="10" fill="#7A1F3D"/></svg></div>
+  <div class="bottom"><span>© 2026 Saviaa</span><a href="#/saviaa" style="opacity:.6;font-size:12px;text-decoration:underline;text-underline-offset:3px">Atelier CRM (/saviaa)</a><span>Pendurthi, Visakhapatnam</span></div>
+</footer>
 
-  <!-- 2. FEATURED BLOUSES (Bestsellers Grid) -->
-  <section class="section-padding bg-offwhite">
-    <div class="container">
-      <div class="flex-between" style="margin-bottom: 3rem;">
-        <div>
-          <span class="subheading">MOST LOVED CREATIONS</span>
-          <h2>Featured Designer Blouses</h2>
-        </div>
-        <a href="shop.html" class="btn-secondary" style="padding: 0.65rem 1.5rem; font-size: 0.65rem;">View All Bestsellers &rarr;</a>
-      </div>
+<script>
+const h=document.getElementById('hdr');
+const set=()=>h.classList.toggle('solid',document.body.dataset.view!=='home'||scrollY>window.innerHeight*0.6);
+addEventListener('scroll',set,{passive:true});set();
 
-      <div id="featured-products-grid" class="grid grid-4">
-        <!-- Dynamically rendered via app.js -->
+/* tape: 0–150 cm across the page */
+const strip=document.getElementById('strip'), read=document.getElementById('read');
+let html=''; for(let c=0;c<=150;c++){ html+=`<span style="left:${c*40}px">${c}</span>`; } strip.innerHTML=html;
+const tape=()=>{const max=document.documentElement.scrollHeight-innerHeight;const p=max>0?scrollY/max:0;const cm=p*150;strip.style.transform=`translateX(${-cm*40}px)`;read.textContent=cm.toFixed(1)+' cm';};
+addEventListener('scroll',tape,{passive:true});addEventListener('resize',tape);tape();
+
+/* lookbook rail */
+const rail=document.getElementById('rail'), figs=[...rail.children], count=document.getElementById('count');
+const step=d=>{const w=figs[0].getBoundingClientRect().width+12;rail.scrollBy({left:d*w,behavior:'smooth'});};
+document.getElementById('prev').onclick=()=>step(-1);
+document.getElementById('next').onclick=()=>step(1);
+rail.addEventListener('scroll',()=>{const w=figs[0].getBoundingClientRect().width+12;const i=Math.min(figs.length,Math.round(rail.scrollLeft/w)+1);count.textContent=String(i).padStart(2,'0')+' / '+String(figs.length).padStart(2,'0');},{passive:true});
+
+/* measure tapes */
+let unit='in';
+const ins=[...document.querySelectorAll('.tapein')];
+const fmt=v=>(Math.round(v*4)/4).toFixed(unit==='in'?2:1).replace(/\.?0+$/,'');
+function show(el){const o=document.getElementById('o-'+el.id.slice(2));if(el.classList.contains('unset')){o.textContent='—';o.className='unset';return;}o.className='';o.innerHTML=fmt(+el.value)+'<small>'+unit.toUpperCase()+'</small>';}
+function counts(){const n=ins.filter(x=>!x.classList.contains('unset')).length;document.getElementById('mCount').textContent=n+' of '+ins.length+' measurements added';}
+ins.forEach(el=>{el.addEventListener('input',()=>{el.classList.remove('unset');show(el);counts();});show(el);});
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{
+  if(b.dataset.u===unit)return; const k=b.dataset.u==='cm'?2.54:1/2.54; unit=b.dataset.u;
+  document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  ins.forEach(el=>{const v=+el.value*k;const mn=+el.dataset.min*(unit==='cm'?2.54:1),mx=+el.dataset.max*(unit==='cm'?2.54:1);
+    el.min=mn.toFixed(1);el.max=mx.toFixed(1);el.step=unit==='cm'?0.5:0.25;el.value=v;
+    document.getElementById('lo-'+el.id.slice(2)).textContent=Math.round(mn);document.getElementById('hi-'+el.id.slice(2)).textContent=Math.round(mx);show(el);});
+});
+document.getElementById('mForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const rows=ins.filter(x=>!x.classList.contains('unset')).map(x=>`${document.querySelector('label[for="'+x.id+'"]').textContent}: ${fmt(+x.value)} ${unit}`);
+  const notes=document.getElementById('m-notes').value.trim();
+  const measObj={};
+  ins.filter(x=>!x.classList.contains('unset')).forEach(x=>{
+    measObj[document.querySelector('label[for="'+x.id+'"]').textContent] = `${fmt(+x.value)} ${unit}`;
+  });
+  if (Object.keys(measObj).length) {
+    try {
+      const slips = getSlips();
+      slips.unshift({
+        id: 'SLIP-' + Date.now().toString().slice(-4),
+        name: 'Client (WhatsApp)',
+        phone: '',
+        date: 'Today, ' + new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }),
+        unit,
+        measurements: measObj,
+        notes,
+        status: 'New'
+      });
+      saveSlips(slips);
+    } catch(err) {}
+  }
+  const msg='Hi Saviaa, here are my blouse measurements:\n'+rows.join('\n')+(notes?'\nNotes: '+notes:'');
+  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener');
+});
+
+/* lookbook progress */
+const lbar=document.getElementById('lbar');
+rail.addEventListener('scroll',()=>{const max=rail.scrollWidth-rail.clientWidth;lbar.style.width=(16.6+(max>0?rail.scrollLeft/max:0)*83.4)+'%';},{passive:true});
+
+/* hem numbers */
+(()=>{const h=document.getElementById('hemNums');let t='';for(let c=0;c<=60;c++)t+=`<span style="left:${c*40}px">${c}</span>`;h.innerHTML=t;})();
+/* ================= SHOP =================
+   Catalogue. PRICES AND NAMES ARE SAMPLES – replace with Saviaa's real ones.
+   Images are Unsplash stand-ins – replace with your own product photos. */
+const IMG = (id, w = 600, q = 75) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=${q}`;
+const CATS = { bridal: 'Bridal', festive: 'Festive', party: 'Party', everyday: 'Everyday' };
+const P = [
+  { id:'p1', name:'Raw silk boat-neck blouse', cat:'bridal', price:3450, tag:'Bestseller', imgs:['1610030469839-f909584b43f1','1610030469983-98e550d6193c','1610030469668-8e9f641aaf27'], desc:'A clean boat neck in raw silk with elbow sleeves and a hand-finished hem. Made to sit flat on the shoulder under heavy silk sarees.', neck:'Boat', sleeve:'Elbow' },
+  { id:'p2', name:'Kanjeevaram-border blouse', cat:'festive', price:2850, imgs:['1678705730064-a7ecbab4b3fb','1610047614222-d33c39abfab2','1610047592780-aa246f5635c2'], desc:'Cut from your saree\'s own border, or ours. Round neck, elbow sleeves and a contrast piping finish.', neck:'Round', sleeve:'Elbow' },
+  { id:'p3', name:'Elbow-sleeve brocade blouse', cat:'festive', price:3100, tag:'New', imgs:['1610189012906-4c0aa9b9781e','1706943262454-84ee74854346','1610202631408-fa6ba0f39ca3'], desc:'Soft brocade with a structured shoulder and princess seams for a close, comfortable fit.', neck:'Round', sleeve:'Elbow' },
+  { id:'p4', name:'Deep-back silk blouse', cat:'party', price:2950, imgs:['1727430228383-aa1fb59db8bf','1610030469983-98e550d6193c','1641699862936-be9f49b1c38d'], desc:'A deep U-back with tie-up latkans. Fully lined, with hidden hooks at the front.', neck:'Sweetheart', sleeve:'Short' },
+  { id:'p5', name:'Zari bridal blouse', cat:'bridal', price:6450, tag:'Bridal', imgs:['1617627143750-d86bc21e42bb','1610030469839-f909584b43f1','1610047614256-023d7c028d0b'], desc:'Heavy zari work on silk with a high back and elbow sleeves. Includes two trial fittings.', neck:'Round', sleeve:'Elbow' },
+  { id:'p6', name:'Temple-border festive blouse', cat:'festive', price:2650, imgs:['1679006831648-7c9ea12e5807','1610189012906-4c0aa9b9781e','1678705730064-a7ecbab4b3fb'], desc:'A traditional cut with temple-border sleeves, made for pooja mornings and long festival days.', neck:'Round', sleeve:'Elbow' },
+  { id:'p7', name:'Sangeet sweetheart blouse', cat:'party', price:3650, tag:'New', imgs:['1641699862936-be9f49b1c38d','1727430228383-aa1fb59db8bf','1610202631408-fa6ba0f39ca3'], desc:'Sweetheart neckline, puff sleeves and a keyhole back. Light enough to dance in.', neck:'Sweetheart', sleeve:'Puff' },
+  { id:'p8', name:'Floral evening blouse', cat:'party', price:2750, imgs:['1610047614256-023d7c028d0b','1610047614222-d33c39abfab2','1610047592780-aa246f5635c2'], desc:'Printed silk with a square neck and three-quarter sleeves for receptions and dinners.', neck:'Square', sleeve:'Three-quarter' },
+  { id:'p9', name:'Cotton office blouse', cat:'everyday', price:1450, imgs:['1609748340041-f5d61e061ebc','1610030469668-8e9f641aaf27','1706943262454-84ee74854346'], desc:'Breathable cotton, high neck and elbow sleeves. Made for long days and weekly wear.', neck:'High', sleeve:'Elbow' },
+  { id:'p10', name:'Everyday printed blouse', cat:'everyday', price:1250, imgs:['1706943262454-84ee74854346','1609748340041-f5d61e061ebc','1610202631408-fa6ba0f39ca3'], desc:'Soft printed cotton with a round neck and short sleeves. Easy to wash, easy to wear.', neck:'Round', sleeve:'Short' },
+  { id:'p11', name:'Blue-gold reception blouse', cat:'party', price:3950, imgs:['1610202631408-fa6ba0f39ca3','1610189012906-4c0aa9b9781e','1641699862936-be9f49b1c38d'], desc:'Gold-thread embroidery on deep blue silk, with a V-neck and full sleeves.', neck:'V', sleeve:'Full' },
+  { id:'p12', name:'Ivory pooja blouse', cat:'festive', price:2250, imgs:['1610047614222-d33c39abfab2','1678705730064-a7ecbab4b3fb','1679006831648-7c9ea12e5807'], desc:'Ivory silk with a red piping finish. A quiet, classic cut for temple visits.', neck:'Round', sleeve:'Elbow' },
+];
+const OPT = {
+  colours: [['Wine','#7A1F3D'],['Black','#111111'],['Ivory','#EFE7D8'],['Rose','#C4577B'],['Mustard','#C9952B'],['Peacock','#1F5A5A']],
+  necks: ['Round','Boat','V','Sweetheart','Square','High'],
+  sleeves: ['Sleeveless','Short','Elbow','Three-quarter','Full','Puff'],
+  backs: [['Plain',0],['Deep U',0],['Keyhole',0],['Tie-up with latkans',250]],
+  fabric: [['I\'ll send my saree / fabric',0],['Use Saviaa fabric',800]],
+  fit: ['My measurements','Standard size','Fitting at the atelier'],
+  sizes: ['XS (32)','S (34)','M (36)','L (38)','XL (40)','XXL (42)'],
+};
+const DELIVERY = { pickup:['Pick up at the atelier','Pendurthi, Visakhapatnam',0], vizag:['Delivery in Visakhapatnam','2–3 days after stitching',100], india:['Delivery across India','5–7 days after stitching',250] }; // SAMPLE charges
+const TAPES = [['bust','Bust',26,50],['waist','Waist',22,46],['shoulder','Shoulder',12,18],['length','Blouse length',12,18],['sleeve','Sleeve length',0,24],['fneck','Front neck depth',3,12],['bneck','Back neck depth',3,14]];
+
+const inr = n => '₹' + n.toLocaleString('en-IN');
+const byId = id => P.find(p => p.id === id);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const page = document.getElementById('page'), home = document.getElementById('top');
+
+document.querySelectorAll('[data-price]').forEach(el => { const p = byId(el.dataset.price); if (p) el.textContent = inr(p.price); });
+
+/* ---------- CRM & Atelier Operations Storage ---------- */
+const DEFAULT_ORDERS = [
+  {
+    no: 'SV924102',
+    name: 'Ananya Sharma',
+    phone: '9848022331',
+    date: 'Today, 10:15 AM',
+    items: [
+      { id: 'p1', qty: 1, opts: { colour: 'Wine', neck: 'Boat', sleeve: 'Elbow', back: 'Deep U', fabric: 'Raw silk', fit: 'My measurements', meas: 'Bust 36in, Waist 28in, Shoulder 14.5in, Sleeve 11in, Front neck 7in, Back neck 9in' }, extra: 0 }
+    ],
+    ship: 'vizag',
+    pay: 'UPI',
+    total: 3550,
+    note: 'Matching wedding reception saree. Needs trial fitting by Friday.',
+    status: 'Pattern Cutting'
+  },
+  {
+    no: 'SV883190',
+    name: 'Divya Rao',
+    phone: '9989012345',
+    date: 'Yesterday, 4:30 PM',
+    items: [
+      { id: 'p5', qty: 1, opts: { colour: 'Rose', neck: 'Round', sleeve: 'Elbow', back: 'Tie-up with latkans', fabric: 'Use Saviaa fabric', fit: 'Fitting at the atelier', meas: '' }, extra: 1050 }
+    ],
+    ship: 'pickup',
+    pay: 'Pay at atelier',
+    total: 7500,
+    note: 'Bridal muhurtham piece. Advance deposit received at Pendurthi boutique.',
+    status: 'Tailoring & Zari'
+  },
+  {
+    no: 'SV719324',
+    name: 'Priya Reddy',
+    phone: '9440187654',
+    date: '02 Nov, 2:10 PM',
+    items: [
+      { id: 'p2', qty: 1, opts: { colour: 'Ivory', neck: 'Round', sleeve: 'Elbow', back: 'Plain', fabric: 'I\'ll send my saree / fabric', fit: 'Standard size', size: 'M (36)', meas: '' }, extra: 0 }
+    ],
+    ship: 'vizag',
+    pay: 'UPI',
+    total: 2950,
+    note: 'Temple pooja wear. Border carefully matched.',
+    status: 'Trial Fitting'
+  },
+  {
+    no: 'SV650119',
+    name: 'Sneha Varma',
+    phone: '9121098765',
+    date: '01 Nov, 11:45 AM',
+    items: [
+      { id: 'p7', qty: 1, opts: { colour: 'Peacock', neck: 'Sweetheart', sleeve: 'Puff', back: 'Keyhole', fabric: 'Use Saviaa fabric', fit: 'My measurements', meas: 'Bust 34in, Waist 27in, Length 14in' }, extra: 800 }
+    ],
+    ship: 'india',
+    pay: 'Card',
+    total: 4700,
+    note: 'Sangeet function in Hyderabad.',
+    status: 'Pending Review'
+  },
+  {
+    no: 'SV541289',
+    name: 'Kavitha Naidu',
+    phone: '9866123456',
+    date: '28 Oct, 6:00 PM',
+    items: [
+      { id: 'p10', qty: 2, opts: { colour: 'Black', neck: 'Round', sleeve: 'Short', back: 'Plain', fabric: 'I\'ll send my saree / fabric', fit: 'Standard size', size: 'L (38)', meas: '' }, extra: 0 }
+    ],
+    ship: 'pickup',
+    pay: 'UPI',
+    total: 2500,
+    note: 'Comfort daily office blouses.',
+    status: 'Delivered'
+  }
+];
+
+const DEFAULT_SLIPS = [
+  {
+    id: 'SLIP-4019',
+    name: 'Meera Chalasani',
+    phone: '9701234567',
+    date: 'Today, 9:20 AM',
+    unit: 'in',
+    measurements: { 'Bust': '35 in', 'Waist': '28.5 in', 'Shoulder': '14 in', 'Blouse length': '14.5 in', 'Sleeve length': '10.5 in', 'Arm round': '12.5 in', 'Front neck depth': '7 in', 'Back neck depth': '8.5 in' },
+    notes: 'Kanjeevaram silk border to be placed precisely along the sleeve hem.',
+    status: 'Confirmed'
+  },
+  {
+    id: 'SLIP-3982',
+    name: 'Lavanya Kumari',
+    phone: '9849112233',
+    date: '03 Nov, 5:15 PM',
+    unit: 'in',
+    measurements: { 'Bust': '38 in', 'Waist': '32 in', 'Shoulder': '15.5 in', 'Blouse length': '15 in', 'Sleeve length': '11 in', 'Arm round': '13.5 in', 'Front neck depth': '6.5 in', 'Back neck depth': '10 in' },
+    notes: 'Deep back with custom handmade silk dori and matching latkans.',
+    status: 'New'
+  }
+];
+
+const getOrders = () => {
+  try {
+    const s = localStorage.getItem('saviaa-orders');
+    return s ? JSON.parse(s) : DEFAULT_ORDERS;
+  } catch (e) {
+    return DEFAULT_ORDERS;
+  }
+};
+const saveOrders = (orders) => {
+  try {
+    localStorage.setItem('saviaa-orders', JSON.stringify(orders));
+  } catch (e) {}
+};
+const getSlips = () => {
+  try {
+    const s = localStorage.getItem('saviaa-measurements');
+    return s ? JSON.parse(s) : DEFAULT_SLIPS;
+  } catch (e) {
+    return DEFAULT_SLIPS;
+  }
+};
+const saveSlips = (slips) => {
+  try {
+    localStorage.setItem('saviaa-measurements', JSON.stringify(slips));
+  } catch (e) {}
+};
+
+const DEFAULT_APPOINTMENTS = [
+  {
+    id: 'BK-5201',
+    name: 'Radhika Varma',
+    phone: '9848123456',
+    service: 'Bridal Trousseau Consultation',
+    date: 'Tomorrow, 06 Nov',
+    slot: '11:30 AM',
+    notes: 'Bringing 3 Kanjeevaram sarees for December wedding reception.',
+    status: 'Confirmed'
+  },
+  {
+    id: 'BK-5188',
+    name: 'Sravani Gottipati',
+    phone: '9440987654',
+    service: 'Bespoke Blouse Fitting & Cut',
+    date: 'Friday, 07 Nov',
+    slot: '04:45 PM',
+    notes: 'Boat neck pattern drafting with tissue silk fabric.',
+    status: 'New'
+  },
+  {
+    id: 'BK-5142',
+    name: 'Deepika Mohan',
+    phone: '9989554433',
+    service: 'Trial Fitting & Adjustments',
+    date: 'Saturday, 08 Nov',
+    slot: '02:30 PM',
+    notes: 'Checking sleeve fit for wedding reception blouse.',
+    status: 'Confirmed'
+  }
+];
+
+const getAppointments = () => {
+  try {
+    const s = localStorage.getItem('saviaa-appointments');
+    return s ? JSON.parse(s) : DEFAULT_APPOINTMENTS;
+  } catch (e) {
+    return DEFAULT_APPOINTMENTS;
+  }
+};
+const saveAppointments = (apts) => {
+  try {
+    localStorage.setItem('saviaa-appointments', JSON.stringify(apts));
+  } catch (e) {}
+};
+
+/* ---------- cart (saved in this browser) ---------- */
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem('saviaa-cart') || '[]'); } catch (e) { cart = []; }
+const save = () => { try { localStorage.setItem('saviaa-cart', JSON.stringify(cart)); } catch (e) {} };
+const unitPrice = it => byId(it.id).price + (it.extra || 0);
+const subtotal = () => cart.reduce((a, it) => a + unitPrice(it) * it.qty, 0);
+const cartCount = () => cart.reduce((a, it) => a + it.qty, 0);
+const optText = o => [o.colour, o.neck + ' neck', o.sleeve === 'Sleeveless' ? 'Sleeveless' : o.sleeve + ' sleeves', o.back !== 'Plain' ? o.back + ' back' : null, o.fabric, o.fit === 'Standard size' ? 'Size ' + o.size : o.fit].filter(Boolean).join(' · ');
+
+function addToCart(id, opts, qty) {
+  const key = id + '|' + JSON.stringify(opts);
+  const extra = (OPT.backs.find(b => b[0] === opts.back) || [0, 0])[1] + (OPT.fabric.find(f => f[0] === opts.fabric) || [0, 0])[1];
+  const found = cart.find(it => it.key === key);
+  if (found) found.qty += qty; else cart.push({ key, id, opts, qty, extra });
+  save(); renderCart(); toast('Added to your bag'); openCart();
+}
+function renderCart() {
+  document.querySelectorAll('[data-cart-count]').forEach(el => el.textContent = cartCount());
+  const b = document.getElementById('dbody'), f = document.getElementById('dfoot');
+  if (!cart.length) {
+    b.innerHTML = `<div class="dempty"><span>Your bag is empty.</span><a class="btn-o" href="#/shop" data-cart-close>Shop blouses</a></div>`;
+    f.innerHTML = ''; return;
+  }
+  b.innerHTML = cart.map((it, i) => { const p = byId(it.id); return `
+    <div class="line">
+      <a class="ph" href="#/product/${p.id}" data-cart-close><img loading="lazy" decoding="async" src="${IMG(p.imgs[0], 180, 70)}" alt=""></a>
+      <div>
+        <div class="nm"><a href="#/product/${p.id}" data-cart-close>${esc(p.name)}</a><span>${inr(unitPrice(it) * it.qty)}</span></div>
+        <div class="opts">${esc(optText(it.opts))}${it.opts.meas ? '<br>Measurements: ' + esc(it.opts.meas) : ''}</div>
+        <div class="ctl"><div class="qty"><button type="button" aria-label="One less" data-q="${i}" data-d="-1">−</button><span>${it.qty}</span><button type="button" aria-label="One more" data-q="${i}" data-d="1">+</button></div><button type="button" class="rm" data-rm="${i}">Remove</button></div>
       </div>
+    </div>`; }).join('');
+  f.innerHTML = `<div class="sumrow"><span>Subtotal</span><span>${inr(subtotal())}</span></div><div class="note">Stitching included. Delivery is calculated at checkout.</div><a class="btn-k" href="#/checkout" data-cart-close>Checkout</a><button type="button" class="rm" data-cart-close style="align-self:center">Continue shopping</button>`;
+}
+document.addEventListener('click', e => {
+  const q = e.target.closest('[data-q]');
+  if (q) { const it = cart[+q.dataset.q]; it.qty = Math.max(1, it.qty + +q.dataset.d); save(); renderCart(); if (location.hash === '#/checkout') route(); return; }
+  const r = e.target.closest('[data-rm]');
+  if (r) { cart.splice(+r.dataset.rm, 1); save(); renderCart(); if (location.hash === '#/checkout') route(); return; }
+  if (e.target.closest('[data-cart-open]')) { e.preventDefault(); openCart(); return; }
+  if (e.target.closest('[data-cart-close]') || e.target.id === 'scrim') closeCart();
+});
+const drawer = document.getElementById('drawer'), scrim = document.getElementById('scrim');
+function openCart() { scrim.hidden = false; drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; setTimeout(() => drawer.querySelector('.x').focus(), 50); }
+function closeCart() { drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); scrim.hidden = true; document.body.style.overflow = ''; }
+addEventListener('keydown', e => { if (e.key === 'Escape' && drawer.classList.contains('open')) closeCart(); });
+let tt; function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2200); }
+
+/* ---------- views ---------- */
+const card = p => `
+  <a href="#/product/${p.id}">
+    <div class="ph"><img loading="lazy" decoding="async" src="${IMG(p.imgs[0], 600, 75)}" alt="${esc(p.name)}"><img class="img2" loading="lazy" decoding="async" src="${IMG(p.imgs[1], 600, 75)}" alt="">${p.tag ? `<span class="tg">${p.tag}</span>` : ''}</div>
+    <div class="t"><span>${esc(p.name)}</span><span>${inr(p.price)}</span></div>
+    <div class="sub">${CATS[p.cat]} · made to measure</div>
+  </a>`;
+
+function viewShop(cat) {
+  const sort = sessionStorage.getItem('saviaa-sort') || 'featured';
+  let list = P.filter(p => !cat || p.cat === cat);
+  if (sort === 'low') list = [...list].sort((a, b) => a.price - b.price);
+  if (sort === 'high') list = [...list].sort((a, b) => b.price - a.price);
+  const title = cat ? CATS[cat] : 'All blouses';
+  page.innerHTML = `
+    <div class="crumbs"><a href="#/">Home</a><span>/</span><span>${title}</span></div>
+    <div class="shop-head"><div><h1>${title}</h1><p>Every blouse is cut to your measurements after you order. Choose the neckline, sleeves and back on each piece.</p></div></div>
+    <div class="toolbar">
+      <div class="f">${['', ...Object.keys(CATS)].map(c => `<a class="pill" href="#/shop${c ? '/' + c : ''}" aria-pressed="${(cat || '') === c}">${c ? CATS[c] : 'All'}</a>`).join('')}</div>
+      <div style="display:flex;gap:16px;align-items:center"><span class="n">${list.length} pieces</span>
+      <label class="note" for="sort">Sort</label><select id="sort"><option value="featured">Featured</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option></select></div>
     </div>
-  </section>
+    <div class="plp">${list.map(card).join('') || '<div class="empty">Nothing here yet.</div>'}</div>`;
+  const sel = document.getElementById('sort'); sel.value = sort;
+  sel.onchange = () => { try { sessionStorage.setItem('saviaa-sort', sel.value); } catch (e) {} viewShop(cat); };
+}
 
-  <!-- 3. CUSTOMIZE YOUR BLOUSE -->
-  <section class="section-padding">
-    <div class="container">
-      <div class="grid grid-2" style="align-items: center; gap: var(--space-xl);">
-        <div class="img-wrapper fade-up" style="aspect-ratio: 4/5; border: 1px solid var(--border-gold);">
-          <img src="assets/saviaa_artisan_craft.png" alt="Made-to-Measure Customization" />
-        </div>
-
-        <div class="fade-up">
-          <span class="subheading">MADE-TO-MEASURE FIT STUDIO</span>
-          <h2 style="margin-bottom: 1.5rem;">Customize Your Blouse Down to the Last Stitch</h2>
-          <p style="margin-bottom: 2rem;">Why settle for off-the-rack sizing? In our Made-to-Measure studio, choose your fabric, neckline silhouette, sleeve length, and enter custom measurements.</p>
-
-          <div class="grid grid-2" style="gap: 1.25rem; margin-bottom: 2.5rem; font-size: 0.85rem;">
-            <div style="padding: 1rem; border: 1px solid var(--border-light); background: var(--bg-offwhite);">
-              <h4 style="font-family: var(--font-serif); font-size: 1.1rem; margin-bottom: 0.35rem;">Neck Designs</h4>
-              <p style="font-size: 0.75rem;">Deep U, Sweetheart, Boat Neck, Cutwork, Sheer Back</p>
-            </div>
-            <div style="padding: 1rem; border: 1px solid var(--border-light); background: var(--bg-offwhite);">
-              <h4 style="font-family: var(--font-serif); font-size: 1.1rem; margin-bottom: 0.35rem;">Sleeve Styles</h4>
-              <p style="font-size: 0.75rem;">Elbow length, Cap sleeve, Full Maggam, Sleeveless</p>
-            </div>
-            <div style="padding: 1rem; border: 1px solid var(--border-light); background: var(--bg-offwhite);">
-              <h4 style="font-family: var(--font-serif); font-size: 1.1rem; margin-bottom: 0.35rem;">Pure Fabrics</h4>
-              <p style="font-size: 0.75rem;">Mulberry Raw Silk, Velvet, Chanderi Tissue, Organza</p>
-            </div>
-            <div style="padding: 1rem; border: 1px solid var(--border-light); background: var(--bg-offwhite);">
-              <h4 style="font-family: var(--font-serif); font-size: 1.1rem; margin-bottom: 0.35rem;">Precise Fit</h4>
-              <p style="font-size: 0.75rem;">Bust, Underbust, Shoulder, Armhole (IN / CM)</p>
-            </div>
-          </div>
-
-          <a href="customizer.html" class="btn-gold">Start Designing &rarr;</a>
-        </div>
+function viewProduct(id) {
+  const p = byId(id); if (!p) return viewShop();
+  const st = { img: 0, colour: OPT.colours[0][0], neck: p.neck, sleeve: p.sleeve, back: 'Plain', fabric: OPT.fabric[0][0], fit: OPT.fit[0], size: OPT.sizes[2], qty: 1, unit: 'in', meas: {} };
+  const pills = (key, list) => list.map(v => { const [n, add] = Array.isArray(v) ? v : [v, 0]; return `<button type="button" class="pill" data-k="${key}" data-v="${esc(n)}" aria-pressed="${st[key] === n}">${esc(n)}${add ? `<small>+${inr(add)}</small>` : ''}</button>`; }).join('');
+  const extra = () => (OPT.backs.find(b => b[0] === st.back) || [0, 0])[1] + (OPT.fabric.find(f => f[0] === st.fabric) || [0, 0])[1];
+  page.innerHTML = `
+    <div class="crumbs"><a href="#/">Home</a><span>/</span><a href="#/shop/${p.cat}">${CATS[p.cat]}</a><span>/</span><span>${esc(p.name)}</span></div>
+    <div class="pdp">
+      <div class="gal">
+        <div class="thumbs">${p.imgs.map((im, i) => `<button type="button" data-img="${i}" aria-label="Photo ${i + 1}" aria-pressed="${i === 0}"><img loading="lazy" decoding="async" src="${IMG(im, 160, 70)}" alt=""></button>`).join('')}</div>
+        <div class="mainimg ph" id="mainimg"><img decoding="async" src="${IMG(p.imgs[0], 900, 75)}" alt="${esc(p.name)}"></div>
       </div>
-    </div>
-  </section>
-
-  <!-- 4. SAVIAA DESIGNER COLLECTION -->
-  <section class="section-padding bg-offwhite">
-    <div class="container">
-      <div style="text-align: center; max-width: 700px; margin: 0 auto 3.5rem;">
-        <span class="subheading">CURATED ARCHIVES</span>
-        <h2>SAVIAA Designer Collections</h2>
-        <p>Explore thematic collections tailored for grand weddings, festive celebrations, and executive wardrobes.</p>
-      </div>
-
-      <div class="grid grid-4">
-        <div class="product-card fade-up">
-          <div class="product-card-img img-wrapper">
-            <img src="assets/saviaa_bridal_trousseau.png" alt="Bridal Collection" />
-            <span class="product-card-badge">Bridal Vault</span>
-          </div>
-          <div class="product-card-content text-center">
-            <h3 class="product-card-title"><a href="shop.html?cat=bridal">Bridal Collection</a></h3>
-            <p style="font-size: 0.8rem;">Opulent velvet and silk lehengas with heavy Zardozi.</p>
-          </div>
+      <form class="info" id="pform">
+        <div class="cap" style="color:var(--wine)">${CATS[p.cat]} · made to measure</div>
+        <h1>${esc(p.name)}</h1>
+        <div class="price" id="pprice"></div>
+        <p class="desc">${esc(p.desc)}</p>
+        <div class="og"><div class="lbl">Colour <span id="lc">${st.colour}</span></div><div class="cols-sw">${OPT.colours.map(([n, c]) => `<button type="button" data-k="colour" data-v="${n}" aria-label="${n}" aria-pressed="${st.colour === n}" style="background:${c};${n === 'Ivory' ? 'box-shadow:inset 0 0 0 1px #d6ccbb' : ''}"></button>`).join('')}</div></div>
+        <div class="og"><div class="lbl">Neckline</div><div class="row">${pills('neck', OPT.necks)}</div></div>
+        <div class="og"><div class="lbl">Sleeves</div><div class="row">${pills('sleeve', OPT.sleeves)}</div></div>
+        <div class="og"><div class="lbl">Back</div><div class="row">${pills('back', OPT.backs)}</div></div>
+        <div class="og"><div class="lbl">Fabric</div><div class="row">${pills('fabric', OPT.fabric)}</div></div>
+        <div class="og"><div class="lbl">Fit</div><div class="row">${pills('fit', OPT.fit)}</div><div id="fitbox"></div></div>
+        <div class="addrow"><div class="qty"><button type="button" data-qd="-1" aria-label="One less">−</button><span id="pq">1</span><button type="button" data-qd="1" aria-label="One more">+</button></div><button class="btn-k" type="submit">Add to bag</button></div>
+        <div class="acc">
+          <details><summary>Details</summary><p>Fully lined. Hooks at the front, adjustable side seams of 1 inch, finished by hand in our Pendurthi atelier.</p></details>
+          <details><summary>Fabric &amp; care</summary><p>Dry clean silk and brocade. Hand wash cotton in cold water, dry in shade.</p></details>
+          <details><summary>Stitching &amp; delivery</summary><p>We call you within a day of your order to confirm measurements. Stitching takes [X working days]; we confirm the date on the call.</p></details>
         </div>
-
-        <div class="product-card fade-up">
-          <div class="product-card-img img-wrapper">
-            <img src="assets/saviaa_blouse_collection.png" alt="Festive Edit" />
-            <span class="product-card-badge">Festive Edit</span>
-          </div>
-          <div class="product-card-content text-center">
-            <h3 class="product-card-title"><a href="shop.html?cat=festive">Festive Silk Edit</a></h3>
-            <p style="font-size: 0.8rem;">Kanchipuram & Chanderi silk sarees paired with zari blouses.</p>
-          </div>
-        </div>
-
-        <div class="product-card fade-up">
-          <div class="product-card-img img-wrapper">
-            <img src="assets/saviaa_hero_editorial.png" alt="Office Collection" />
-            <span class="product-card-badge">Workwear</span>
-          </div>
-          <div class="product-card-content text-center">
-            <h3 class="product-card-title"><a href="shop.html?cat=office">Office Collection</a></h3>
-            <p style="font-size: 0.8rem;">High-collared structural blouses for executive sarees.</p>
-          </div>
-        </div>
-
-        <div class="product-card fade-up">
-          <div class="product-card-img img-wrapper">
-            <img src="assets/saviaa_fabric_textures.png" alt="Everyday Elegance" />
-            <span class="product-card-badge">Pret</span>
-          </div>
-          <div class="product-card-content text-center">
-            <h3 class="product-card-title"><a href="shop.html?cat=pret">Everyday Elegance</a></h3>
-            <p style="font-size: 0.8rem;">Lightweight organza drapes and soft linen blouses.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. SHOP BY CATEGORY -->
-  <section class="section-padding">
-    <div class="container">
-      <div style="text-align: center; margin-bottom: 3.5rem;">
-        <span class="subheading">QUICK DISCOVERY</span>
-        <h2>Shop By Category</h2>
-      </div>
-
-      <div class="grid grid-3" style="gap: 1.5rem;">
-        <a href="shop.html?cat=bridal" class="img-wrapper" style="aspect-ratio: 16/9; position: relative; display: flex; align-items: center; justify-content: center;">
-          <img src="assets/saviaa_bridal_trousseau.png" alt="Bridal Blouses" />
-          <div style="position: absolute; inset: 0; background: rgba(28,27,26,0.35);"></div>
-          <h3 style="position: relative; z-index: 2; color: white; font-size: 1.6rem; letter-spacing: 0.1em;">Bridal Blouses</h3>
-        </a>
-
-        <a href="shop.html?cat=party" class="img-wrapper" style="aspect-ratio: 16/9; position: relative; display: flex; align-items: center; justify-content: center;">
-          <img src="assets/saviaa_blouse_collection.png" alt="Party Wear" />
-          <div style="position: absolute; inset: 0; background: rgba(28,27,26,0.35);"></div>
-          <h3 style="position: relative; z-index: 2; color: white; font-size: 1.6rem; letter-spacing: 0.1em;">Party Wear</h3>
-        </a>
-
-        <a href="shop.html?cat=silk" class="img-wrapper" style="aspect-ratio: 16/9; position: relative; display: flex; align-items: center; justify-content: center;">
-          <img src="assets/saviaa_fabric_textures.png" alt="Silk Blouses" />
-          <div style="position: absolute; inset: 0; background: rgba(28,27,26,0.35);"></div>
-          <h3 style="position: relative; z-index: 2; color: white; font-size: 1.6rem; letter-spacing: 0.1em;">Silk Blouses</h3>
-        </a>
-
-        <a href="shop.html?cat=cotton" class="img-wrapper" style="aspect-ratio: 16/9; position: relative; display: flex; align-items: center; justify-content: center;">
-          <img src="assets/saviaa_artisan_craft.png" alt="Cotton Blouses" />
-          <div style="position: absolute; inset: 0; background: rgba(28,27,26,0.35);"></div>
-          <h3 style="position: relative; z-index: 2; color: white; font-size: 1.6rem; letter-spacing: 0.1em;">Cotton Blouses</h3>
-        </a>
-
-        <a href="shop.html?cat=office" class="img-wrapper" style="aspect-ratio: 16/9; position: relative; display: flex; align-items: center; justify-content: center;">
-          <img src="assets/saviaa_hero_editorial.png" alt="Office Wear" />
-          <div style="position: absolute; inset: 0; background: rgba(28,27,26,0.35);"></div>
-          <h3 style="position: relative; z-index: 2; color: white; font-size: 1.6rem; letter-spacing: 0.1em;">Office Wear</h3>
-        </a>
-
-        <a href="shop.html?cat=sleeveless" class="img-wrapper" style="aspect-ratio: 16/9; position: relative; display: flex; align-items: center; justify-content: center;">
-          <img src="assets/saviaa_blouse_collection.png" alt="Sleeveless" />
-          <div style="position: absolute; inset: 0; background: rgba(28,27,26,0.35);"></div>
-          <h3 style="position: relative; z-index: 2; color: white; font-size: 1.6rem; letter-spacing: 0.1em;">Sleeveless</h3>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. WHY SAVIAA -->
-  <section class="section-padding bg-offwhite">
-    <div class="container">
-      <div style="text-align: center; max-width: 700px; margin: 0 auto 3.5rem;">
-        <span class="subheading">THE SAVIAA PROMISE</span>
-        <h2>Why Choose SAVIAA</h2>
-      </div>
-
-      <div class="grid grid-4" style="gap: 1.5rem; text-align: center;">
-        <div style="padding: 2rem 1.5rem; background: var(--bg-ivory); border: 1px solid var(--border-light);">
-          <div style="font-size: 2rem; color: var(--accent-gold); margin-bottom: 0.75rem;">&#9988;</div>
-          <h4 style="font-family: var(--font-serif); font-size: 1.25rem; margin-bottom: 0.5rem;">Made to Measure</h4>
-          <p style="font-size: 0.8rem;">Precision custom fitting tailored to your exact measurements.</p>
-        </div>
-
-        <div style="padding: 2rem 1.5rem; background: var(--bg-ivory); border: 1px solid var(--border-light);">
-          <div style="font-size: 2rem; color: var(--accent-gold); margin-bottom: 0.75rem;">&#10024;</div>
-          <h4 style="font-family: var(--font-serif); font-size: 1.25rem; margin-bottom: 0.5rem;">Premium Fabrics</h4>
-          <p style="font-size: 0.8rem;">100% handloom mulberry silk, Chanderi tissue, and micro velvet.</p>
-        </div>
-
-        <div style="padding: 2rem 1.5rem; background: var(--bg-ivory); border: 1px solid var(--border-light);">
-          <div style="font-size: 2rem; color: var(--accent-gold); margin-bottom: 0.75rem;">&#9733;</div>
-          <h4 style="font-family: var(--font-serif); font-size: 1.25rem; margin-bottom: 0.5rem;">Expert Tailoring</h4>
-          <p style="font-size: 0.8rem;">Built-in cup lining with 2-inch built-in inner seam margins.</p>
-        </div>
-
-        <div style="padding: 2rem 1.5rem; background: var(--bg-ivory); border: 1px solid var(--border-light);">
-          <div style="font-size: 2rem; color: var(--accent-gold); margin-bottom: 0.75rem;">&#9992;</div>
-          <h4 style="font-family: var(--font-serif); font-size: 1.25rem; margin-bottom: 0.5rem;">Global Express</h4>
-          <p style="font-size: 0.8rem;">Worldwide express delivery in anti-tarnish luxury storage boxes.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. VISIT OUR BOUTIQUE -->
-  <section class="section-padding">
-    <div class="container">
-      <div class="grid grid-2" style="gap: var(--space-xl); align-items: center;">
-        <div class="img-wrapper fade-up" style="aspect-ratio: 4/3; border: 1px solid var(--border-light);">
-          <img src="assets/saviaa_atelier_interior.png" alt="SAVIAA Boutique Interior" />
-        </div>
-
-        <div class="fade-up">
-          <span class="subheading">FLAGSHIP ATELIERS</span>
-          <h2 style="margin-bottom: 1.5rem;">Visit Our Boutique Suites</h2>
-          <p style="margin-bottom: 1.5rem;">Experience our tranquil fitting suites in New Delhi and Mumbai. Meet with master stylists and touch pure handloom silk swatches in person.</p>
-          
-          <div style="margin-bottom: 1.5rem; font-size: 0.85rem; border-top: 1px solid var(--border-light); padding-top: 1rem;">
-            <p><strong>New Delhi:</strong> Mehrauli Heritage District, Arch 14 (Mon – Sat: 11am – 7pm)</p>
-            <p style="margin-top: 0.5rem;"><strong>Mumbai:</strong> Kala Ghoda Art Precinct, Forbes St (Tue – Sun: 11am – 8pm)</p>
-          </div>
-
-          <a href="https://maps.google.com" target="_blank" class="btn-primary">Get Directions &rarr;</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 8. BOOK AN APPOINTMENT -->
-  <section class="section-padding bg-dark">
-    <div class="container-narrow">
-      <div style="text-align: center; margin-bottom: 3rem;">
-        <span class="subheading" style="color: var(--accent-gold-light);">RESERVE A PRIVATE SESSION</span>
-        <h2 style="color: var(--text-ivory);">Book an Appointment</h2>
-        <p style="color: var(--bg-sand);">Schedule a private session for bridal consultation, in-store measurements, or global virtual styling.</p>
-      </div>
-
-      <form id="appointment-form" style="background-color: #242321; padding: 2.5rem; border: 1px solid var(--border-dark);">
-        <div class="grid grid-2">
-          <div class="form-group">
-            <label class="form-label" style="color: var(--bg-sand);">Full Name</label>
-            <input type="text" name="name" required class="form-input" style="background: #1C1B1A; color: white; border-color: var(--border-dark);" placeholder="Your Name" />
-          </div>
-          <div class="form-group">
-            <label class="form-label" style="color: var(--bg-sand);">WhatsApp Contact</label>
-            <input type="tel" name="phone" required class="form-input" style="background: #1C1B1A; color: white; border-color: var(--border-dark);" placeholder="+91 98765 43210" />
-          </div>
-        </div>
-
-        <div class="grid grid-2">
-          <div class="form-group">
-            <label class="form-label" style="color: var(--bg-sand);">Session Type</label>
-            <select name="service" class="form-select" style="background: #1C1B1A; color: white; border-color: var(--border-dark);">
-              <option value="Bridal Consultation">Bridal Consultation</option>
-              <option value="Measurement Appointment">In-Store Measurement Appointment</option>
-              <option value="Styling Session">Styling Session</option>
-              <option value="Virtual Consultation">Global Virtual HD Consultation</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label" style="color: var(--bg-sand);">Preferred Date</label>
-            <input type="date" name="date" required class="form-input" style="background: #1C1B1A; color: white; border-color: var(--border-dark);" />
-          </div>
-        </div>
-
-        <button type="submit" class="btn-gold" style="width: 100%; margin-top: 1rem;">Confirm Private Session Request &rarr;</button>
       </form>
     </div>
-  </section>
+    <section class="related"><h2>You may also like</h2><div class="plp">${P.filter(x => x.cat === p.cat && x.id !== p.id).concat(P.filter(x => x.cat !== p.cat)).slice(0, 4).map(card).join('')}</div></section>`;
 
-  <!-- 9. CUSTOMER LOVE -->
-  <section class="section-padding bg-offwhite">
-    <div class="container">
-      <div style="text-align: center; max-width: 700px; margin: 0 auto 3.5rem;">
-        <span class="subheading">CLIENT REVIEWS & INSTAGRAM</span>
-        <h2>Customer Love</h2>
+  const price = () => document.getElementById('pprice').innerHTML = inr((p.price + extra()) * st.qty) + (extra() ? `<small>includes ${inr(extra())} in options</small>` : '<small>Stitching included</small>');
+  const fitbox = () => {
+    const box = document.getElementById('fitbox');
+    if (st.fit === 'Standard size') box.innerHTML = `<div class="sizes" style="margin-top:12px"><label class="note" for="psize" style="margin-right:10px">Size (bust, inches)</label><select id="psize">${OPT.sizes.map(z => `<option ${z === st.size ? 'selected' : ''}>${z}</option>`).join('')}</select></div>`;
+    else if (st.fit === 'Fitting at the atelier') box.innerHTML = `<p class="note" style="margin:12px 0 0">We'll call to book a fitting at our Pendurthi atelier before we cut.</p>`;
+    else box.innerHTML = `<div style="margin-top:12px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span class="note">Slide each tape. Skip what you don't know.</span><div class="seg" role="group" aria-label="Units"><button type="button" data-unit="in" aria-pressed="${st.unit === 'in'}">IN</button><button type="button" data-unit="cm" aria-pressed="${st.unit === 'cm'}">CM</button></div></div><div class="ptapes">${TAPES.map(([k, l, a, b]) => { const f = st.unit === 'cm' ? 2.54 : 1; const v = st.meas[k]; return `<div class="mrow"><div class="top"><label for="pt-${k}">${l}</label><output class="${v == null ? 'unset' : ''}" id="po-${k}">${v == null ? '—' : fmtU(v) + '<small>' + st.unit.toUpperCase() + '</small>'}</output></div><input class="tapein ${v == null ? 'unset' : ''}" type="range" id="pt-${k}" data-k="${k}" min="${(a * f).toFixed(1)}" max="${(b * f).toFixed(1)}" step="${st.unit === 'cm' ? .5 : .25}" value="${v == null ? ((a + b) / 2) * f : v}"></div>`; }).join('')}</div></div>`;
+    const ps = document.getElementById('psize'); if (ps) ps.onchange = () => st.size = ps.value;
+    box.querySelectorAll('.tapein').forEach(el => el.oninput = () => { st.meas[el.dataset.k] = +el.value; el.classList.remove('unset'); const o = document.getElementById('po-' + el.dataset.k); o.className = ''; o.innerHTML = fmtU(+el.value) + '<small>' + st.unit.toUpperCase() + '</small>'; });
+    box.querySelectorAll('[data-unit]').forEach(b => b.onclick = () => { if (b.dataset.unit === st.unit) return; const k = b.dataset.unit === 'cm' ? 2.54 : 1 / 2.54; Object.keys(st.meas).forEach(m => st.meas[m] *= k); st.unit = b.dataset.unit; fitbox(); });
+  };
+  const fmtU = v => (Math.round(v * 4) / 4).toFixed(st.unit === 'in' ? 2 : 1).replace(/\.?0+$/, '');
+  price(); fitbox();
+
+  const form = document.getElementById('pform');
+  form.addEventListener('click', e => {
+    const b = e.target.closest('[data-k]');
+    if (b && b.tagName === 'BUTTON') { st[b.dataset.k] = b.dataset.v; form.querySelectorAll(`[data-k="${b.dataset.k}"]`).forEach(x => x.setAttribute('aria-pressed', x === b)); if (b.dataset.k === 'colour') document.getElementById('lc').textContent = st.colour; if (b.dataset.k === 'fit') fitbox(); price(); return; }
+    const q = e.target.closest('[data-qd]'); if (q) { st.qty = Math.max(1, st.qty + +q.dataset.qd); document.getElementById('pq').textContent = st.qty; price(); }
+  });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const meas = st.fit === 'My measurements' ? TAPES.filter(([k]) => st.meas[k] != null).map(([k, l]) => `${l} ${fmtU(st.meas[k])}${st.unit}`).join(', ') : '';
+    addToCart(p.id, { colour: st.colour, neck: st.neck, sleeve: st.sleeve, back: st.back, fabric: st.fabric, fit: st.fit, size: st.fit === 'Standard size' ? st.size : '', meas }, st.qty);
+  });
+  page.querySelectorAll('[data-img]').forEach(b => b.onclick = () => { page.querySelectorAll('[data-img]').forEach(x => x.setAttribute('aria-pressed', x === b)); document.querySelector('#mainimg img').src = IMG(p.imgs[+b.dataset.img], 900, 75); });
+  const mi = document.getElementById('mainimg');
+  mi.onclick = () => mi.classList.toggle('zoom');
+  mi.onmousemove = e => { if (!mi.classList.contains('zoom')) return; const r = mi.getBoundingClientRect(); mi.querySelector('img').style.transformOrigin = `${(e.clientX - r.left) / r.width * 100}% ${(e.clientY - r.top) / r.height * 100}%`; };
+}
+
+function viewCheckout() {
+  if (!cart.length) { page.innerHTML = `<div class="done"><h1>Your bag is empty.</h1><a class="btn-k" href="#/shop">Shop blouses</a></div>`; return; }
+  const ship = sessionStorage.getItem('saviaa-ship') || 'pickup';
+  const fld = (id, label, type = 'text', extra = '') => `<div class="fld" id="f-${id}"><label for="c-${id}">${label}</label><input id="c-${id}" name="${id}" type="${type}" ${extra}><span class="err"></span></div>`;
+  page.innerHTML = `
+    <div class="crumbs"><a href="#/">Home</a><span>/</span><span>Checkout</span></div>
+    <div class="co">
+      <form id="cform" novalidate>
+        <div><h1>Checkout</h1><p class="note">We'll call you within a day to confirm your measurements before we cut.</p></div>
+        <fieldset class="fs"><legend>Contact</legend><div class="two">${fld('name', 'Full name', 'text', 'autocomplete="name"')}${fld('phone', 'Mobile (WhatsApp)', 'tel', 'autocomplete="tel" inputmode="numeric" placeholder="10 digits"')}</div>${fld('email', 'Email (optional)', 'email', 'autocomplete="email"')}</fieldset>
+        <fieldset class="fs"><legend>Delivery</legend>${Object.entries(DELIVERY).map(([k, [t, d, c]]) => `<label class="radio"><span class="l"><input type="radio" name="ship" value="${k}" ${k === ship ? 'checked' : ''}><span>${t}<small>${d}</small></span></span><span class="r">${c ? inr(c) : 'Free'}</span></label>`).join('')}
+          <div id="addr" ${ship === 'pickup' ? 'hidden' : ''} style="display:flex;flex-direction:column;gap:18px">${fld('address', 'House, street, area', 'text', 'autocomplete="street-address"')}<div class="two">${fld('city', 'City', 'text', 'autocomplete="address-level2" value="Visakhapatnam"')}${fld('pin', 'PIN code', 'text', 'inputmode="numeric" autocomplete="postal-code"')}</div></div>
+        </fieldset>
+        <fieldset class="fs"><legend>Payment</legend>
+          <label class="radio"><span class="l"><input type="radio" name="pay" value="UPI" checked><span>UPI<small>GPay, PhonePe, Paytm</small></span></span></label>
+          <label class="radio"><span class="l"><input type="radio" name="pay" value="Card"><span>Debit or credit card</span></span></label>
+          <label class="radio"><span class="l"><input type="radio" name="pay" value="Pay at atelier"><span>Pay at the atelier<small>50% advance on the confirmation call</small></span></span></label>
+          <div class="fld"><label for="c-note">Order note (optional)</label><textarea id="c-note" rows="2" placeholder="Event date, saree details"></textarea></div>
+        </fieldset>
+        <button class="btn-k" type="submit" style="align-self:flex-start;min-width:280px">Place order · <span id="cotot"></span></button>
+      </form>
+      <aside class="summary" aria-label="Order summary">
+        <div class="cap">Order summary</div>
+        ${cart.map(it => { const p = byId(it.id); return `<div class="line"><div class="ph"><img loading="lazy" decoding="async" src="${IMG(p.imgs[0], 140, 70)}" alt=""></div><div><div class="nm"><span>${esc(p.name)} × ${it.qty}</span><span>${inr(unitPrice(it) * it.qty)}</span></div><div class="opts">${esc(optText(it.opts))}</div></div></div>`; }).join('')}
+        <div class="sumrow"><span>Subtotal</span><span>${inr(subtotal())}</span></div>
+        <div class="sumrow"><span>Delivery</span><span id="coship"></span></div>
+        <div class="sumrow big" style="border-top:1px solid var(--ink);padding-top:14px"><span>Total</span><span id="cototal"></span></div>
+      </aside>
+    </div>`;
+  const f = document.getElementById('cform');
+  const totals = () => { const k = f.ship.value; const c = DELIVERY[k][2]; document.getElementById('coship').textContent = c ? inr(c) : 'Free'; const t = inr(subtotal() + c); document.getElementById('cototal').textContent = t; document.getElementById('cotot').textContent = t; document.getElementById('addr').hidden = k === 'pickup'; try { sessionStorage.setItem('saviaa-ship', k); } catch (e) {} };
+  f.addEventListener('change', totals); totals();
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const need = [['name', v => v.trim().length > 1, 'Enter your name'], ['phone', v => /^[6-9]\d{9}$/.test(v.replace(/\D/g, '').slice(-10)), 'Enter a 10-digit mobile number']];
+    if (f.ship.value !== 'pickup') need.push(['address', v => v.trim().length > 5, 'Enter your address'], ['pin', v => /^\d{6}$/.test(v.trim()), 'Enter a 6-digit PIN code']);
+    let ok = true, first;
+    need.forEach(([k, test, msg]) => { const w = document.getElementById('f-' + k), i = w.querySelector('input'); const good = test(i.value); w.classList.toggle('bad', !good); w.querySelector('.err').textContent = good ? '' : msg; if (!good) { ok = false; first = first || i; } });
+    if (!ok) { first.focus(); return; }
+    const no = 'SV' + Date.now().toString().slice(-6);
+    const order = { 
+      no, 
+      items: [...cart], 
+      ship: f.ship.value, 
+      pay: f.pay.value, 
+      name: f.name.value.trim(), 
+      phone: f.phone.value.trim(), 
+      total: subtotal() + DELIVERY[f.ship.value][2], 
+      note: document.getElementById('c-note').value.trim(),
+      status: 'Pending Review',
+      date: 'Today, ' + new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })
+    };
+    try {
+      sessionStorage.setItem('saviaa-order', JSON.stringify(order));
+      const ords = getOrders();
+      ords.unshift(order);
+      saveOrders(ords);
+    } catch (e) {}
+    window._lastOrder = order;
+    cart = []; save(); renderCart();
+    location.hash = '#/order/' + no;
+  });
+}
+
+function viewOrder(no) {
+  let o = window._lastOrder; try { o = o || JSON.parse(sessionStorage.getItem('saviaa-order')); } catch (e) {}
+  if (!o || o.no !== no) { page.innerHTML = `<div class="done"><h1>Order not found.</h1><a class="btn-k" href="#/shop">Shop blouses</a></div>`; return; }
+  const msg = `Hi Saviaa, I placed order ${o.no}.\n` + o.items.map(it => `• ${byId(it.id).name} × ${it.qty} — ${optText(it.opts)}${it.opts.meas ? ' — ' + it.opts.meas : ''}`).join('\n') + `\nTotal: ${inr(o.total)}\nDelivery: ${DELIVERY[o.ship][0]}\nPayment: ${o.pay}\nName: ${o.name}, ${o.phone}` + (o.note ? `\nNote: ${o.note}` : '');
+  page.innerHTML = `
+    <div class="done">
+      <div class="no">Order ${o.no}</div>
+      <h1>Thank you, ${esc(o.name.split(' ')[0])}.</h1>
+      <p class="note" style="font-size:15px;max-width:480px">We've received your order. Our tailor will call you on ${esc(o.phone)} within a day to confirm your measurements and stitching date.</p>
+      <div class="box">${o.items.map(it => { const p = byId(it.id); return `<div class="line" style="grid-template-columns:64px minmax(0,1fr)"><div class="ph"><img loading="lazy" decoding="async" src="${IMG(p.imgs[0], 140, 70)}" alt=""></div><div><div class="nm"><span>${esc(p.name)} × ${it.qty}</span><span>${inr(unitPrice(it) * it.qty)}</span></div><div class="opts">${esc(optText(it.opts))}</div></div></div>`; }).join('')}<div class="sumrow big" style="padding:16px 0"><span>Total</span><span>${inr(o.total)}</span></div></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><a class="btn-k" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">Send order on WhatsApp</a><a class="btn-o" href="#/shop">Keep shopping</a></div>
+    </div>`;
+}
+
+/* ---------- BOOKING PAGE (#/book) ---------- */
+function viewBooking() {
+  const services = [
+    { id: 'bridal', name: 'Bridal Trousseau Consultation', duration: '60 mins', fee: 'Complimentary', desc: 'Fabric selection, neckline & sleeve zari embroidery styling, and personalized pattern drafting with our master tailor.' },
+    { id: 'bespoke', name: 'Bespoke Blouse Fitting & Cut', duration: '45 mins', fee: 'Complimentary', desc: 'Bring your saree or fabric. We drape your posture, design custom neck & back cuts, and draft your individual pattern.' },
+    { id: 'trial', name: 'Trial Fitting & Adjustments', duration: '30 mins', fee: 'Included in order', desc: 'Try on your stitched piece before hand-finishing. We pin side seams and check shoulder slope for zero gaping.' },
+    { id: 'virtual', name: 'WhatsApp Video Consultation', duration: '30 mins', fee: 'Virtual session', desc: 'Consult live with our tailor from home. We guide you step-by-step through taking your blouse measurements.' }
+  ];
+
+  // Upcoming 7 days
+  const days = [];
+  const now = new Date();
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(now);
+    d.setDate(now.getDate() + i);
+    const dayName = i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : d.toLocaleDateString('en-IN', { weekday: 'short' });
+    const dateStr = d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short' });
+    const fullDate = d.toLocaleDateString('en-IN', { weekday: 'short', day: '2-digit', month: 'short' });
+    days.push({ dayName, dateStr, fullDate });
+  }
+
+  const timeSlots = [
+    { label: 'Morning slots', slots: ['10:30 AM', '11:30 AM', '12:15 PM'] },
+    { label: 'Afternoon slots', slots: ['02:30 PM', '03:45 PM', '04:45 PM'] },
+    { label: 'Evening slots', slots: ['05:30 PM', '06:30 PM', '07:15 PM'] }
+  ];
+
+  const st = {
+    service: services[0].name,
+    date: days[1].fullDate,
+    slot: '11:30 AM'
+  };
+
+  page.innerHTML = `
+    <div class="crumbs"><a href="#/">Home</a><span>/</span><span>Book a fitting</span></div>
+    <div class="book-wrap">
+      <div class="book-form-col">
+        <div class="book-head">
+          <div class="cap" style="color:var(--wine)">Atelier Appointments</div>
+          <h1>Book a fitting at the atelier.</h1>
+          <p>Schedule a private fitting with our master tailors in Pendurthi, Visakhapatnam. Every cut begins with an individual consultation.</p>
+        </div>
+
+        <form id="book-form" novalidate style="display:flex;flex-direction:column;gap:32px">
+          <div>
+            <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--stone);margin-bottom:12px;font-weight:500">1. Select Service</div>
+            <div class="service-grid">
+              ${services.map((s, idx) => `
+                <div class="service-card" data-svc="${esc(s.name)}" aria-pressed="${idx === 0}" role="button" tabindex="0">
+                  <div class="svc-meta">${esc(s.duration)} · ${esc(s.fee)}</div>
+                  <div class="svc-title"><span>${esc(s.name)}</span><span style="font-size:12px;color:var(--wine)">✓</span></div>
+                  <div class="svc-desc">${esc(s.desc)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div>
+            <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--stone);margin-bottom:12px;font-weight:500">2. Select Date</div>
+            <div class="date-rail">
+              ${days.map((d, idx) => `
+                <button type="button" class="date-pill" data-date="${esc(d.fullDate)}" aria-pressed="${idx === 1}">
+                  <span class="day">${esc(d.dayName)}</span>
+                  <span class="num">${esc(d.dateStr.split(' ')[0])}</span>
+                  <span style="font-size:10px;opacity:.7">${esc(d.dateStr.split(' ')[1])}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div>
+            <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--stone);margin-bottom:12px;font-weight:500">3. Select Time Slot</div>
+            <div style="display:flex;flex-direction:column;gap:14px">
+              ${timeSlots.map(grp => `
+                <div>
+                  <div style="font-size:11px;color:var(--stone);margin-bottom:6px;letter-spacing:.1em;text-transform:uppercase">${grp.label}</div>
+                  <div class="slots-grid">
+                    ${grp.slots.map(t => `<button type="button" class="slot-btn" data-slot="${t}" aria-pressed="${t === st.slot}">${t}</button>`).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <fieldset class="fs" style="border-top:1px solid var(--line);padding-top:24px">
+            <legend style="border:0;padding:0;margin-bottom:16px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--stone);font-weight:500">4. Your Information</legend>
+            <div class="two">
+              <div class="fld" id="bf-name"><label for="b-name">Your full name</label><input id="b-name" name="name" type="text" autocomplete="name" placeholder="e.g. Radhika Varma"><span class="err"></span></div>
+              <div class="fld" id="bf-phone"><label for="b-phone">WhatsApp mobile number</label><input id="b-phone" name="phone" type="tel" autocomplete="tel" inputmode="numeric" placeholder="10-digit mobile"><span class="err"></span></div>
+            </div>
+            <div class="fld"><label for="b-notes">Saree details or occasion notes (optional)</label><textarea id="b-notes" rows="2" placeholder="Wedding/event date, saree fabric, neckline preferences, or embroidery details"></textarea></div>
+          </fieldset>
+
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <button class="btn-k" type="submit" style="align-self:flex-start;min-width:300px">Confirm Atelier Appointment</button>
+            <div style="font-size:12px;color:var(--stone)">Zero consultation fees. Our tailor will call on WhatsApp to confirm your slot before you arrive.</div>
+          </div>
+        </form>
       </div>
 
-      <div class="grid grid-3" style="gap: 2rem; margin-bottom: 4rem;">
-        <div style="padding: 2rem; background: var(--bg-ivory); border: 1px solid var(--border-light);">
-          <div style="color: var(--accent-gold); margin-bottom: 0.75rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p style="font-family: var(--font-serif); font-size: 1.1rem; font-style: italic; margin-bottom: 1rem;">"The Zardozi work on my bridal blouse caught the Lake Como sunset perfectly. Zero fitting adjustments needed."</p>
-          <span style="font-size: 0.75rem; font-weight: 600; text-transform: uppercase;">&mdash; Ananya K., Lake Como Bride</span>
+      <aside class="book-aside">
+        <div class="ph" style="aspect-ratio:16/9;overflow:hidden">
+          <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1610047614256-023d7c028d0b?auto=format&fit=crop&w=700&q=75" alt="Saviaa Atelier Visakhapatnam">
         </div>
-
-        <div style="padding: 2rem; background: var(--bg-ivory); border: 1px solid var(--border-light);">
-          <div style="color: var(--accent-gold); margin-bottom: 0.75rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p style="font-family: var(--font-serif); font-size: 1.1rem; font-style: italic; margin-bottom: 1rem;">"Submitted measurements online for a custom raw silk blouse. Delivered to London in 10 days in an anti-tarnish box."</p>
-          <span style="font-size: 0.75rem; font-weight: 600; text-transform: uppercase;">&mdash; Rhea M., London</span>
-        </div>
-
-        <div style="padding: 2rem; background: var(--bg-ivory); border: 1px solid var(--border-light);">
-          <div style="color: var(--accent-gold); margin-bottom: 0.75rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p style="font-family: var(--font-serif); font-size: 1.1rem; font-style: italic; margin-bottom: 1rem;">"SAVIAA is the only atelier that understands modern saree draping and structural sweetheart necklines."</p>
-          <span style="font-size: 0.75rem; font-weight: 600; text-transform: uppercase;">&mdash; Priya S., Mumbai</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 10. LUXURY FOOTER -->
-  <footer style="background-color: var(--text-primary); color: var(--text-ivory); padding: var(--space-xl) 0 var(--space-md); border-top: 1px solid var(--border-dark);">
-    <div class="container">
-      <div class="grid grid-4" style="margin-bottom: 4rem;">
-        <div>
-          <a href="index.html" class="brand-logo" style="color: var(--text-ivory);">
-            SAVIAA
-            <span>BOUTIQUE</span>
-          </a>
-          <p style="color: var(--bg-sand); font-size: 0.85rem; margin-top: 1rem;">Luxury Indian fashion atelier specializing in handcrafted designer blouses, made-to-measure tailoring, and royal bridal couture.</p>
-        </div>
-
-        <div>
-          <h4 style="font-family: var(--font-sans); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--accent-gold); margin-bottom: 1.25rem;">Quick Links</h4>
-          <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.85rem; color: var(--bg-sand);">
-            <li><a href="shop.html">Shop Collection</a></li>
-            <li><a href="customizer.html">Customize Your Blouse</a></li>
-            <li><a href="bridal.html">Bridal Suite</a></li>
-            <li><a href="appointments.html">Book Appointment</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 style="font-family: var(--font-sans); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--accent-gold); margin-bottom: 1.25rem;">Flagship Ateliers</h4>
-          <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.85rem; color: var(--bg-sand);">
-            <li>New Delhi: Mehrauli District</li>
-            <li>Mumbai: Kala Ghoda Fort</li>
-            <li>WhatsApp Concierge: +91 98765 43210</li>
-            <li>Instagram: @saviaaboutique</li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 style="font-family: var(--font-sans); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--accent-gold); margin-bottom: 1.25rem;">Join The Atelier Gazette</h4>
-          <p style="color: var(--bg-sand); font-size: 0.8rem; margin-bottom: 1rem;">Receive private invitations to new bridal collections and trunk shows.</p>
-          <div style="display: flex; border-bottom: 1px solid var(--accent-gold);">
-            <input type="email" placeholder="Your email address" style="background: none; border: none; padding: 0.5rem 0; color: white; width: 100%; font-size: 0.85rem;" />
-            <button style="background: none; border: none; color: var(--accent-gold); cursor: pointer; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.15em;">Join</button>
+        <div class="atelier-box">
+          <h3>The Pendurthi Atelier</h3>
+          <p>Main Road, Near Railway Station<br>Pendurthi, Visakhapatnam, AP 530051</p>
+          <div style="font-size:13px;border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:4px">
+            <span style="font-weight:500">Consultation Hours</span>
+            <span style="color:var(--stone)">Monday – Saturday: 10:00 AM – 8:00 PM</span>
+            <span style="color:var(--stone)">Sunday: By appointment only</span>
+          </div>
+          <div style="border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:10px">
+            <span style="font-weight:500;font-size:13px">Tips for your fitting:</span>
+            <div class="tip-item"><span>01</span><span>Bring the exact innerwear / padded bra you plan to wear with your saree for an accurate contour.</span></div>
+            <div class="tip-item"><span>02</span><span>Bring your saree or border fabric so we can match neck depths with your saree drape.</span></div>
+          </div>
+          <div style="border-top:1px solid var(--line);padding-top:14px">
+            <a href="https://wa.me/?text=Hi%20Saviaa,%20I%20have%20a%20question%20about%20booking%20an%20atelier%20fitting" target="_blank" rel="noopener" class="btn-o" style="width:100%;text-align:center;justify-content:center">Chat with Tailor on WhatsApp</a>
           </div>
         </div>
-      </div>
+      </aside>
+    </div>
+  `;
 
-      <div class="flex-between" style="padding-top: 2rem; border-top: 1px solid var(--border-dark); font-size: 0.75rem; color: var(--text-light);">
-        <p style="color: var(--text-light);">&copy; 2026 SAVIAA Boutique. All Rights Reserved.</p>
-        <div style="display: flex; gap: 1.5rem;">
-          <a href="#" style="color: var(--text-light);">Privacy Policy</a>
-          <a href="#" style="color: var(--text-light);">Terms of Service</a>
+  // Selection events
+  page.querySelectorAll('.service-card').forEach(c => {
+    c.onclick = () => {
+      st.service = c.dataset.svc;
+      page.querySelectorAll('.service-card').forEach(x => x.setAttribute('aria-pressed', x === c));
+    };
+  });
+
+  page.querySelectorAll('.date-pill').forEach(b => {
+    b.onclick = () => {
+      st.date = b.dataset.date;
+      page.querySelectorAll('.date-pill').forEach(x => x.setAttribute('aria-pressed', x === b));
+    };
+  });
+
+  page.querySelectorAll('.slot-btn').forEach(b => {
+    b.onclick = () => {
+      st.slot = b.dataset.slot;
+      page.querySelectorAll('.slot-btn').forEach(x => x.setAttribute('aria-pressed', x === b));
+    };
+  });
+
+  const form = document.getElementById('book-form');
+  form.onsubmit = e => {
+    e.preventDefault();
+    const nameEl = document.getElementById('b-name');
+    const phoneEl = document.getElementById('b-phone');
+    const notesEl = document.getElementById('b-notes');
+
+    const nameGood = nameEl.value.trim().length > 1;
+    const phoneGood = /^[6-9]\d{9}$/.test(phoneEl.value.replace(/\D/g, '').slice(-10));
+
+    const wfName = document.getElementById('bf-name');
+    const wfPhone = document.getElementById('bf-phone');
+    wfName.classList.toggle('bad', !nameGood);
+    wfName.querySelector('.err').textContent = nameGood ? '' : 'Please enter your full name';
+    wfPhone.classList.toggle('bad', !phoneGood);
+    wfPhone.querySelector('.err').textContent = phoneGood ? '' : 'Please enter a valid 10-digit mobile number';
+
+    if (!nameGood) { nameEl.focus(); return; }
+    if (!phoneGood) { phoneEl.focus(); return; }
+
+    const id = 'BK-' + Date.now().toString().slice(-4);
+    const appointment = {
+      id,
+      name: nameEl.value.trim(),
+      phone: phoneEl.value.trim(),
+      service: st.service,
+      date: st.date,
+      slot: st.slot,
+      notes: notesEl.value.trim(),
+      status: 'New'
+    };
+
+    try {
+      const apts = getAppointments();
+      apts.unshift(appointment);
+      saveAppointments(apts);
+    } catch(err) {}
+
+    const waMsg = `Hi Saviaa Atelier, I have booked a fitting appointment.\nReference: ${id}\nName: ${appointment.name}\nPhone: ${appointment.phone}\nService: ${appointment.service}\nDate: ${appointment.date}\nTime: ${appointment.slot}` + (appointment.notes ? `\nNotes: ${appointment.notes}` : '');
+
+    page.innerHTML = `
+      <div class="done">
+        <div class="no">${id}</div>
+        <h1>Appointment requested.</h1>
+        <p class="note" style="font-size:15px;max-width:520px">Thank you, ${esc(appointment.name.split(' ')[0])}. We have reserved your fitting slot for <strong>${esc(appointment.service)}</strong> on <strong>${esc(appointment.date)} at ${esc(appointment.slot)}</strong> at our Pendurthi atelier.</p>
+        <div class="box" style="padding:20px 0;border-bottom:1px solid var(--line)">
+          <div style="font-size:13px;line-height:1.8">
+            <div><span style="color:var(--stone)">Service:</span> <strong>${esc(appointment.service)}</strong></div>
+            <div><span style="color:var(--stone)">When:</span> <strong>${esc(appointment.date)} at ${esc(appointment.slot)}</strong></div>
+            <div><span style="color:var(--stone)">Location:</span> <strong>Saviaa Atelier, Main Road, Pendurthi</strong></div>
+            ${appointment.notes ? `<div><span style="color:var(--stone)">Notes:</span> "${esc(appointment.notes)}"</div>` : ''}
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:10px">
+          <a class="btn-k" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(waMsg)}">Send Confirmation on WhatsApp</a>
+          <a class="btn-o" href="#/shop">Shop blouses</a>
         </div>
       </div>
-    </div>
-  </footer>
+    `;
+    scrollTo(0, 0);
+  };
+}
 
-  <!-- Drawer & Modal Overlays -->
-  <div id="drawer-overlay" class="drawer-overlay"></div>
+/* ---------- CRM & Atelier Operations Dashboard ---------- */
+function viewAdmin() {
+  let currentTab = sessionStorage.getItem('saviaa-crm-tab') || 'orders';
+  let statusFilter = sessionStorage.getItem('saviaa-crm-filter') || 'all';
+  let searchQuery = '';
 
-  <!-- Cart Drawer -->
-  <div id="cart-drawer" class="drawer">
-    <div class="drawer-header">
-      <h3 style="font-family: var(--font-serif); font-size: 1.5rem;">Your Atelier Bag</h3>
-      <button class="close-drawer-btn icon-btn">&times;</button>
-    </div>
-    <div class="drawer-body" id="cart-drawer-items"></div>
-    <div class="drawer-footer">
-      <div class="flex-between" style="margin-bottom: 1rem; font-weight: 600;">
-        <span>Subtotal</span>
-        <span id="cart-drawer-subtotal">₹0</span>
-      </div>
-      <a href="cart.html" class="btn-primary" style="width: 100%; text-align: center;">Proceed to Checkout</a>
-    </div>
-  </div>
+  const render = () => {
+    const currentOrders = getOrders();
+    const currentSlips = getSlips();
+    const currentAppointments = getAppointments();
+    const totalRev = currentOrders.reduce((sum, o) => sum + (o.total || 0), 0);
+    const activeOrders = currentOrders.filter(o => o.status !== 'Delivered' && o.status !== 'Cancelled').length;
+    let customCount = 0, totalItems = 0;
+    currentOrders.forEach(o => {
+      (o.items || []).forEach(it => {
+        totalItems += (it.qty || 1);
+        if (it.opts && (it.opts.fit === 'My measurements' || it.opts.meas)) customCount += (it.qty || 1);
+      });
+    });
+    const bespokeRate = totalItems > 0 ? Math.round((customCount / totalItems) * 100) : 75;
 
-  <!-- Wishlist Drawer -->
-  <div id="wishlist-drawer" class="drawer">
-    <div class="drawer-header">
-      <h3 style="font-family: var(--font-serif); font-size: 1.5rem;">Saved Wishlist</h3>
-      <button class="close-drawer-btn icon-btn">&times;</button>
-    </div>
-    <div class="drawer-body">
-      <p style="font-family: var(--font-serif); font-style: italic; text-align: center; padding: 2rem 0;">Saved items will appear here.</p>
-    </div>
-  </div>
+    let filteredOrders = currentOrders.filter(o => {
+      const matchStatus = statusFilter === 'all' || o.status === statusFilter;
+      const q = searchQuery.toLowerCase().trim();
+      const matchSearch = !q || 
+        o.no.toLowerCase().includes(q) || 
+        (o.name && o.name.toLowerCase().includes(q)) || 
+        (o.phone && o.phone.includes(q)) ||
+        (o.note && o.note.toLowerCase().includes(q)) ||
+        (o.items && o.items.some(it => byId(it.id)?.name.toLowerCase().includes(q)));
+      return matchStatus && matchSearch;
+    });
 
-  <!-- Quick View Modal -->
-  <div id="modal-overlay" class="drawer-overlay"></div>
-  <div id="quickview-modal" class="drawer" style="right: 50%; transform: translate(50%, -50%) scale(0.9); top: 50%; height: auto; max-height: 90vh; border-radius: 0; max-width: 800px; opacity: 0; pointer-events: none; transition: all 0.3s ease;">
-    <div style="padding: 2rem; position: relative;">
-      <button class="close-modal-btn icon-btn" style="position: absolute; top: 1rem; right: 1rem; font-size: 1.5rem;">&times;</button>
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
-        <div class="img-wrapper" style="aspect-ratio: 3/4;">
-          <img id="qv-img" src="" alt="Product Quick View" />
+    const statusOptions = ['Pending Review', 'Pattern Cutting', 'Tailoring & Zari', 'Trial Fitting', 'Shipped', 'Delivered'];
+    const getChipClass = (st) => {
+      if (st === 'Pending Review') return 'chip-pending';
+      if (st === 'Pattern Cutting') return 'chip-cutting';
+      if (st === 'Tailoring & Zari') return 'chip-tailoring';
+      if (st === 'Trial Fitting') return 'chip-fitting';
+      if (st === 'Shipped') return 'chip-shipped';
+      if (st === 'Delivered') return 'chip-delivered';
+      return 'chip-pending';
+    };
+
+    page.innerHTML = `
+      <div class="crumbs"><a href="#/">Home</a><span>/</span><span>Operations CRM (/saviaa)</span></div>
+      <div class="crm">
+        <div class="crm-header">
+          <div class="crm-title">
+            <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+              <h1>Atelier Operations CRM</h1>
+              <span class="crm-badge">Pendurthi Atelier · Live</span>
+            </div>
+            <div class="sub">Order pipeline, bespoke measurements, and client communication for Saviaa Tailors, Visakhapatnam.</div>
+          </div>
+          <div class="crm-actions">
+            <a class="btn-crm" href="#/">← Back to Store</a>
+            <a class="btn-crm" href="#/book">+ Book Fitting Page</a>
+            <button type="button" class="btn-crm btn-crm-wine" id="btn-quick-order">+ Quick Bespoke Order</button>
+            <button type="button" class="btn-crm" id="btn-reset-crm" title="Reset sample data">Reset Data</button>
+          </div>
         </div>
-        <div>
-          <span id="qv-category" class="subheading" style="font-size: 0.65rem;"></span>
-          <h2 id="qv-title" style="font-size: 2rem; margin-bottom: 0.5rem;"></h2>
-          <p id="qv-price" style="font-size: 1.25rem; font-weight: 600; color: var(--accent-gold); margin-bottom: 1rem;"></p>
-          <p id="qv-description" style="font-size: 0.85rem; margin-bottom: 1.5rem;"></p>
-          <button id="qv-add-btn" class="btn-primary" style="width: 100%;">Add to Atelier Bag</button>
-        </div>
-      </div>
-    </div>
-  </div>
 
-  <!-- Scripts -->
-  <script src="js/store.js"></script>
-  <script src="js/animations.js"></script>
-  <script src="js/app.js"></script>
+        <div class="crm-kpis">
+          <div class="crm-kpi">
+            <span class="label">Total Pipeline Revenue</span>
+            <span class="value">${inr(totalRev)}</span>
+            <span class="hint">${currentOrders.length} customer orders logged</span>
+          </div>
+          <div class="crm-kpi">
+            <span class="label">Active In Tailoring</span>
+            <span class="value" style="color:var(--wine)">${activeOrders}</span>
+            <span class="hint">Pattern cutting, sewing & trial</span>
+          </div>
+          <div class="crm-kpi">
+            <span class="label">Scheduled Fittings</span>
+            <span class="value">${currentAppointments.length}</span>
+            <span class="hint">Private atelier consultations</span>
+          </div>
+          <div class="crm-kpi">
+            <span class="label">Measurement Slips</span>
+            <span class="value">${currentSlips.length}</span>
+            <span class="hint">Online tailor tape slips</span>
+          </div>
+        </div>
+
+        <div class="crm-nav">
+          <button type="button" class="crm-tab ${currentTab === 'orders' ? 'active' : ''}" data-tab="orders">Orders Pipeline <span class="count">${currentOrders.length}</span></button>
+          <button type="button" class="crm-tab ${currentTab === 'appointments' ? 'active' : ''}" data-tab="appointments">Fittings Booked <span class="count">${currentAppointments.length}</span></button>
+          <button type="button" class="crm-tab ${currentTab === 'slips' ? 'active' : ''}" data-tab="slips">Measurement Slips <span class="count">${currentSlips.length}</span></button>
+          <button type="button" class="crm-tab ${currentTab === 'catalogue' ? 'active' : ''}" data-tab="catalogue">Atelier Pieces <span class="count">${P.length}</span></button>
+        </div>
+
+        ${currentTab === 'orders' ? `
+          <div class="crm-toolbar">
+            <div class="crm-search">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" id="crm-search-input" placeholder="Search by Order #, Customer, Phone, or Blouse Style..." value="${esc(searchQuery)}">
+            </div>
+            <div class="crm-filters">
+              <label for="crm-filter-status" class="note">Status:</label>
+              <select id="crm-filter-status" class="crm-select">
+                <option value="all" ${statusFilter === 'all' ? 'selected' : ''}>All Statuses (${currentOrders.length})</option>
+                ${statusOptions.map(st => `<option value="${st}" ${statusFilter === st ? 'selected' : ''}>${st} (${currentOrders.filter(o => o.status === st).length})</option>`).join('')}
+              </select>
+            </div>
+          </div>
+
+          <div class="crm-card">
+            <div class="crm-table-wrap">
+              <table class="crm-table">
+                <thead>
+                  <tr>
+                    <th>Order #</th>
+                    <th>Customer (WhatsApp)</th>
+                    <th>Blouse Specifications</th>
+                    <th>Measurements / Notes</th>
+                    <th>Amount</th>
+                    <th>Pipeline Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${filteredOrders.length ? filteredOrders.map((o) => {
+                    const waNum = (o.phone || '').replace(/\D/g, '').slice(-10);
+                    const waMsg = encodeURIComponent(`Hi ${o.name ? o.name.split(' ')[0] : 'there'}, this is Saviaa Atelier in Pendurthi regarding order ${o.no}. Current status: ${o.status}.`);
+                    const waLink = `https://wa.me/91${waNum}?text=${waMsg}`;
+                    return `
+                      <tr>
+                        <td>
+                          <div style="font-weight:500;font-family:monospace;letter-spacing:.05em;color:var(--wine)">${esc(o.no)}</div>
+                          <div style="font-size:11px;color:var(--stone);margin-top:4px">${esc(o.date || 'Recent')}</div>
+                          <div style="font-size:11px;color:var(--stone)">Pay: ${esc(o.pay || 'UPI')}</div>
+                        </td>
+                        <td>
+                          <div style="font-weight:500">${esc(o.name || 'Walk-in Client')}</div>
+                          <div style="margin-top:4px">
+                            <a href="${waLink}" target="_blank" rel="noopener" style="color:var(--wine);display:inline-flex;align-items:center;gap:4px;font-size:12px;text-decoration:underline">
+                              <span>+91 ${esc(o.phone || '')}</span>
+                              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                            </a>
+                          </div>
+                          <div style="font-size:11px;color:var(--stone);margin-top:2px">${esc(DELIVERY[o.ship]?.[0] || o.ship || 'Pickup')}</div>
+                        </td>
+                        <td>
+                          <div style="display:flex;flex-direction:column;gap:8px">
+                            ${(o.items || []).map(it => {
+                              const p = byId(it.id);
+                              return `
+                                <div style="display:flex;gap:10px;align-items:center">
+                                  <div class="ph" style="width:36px;height:48px;flex-shrink:0"><img loading="lazy" decoding="async" src="${p ? IMG(p.imgs[0], 100, 70) : ''}" alt=""></div>
+                                  <div>
+                                    <div style="font-weight:500;font-size:12px">${p ? esc(p.name) : 'Custom Blouse'} × ${it.qty || 1}</div>
+                                    <div style="font-size:11px;color:var(--stone)">${esc(optText(it.opts || {}))}</div>
+                                  </div>
+                                </div>`;
+                            }).join('')}
+                          </div>
+                        </td>
+                        <td style="max-width:240px">
+                          ${(o.items || []).some(it => it.opts?.meas) ? `
+                            <div class="crm-slip-box">
+                              <strong style="color:var(--wine)">Measurements:</strong><br>
+                              ${(o.items || []).filter(it => it.opts?.meas).map(it => esc(it.opts.meas)).join('<br>')}
+                            </div>` : '<span style="color:var(--stone);font-size:11px">Standard size / atelier fitting</span>'}
+                          ${o.note ? `<div style="font-size:11px;color:var(--stone);margin-top:6px;font-style:italic">Note: "${esc(o.note)}"</div>` : ''}
+                        </td>
+                        <td>
+                          <div style="font-weight:500;font-variant-numeric:tabular-nums">${inr(o.total || 0)}</div>
+                        </td>
+                        <td>
+                          <div style="display:flex;flex-direction:column;gap:6px">
+                            <span class="chip ${getChipClass(o.status)}">${esc(o.status || 'Pending Review')}</span>
+                            <select class="crm-select crm-status-change" data-orderno="${esc(o.no)}" style="font-size:11px;padding:4px 6px">
+                              ${statusOptions.map(st => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                            </select>
+                          </div>
+                        </td>
+                        <td>
+                          <div style="display:flex;flex-direction:column;gap:6px">
+                            <a class="btn-crm btn-crm-sm" href="${waLink}" target="_blank" rel="noopener" title="Send WhatsApp status update">WhatsApp Update</a>
+                            <button type="button" class="btn-crm btn-crm-sm btn-crm-danger crm-del-order" data-orderno="${esc(o.no)}">Delete</button>
+                          </div>
+                        </td>
+                      </tr>`;
+                  }).join('') : `<tr><td colspan="7" style="text-align:center;padding:48px;color:var(--stone)">No orders found matching your filter criteria.</td></tr>`}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ` : ''}
+
+        ${currentTab === 'appointments' ? `
+          <div class="crm-card">
+            <div class="crm-table-wrap">
+              <table class="crm-table">
+                <thead>
+                  <tr>
+                    <th>Booking #</th>
+                    <th>Customer (WhatsApp)</th>
+                    <th>Service</th>
+                    <th>Date & Slot</th>
+                    <th>Saree & Fitting Notes</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${currentAppointments.length ? currentAppointments.map(a => {
+                    const waNum = (a.phone || '').replace(/\D/g, '').slice(-10);
+                    const waMsg = encodeURIComponent(`Hi ${a.name || ''}, this is Saviaa Atelier in Pendurthi confirming your ${a.service} fitting appointment for ${a.date} at ${a.slot}.`);
+                    const waLink = `https://wa.me/91${waNum}?text=${waMsg}`;
+                    return `
+                      <tr>
+                        <td style="font-family:monospace;font-weight:500;color:var(--wine)">${esc(a.id)}</td>
+                        <td>
+                          <div style="font-weight:500">${esc(a.name)}</div>
+                          <div style="margin-top:2px">
+                            <a href="${waLink}" target="_blank" rel="noopener" style="color:var(--wine);font-size:12px;text-decoration:underline">+91 ${esc(a.phone)}</a>
+                          </div>
+                        </td>
+                        <td>
+                          <div style="font-weight:500">${esc(a.service)}</div>
+                          <div style="font-size:11px;color:var(--stone)">Private Atelier Fitting</div>
+                        </td>
+                        <td>
+                          <div style="font-weight:500">${esc(a.date)}</div>
+                          <div style="font-size:12px;color:var(--wine);font-weight:500">${esc(a.slot)}</div>
+                        </td>
+                        <td style="max-width:240px">
+                          <div style="font-size:12px;color:var(--ink)">${esc(a.notes || 'No special notes')}</div>
+                        </td>
+                        <td>
+                          <span class="chip ${a.status === 'Confirmed' ? 'chip-delivered' : 'chip-pending'}">${esc(a.status || 'New')}</span>
+                        </td>
+                        <td>
+                          <div style="display:flex;flex-direction:column;gap:6px">
+                            <a class="btn-crm btn-crm-sm" href="${waLink}" target="_blank" rel="noopener">WhatsApp Client</a>
+                            <button type="button" class="btn-crm btn-crm-sm crm-toggle-apt" data-aptid="${esc(a.id)}">${a.status === 'Confirmed' ? 'Mark New' : 'Mark Confirmed'}</button>
+                            <button type="button" class="btn-crm btn-crm-sm btn-crm-danger crm-del-apt" data-aptid="${esc(a.id)}">Cancel</button>
+                          </div>
+                        </td>
+                      </tr>`;
+                  }).join('') : `<tr><td colspan="7" style="text-align:center;padding:48px;color:var(--stone)">No appointments booked yet.</td></tr>`}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ` : ''}
+
+        ${currentTab === 'slips' ? `
+          <div class="crm-card">
+            <div class="crm-table-wrap">
+              <table class="crm-table">
+                <thead>
+                  <tr>
+                    <th>Slip #</th>
+                    <th>Customer & Date</th>
+                    <th>Measurement Tape Readings</th>
+                    <th>Special Styling Notes</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${currentSlips.map(s => {
+                    const waNum = (s.phone || '').replace(/\D/g, '').slice(-10);
+                    const waLink = `https://wa.me/91${waNum}?text=${encodeURIComponent(`Hi ${s.name || ''}, Saviaa Atelier here to confirm your custom measurements slip (${s.id}).`)}`;
+                    return `
+                      <tr>
+                        <td style="font-family:monospace;font-weight:500;color:var(--wine)">${esc(s.id)}</td>
+                        <td>
+                          <div style="font-weight:500">${esc(s.name || 'Website Client')}</div>
+                          ${s.phone ? `<div style="margin-top:2px"><a href="${waLink}" target="_blank" rel="noopener" style="color:var(--wine);font-size:12px;text-decoration:underline">+91 ${esc(s.phone)}</a></div>` : ''}
+                          <div style="font-size:11px;color:var(--stone);margin-top:2px">${esc(s.date || '')}</div>
+                        </td>
+                        <td>
+                          <div style="display:grid;grid-template-columns:repeat(2,minmax(120px,1fr));gap:6px 16px;font-size:12px">
+                            ${Object.entries(s.measurements || {}).map(([k, v]) => `<div><span style="color:var(--stone)">${esc(k)}:</span> <strong>${esc(v)}</strong></div>`).join('')}
+                          </div>
+                        </td>
+                        <td style="max-width:260px">
+                          <div style="font-size:12px;color:var(--ink)">${esc(s.notes || 'No extra notes')}</div>
+                        </td>
+                        <td>
+                          <span class="chip ${s.status === 'Confirmed' ? 'chip-delivered' : 'chip-pending'}">${esc(s.status || 'New')}</span>
+                        </td>
+                        <td>
+                          <div style="display:flex;flex-direction:column;gap:6px">
+                            ${s.phone ? `<a class="btn-crm btn-crm-sm" href="${waLink}" target="_blank" rel="noopener">WhatsApp Client</a>` : ''}
+                            <button type="button" class="btn-crm btn-crm-sm crm-toggle-slip" data-slipid="${esc(s.id)}">${s.status === 'Confirmed' ? 'Mark New' : 'Mark Confirmed'}</button>
+                            <button type="button" class="btn-crm btn-crm-sm btn-crm-danger crm-del-slip" data-slipid="${esc(s.id)}">Delete</button>
+                          </div>
+                        </td>
+                      </tr>`;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ` : ''}
+
+        ${currentTab === 'catalogue' ? `
+          <div class="crm-card">
+            <div class="crm-table-wrap">
+              <table class="crm-table">
+                <thead>
+                  <tr>
+                    <th>Piece</th>
+                    <th>Category</th>
+                    <th>Base Price</th>
+                    <th>Standard Specs</th>
+                    <th>Lead Time</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${P.map(p => `
+                    <tr>
+                      <td>
+                        <div style="display:flex;gap:12px;align-items:center">
+                          <div class="ph" style="width:48px;height:64px;flex-shrink:0"><img loading="lazy" decoding="async" src="${IMG(p.imgs[0], 120, 70)}" alt=""></div>
+                          <div>
+                            <div style="font-weight:500">${esc(p.name)}</div>
+                            <div style="font-size:11px;color:var(--stone);margin-top:2px">ID: ${esc(p.id)} ${p.tag ? `· <span class="tg" style="position:static;padding:2px 6px">${p.tag}</span>` : ''}</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td><span class="cap" style="font-size:10px">${CATS[p.cat]}</span></td>
+                      <td style="font-weight:500;font-variant-numeric:tabular-nums">${inr(p.price)}</td>
+                      <td style="font-size:12px;color:var(--stone)">Neck: ${esc(p.neck)} · Sleeve: ${esc(p.sleeve)}</td>
+                      <td style="font-size:12px">Hand-cut & stitched · 3–5 days</td>
+                      <td><a class="btn-crm btn-crm-sm" href="#/product/${p.id}">View in Store</a></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ` : ''}
+      </div>`;
+
+    // Tab switching
+    page.querySelectorAll('.crm-tab').forEach(t => t.onclick = () => {
+      currentTab = t.dataset.tab;
+      try { sessionStorage.setItem('saviaa-crm-tab', currentTab); } catch(e) {}
+      render();
+    });
+
+    const filterEl = document.getElementById('crm-filter-status');
+    if (filterEl) {
+      filterEl.onchange = () => {
+        statusFilter = filterEl.value;
+        try { sessionStorage.setItem('saviaa-crm-filter', statusFilter); } catch(e) {}
+        render();
+      };
+    }
+
+    const searchEl = document.getElementById('crm-search-input');
+    if (searchEl) {
+      searchEl.oninput = () => {
+        searchQuery = searchEl.value;
+        render();
+        const newSearchEl = document.getElementById('crm-search-input');
+        if (newSearchEl) {
+          newSearchEl.focus();
+          newSearchEl.setSelectionRange(searchQuery.length, searchQuery.length);
+        }
+      };
+    }
+
+    // Status change listener
+    page.querySelectorAll('.crm-status-change').forEach(sel => {
+      sel.onchange = () => {
+        const orderNo = sel.dataset.orderno;
+        const newStatus = sel.value;
+        const list = getOrders();
+        const ord = list.find(o => o.no === orderNo);
+        if (ord) {
+          ord.status = newStatus;
+          saveOrders(list);
+          toast(`Order ${orderNo} status updated to ${newStatus}`);
+          render();
+        }
+      };
+    });
+
+    // Delete order
+    page.querySelectorAll('.crm-del-order').forEach(btn => {
+      btn.onclick = () => {
+        const orderNo = btn.dataset.orderno;
+        if (confirm(`Are you sure you want to delete order ${orderNo}?`)) {
+          const list = getOrders().filter(o => o.no !== orderNo);
+          saveOrders(list);
+          toast(`Order ${orderNo} deleted`);
+          render();
+        }
+      };
+    });
+
+    // Toggle appointment status
+    page.querySelectorAll('.crm-toggle-apt').forEach(btn => {
+      btn.onclick = () => {
+        const aptId = btn.dataset.aptid;
+        const list = getAppointments();
+        const a = list.find(x => x.id === aptId);
+        if (a) {
+          a.status = a.status === 'Confirmed' ? 'New' : 'Confirmed';
+          saveAppointments(list);
+          toast(`Appointment ${aptId} marked as ${a.status}`);
+          render();
+        }
+      };
+    });
+
+    // Delete appointment
+    page.querySelectorAll('.crm-del-apt').forEach(btn => {
+      btn.onclick = () => {
+        const aptId = btn.dataset.aptid;
+        if (confirm(`Are you sure you want to cancel appointment ${aptId}?`)) {
+          const list = getAppointments().filter(x => x.id !== aptId);
+          saveAppointments(list);
+          toast(`Appointment ${aptId} cancelled`);
+          render();
+        }
+      };
+    });
+
+    // Toggle slip status
+    page.querySelectorAll('.crm-toggle-slip').forEach(btn => {
+      btn.onclick = () => {
+        const slipId = btn.dataset.slipid;
+        const list = getSlips();
+        const s = list.find(x => x.id === slipId);
+        if (s) {
+          s.status = s.status === 'Confirmed' ? 'New' : 'Confirmed';
+          saveSlips(list);
+          toast(`Slip ${slipId} marked as ${s.status}`);
+          render();
+        }
+      };
+    });
+
+    // Delete slip
+    page.querySelectorAll('.crm-del-slip').forEach(btn => {
+      btn.onclick = () => {
+        const slipId = btn.dataset.slipid;
+        if (confirm(`Are you sure you want to delete slip ${slipId}?`)) {
+          const list = getSlips().filter(x => x.id !== slipId);
+          saveSlips(list);
+          toast(`Slip ${slipId} deleted`);
+          render();
+        }
+      };
+    });
+
+    // Quick Order Simulation
+    const btnQuick = document.getElementById('btn-quick-order');
+    if (btnQuick) {
+      btnQuick.onclick = () => {
+        const custName = prompt('Enter customer name:', 'Lakshmi Prasanna');
+        if (!custName) return;
+        const custPhone = prompt('Enter 10-digit WhatsApp phone:', '9848123456');
+        if (!custPhone) return;
+        const newNo = 'SV' + Date.now().toString().slice(-6);
+        const newOrd = {
+          no: newNo,
+          name: custName.trim(),
+          phone: custPhone.trim(),
+          date: 'Just now',
+          items: [
+            { id: 'p1', qty: 1, opts: { colour: 'Wine', neck: 'Boat', sleeve: 'Elbow', back: 'Deep U', fabric: 'Raw silk', fit: 'My measurements', meas: 'Bust 36in, Waist 28in, Sleeve 11in' } }
+          ],
+          ship: 'vizag',
+          pay: 'UPI',
+          total: 3550,
+          note: 'Walk-in bespoke client',
+          status: 'Pattern Cutting'
+        };
+        const list = getOrders();
+        list.unshift(newOrd);
+        saveOrders(list);
+        toast(`Bespoke order ${newNo} created`);
+        render();
+      };
+    }
+
+    // Reset Data
+    const btnReset = document.getElementById('btn-reset-crm');
+    if (btnReset) {
+      btnReset.onclick = () => {
+        if (confirm('Reset to default atelier demo orders, appointments, and measurement slips?')) {
+          localStorage.removeItem('saviaa-orders');
+          localStorage.removeItem('saviaa-appointments');
+          localStorage.removeItem('saviaa-measurements');
+          toast('Atelier CRM reset to sample data');
+          render();
+        }
+      };
+    }
+  };
+
+  render();
+}
+
+/* ---------- router ---------- */
+function route() {
+  const h = location.hash || '#/';
+  if (!h.startsWith('#/') || h === '#/') {
+    page.hidden = true; page.innerHTML = ''; home.hidden = false; document.body.dataset.view = 'home'; set();
+    if (h.length > 1 && !h.startsWith('#/')) { const t = document.querySelector(h); if (t) setTimeout(() => t.scrollIntoView({ behavior: 'smooth' }), 30); } else scrollTo(0, 0);
+    tape(); return;
+  }
+  const [v, a] = h.slice(2).split('/');
+  home.hidden = true; page.hidden = false; document.body.dataset.view = v || 'home';
+  if (v === 'shop') viewShop(CATS[a] ? a : '');
+  else if (v === 'product') viewProduct(a);
+  else if (v === 'checkout') viewCheckout();
+  else if (v === 'order') viewOrder(a);
+  else if (v === 'book' || v === 'booking' || v === 'appointments') viewBooking();
+  else if (v === 'saviaa' || v === 'admin' || v === 'crm') viewAdmin();
+  else { location.hash = '#/'; return; }
+  scrollTo(0, 0); set(); tape();
+  document.title = (v === 'book' || v === 'booking' || v === 'appointments' ? 'Book a Fitting' : v === 'saviaa' || v === 'admin' || v === 'crm' ? 'Atelier Operations CRM' : (page.querySelector('h1')?.textContent || 'Saviaa')) + ' · Saviaa';
+}
+addEventListener('hashchange', route);
+
+/* ---------- mobile menu ---------- */
+(() => {
+  const btn = document.querySelector('.menu'); const m = document.createElement('div');
+  m.id = 'mnav'; m.hidden = true;
+  m.style.cssText = 'position:fixed;top:104px;left:0;right:0;background:var(--bone);color:var(--ink);z-index:9;padding:12px var(--gut) 28px;border-bottom:1px solid var(--line);display:flex;flex-direction:column';
+  m.innerHTML = [['#/shop', 'Shop all'], ...Object.entries(CATS).map(([k, v]) => ['#/shop/' + k, v]), ['#bespoke', 'Bespoke'], ['#/book', 'Book a fitting'], ['#/saviaa', 'Atelier CRM']].map(([h, t]) => `<a href="${h}" style="padding:14px 0;border-bottom:1px solid var(--line);font-size:18px;font-weight:300">${t}</a>`).join('');
+  document.body.appendChild(m);
+  btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'mnav');
+  btn.onclick = () => { m.hidden = !m.hidden; btn.setAttribute('aria-expanded', String(!m.hidden)); h.classList.add('solid'); };
+  m.onclick = e => { if (e.target.closest('a')) { m.hidden = true; btn.setAttribute('aria-expanded', 'false'); } };
+})();
+
+renderCart(); route();
+
+</script>
 </body>
 </html>
