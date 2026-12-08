@@ -34,6 +34,12 @@ src = src.replace(/\{\{(\w+)\}\}/g, (m, k) => (k in tokens ? tokens[k] : m));
 const pub = { domain: D, whatsapp: digits, instagram: ig, street: cfg.street, hours: cfg.hours, phoneDisplay, stitchingDays: cfg.stitchingDays };
 src = src.replace(/\/\*SITE\*\/[\s\S]*?\/\*\/SITE\*\//, JSON.stringify(pub));
 
+// ---------- admin code is kept out of every customer page. It is built into its own
+// file (dist/_saviah/index.html) that middleware.js serves only after login.
+const adminSrc = src;
+src = src.replace(/\/\*ADMIN\*\/[\s\S]*?\/\*\/ADMIN\*\//g, '');
+if (/viewAdmin|Atelier Operations CRM/.test(src)) throw new Error('Admin code leaked into the customer build');
+
 // ---------- run the site in jsdom to render each page exactly as the browser does
 const quiet = new VirtualConsole();
 const errors = [];
@@ -190,6 +196,13 @@ for (const pg of pages) {
 fs.writeFileSync(path.join(out, 'app.html'),
   shell.replace('<meta name="robots" content="index,follow">', '<meta name="robots" content="noindex,nofollow">').replace('<!--HEAD-->', ''));
 
+// ---------- admin bundle (served by middleware.js at /saviah after login)
+fs.mkdirSync(path.join(out, '_saviah'), { recursive: true });
+fs.writeFileSync(path.join(out, '_saviah', 'index.html'), adminSrc
+  .replace(/<title>[\s\S]*?<\/title>/, '<title>Atelier Operations CRM · Saviaa</title>')
+  .replace('<meta name="robots" content="index,follow">', '<meta name="robots" content="noindex,nofollow">')
+  .replace(/<link rel="canonical"[^>]*>\n?/, '').replace('<!--HEAD-->', ''));
+
 // ---------- logo
 const logo = src.match(/<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="136 82 646 111"[\s\S]*?<\/svg>/);
 if (logo) fs.writeFileSync(path.join(out, 'logo.svg'), logo[0].replace('<svg ', '<svg fill="#7A1F3D" '));
@@ -198,7 +211,8 @@ if (logo) fs.writeFileSync(path.join(out, 'logo.svg'), logo[0].replace('<svg ', 
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n` +
   pages.map(pg => `  <url><loc>${D}${pg.url}</loc><lastmod>${today}</lastmod><priority>${pg.pri}</priority><image:image><image:loc>${esc(pg.image)}</image:loc></image:image></url>`).join('\n') + `\n</urlset>\n`);
-const disallow = ['/saviaa', '/admin', '/crm', '/checkout', '/order/', '/app.html'].map(p => `Disallow: ${p}`).join('\n');
+// The admin path is deliberately not listed here: robots.txt is public and would advertise it.
+const disallow = ['/checkout', '/order/', '/app.html'].map(p => `Disallow: ${p}`).join('\n');
 const bots = ['*', 'Googlebot', 'Bingbot', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended'];
 fs.writeFileSync(path.join(out, 'robots.txt'), bots.map(b => `User-agent: ${b}\nAllow: /\n${disallow}`).join('\n\n') + `\n\nSitemap: ${D}/sitemap.xml\n`);
 

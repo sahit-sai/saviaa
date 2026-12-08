@@ -393,7 +393,8 @@ main[data-view="page"]{padding-top:104px;min-height:70vh}
   .bar nav:last-child a{display:none}
 }
 
-/* ===== Admin CRM (/saviaa) ===== */
+/*ADMIN*/
+/* ===== Admin CRM (/saviah, served only after login) ===== */
 .crm{padding:24px var(--gut) 120px;max-width:1400px;margin:0 auto}
 .crm-header{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;padding-bottom:24px;border-bottom:1px solid var(--line)}
 .crm-title{display:flex;flex-direction:column;gap:6px}
@@ -455,6 +456,7 @@ main[data-view="page"]{padding-top:104px;min-height:70vh}
   .crm-search{max-width:none}
 }
 
+/*/ADMIN*/
 /* ===== Booking Page (#/book) ===== */
 .book-wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:36px;padding:24px var(--gut) 120px;align-items:start;max-width:1400px;margin:0 auto}
 .book-form-col{grid-column:1 / span 7;display:flex;flex-direction:column;gap:36px}
@@ -1365,6 +1367,7 @@ function viewBooking() {
   };
 }
 
+/*ADMIN*/
 /* ---------- CRM & Atelier Operations Dashboard ---------- */
 function viewAdmin() {
   let currentTab = sessionStorage.getItem('saviaa-crm-tab') || 'orders';
@@ -1410,7 +1413,7 @@ function viewAdmin() {
     };
 
     page.innerHTML = `
-      <div class="crumbs"><a href="/">Home</a><span>/</span><span>Operations CRM (/saviaa)</span></div>
+      <div class="crumbs"><a href="/">Home</a><span>/</span><span>Operations CRM</span></div>
       <div class="crm">
         <div class="crm-header">
           <div class="crm-title">
@@ -1421,7 +1424,7 @@ function viewAdmin() {
             <div class="sub">Order pipeline, bespoke measurements, and client communication for Saviaa Tailors, Visakhapatnam.</div>
           </div>
           <div class="crm-actions">
-            <a class="btn-crm" href="/">← Back to Store</a>
+            <a class="btn-crm" href="/" data-full>← Back to Store</a><a class="btn-crm" href="/saviah/logout" data-full>Log out</a>
             <a class="btn-crm" href="/book">+ Book Fitting Page</a>
             <button type="button" class="btn-crm btn-crm-wine" id="btn-quick-order">+ Quick Bespoke Order</button>
             <button type="button" class="btn-crm" id="btn-reset-crm" title="Reset sample data">Reset Data</button>
@@ -1870,6 +1873,7 @@ function viewAdmin() {
   render();
 }
 
+/*/ADMIN*/
 /* ================= SEO / AEO CONTENT =================
    Service pages, measurement guide, FAQ and About. Facts come from the
    catalogue (P), delivery options (DELIVERY) and site.config.json (SITE),
@@ -2027,6 +2031,7 @@ document.addEventListener('click', e => {
   const a = e.target.closest('a[href]'); if (!a || a.target || a.hasAttribute('download')) return;
   const u = new URL(a.getAttribute('href'), location.href);
   if (u.origin !== location.origin) return;
+  if (a.hasAttribute('data-full')) return;
   if (u.pathname === location.pathname && u.hash) return; // same-page anchor: let the browser scroll
   e.preventDefault(); go(u.pathname + u.search + u.hash);
 });
@@ -2058,7 +2063,7 @@ function route() {
     setHead('Book a Blouse Fitting in Pendurthi, Vizag · Saviaa', `Book a free blouse measurement and fitting at the Saviaa atelier in ${loc}, or a WhatsApp video consultation from home.`, true, '/book');
   }
   else if (PAGES[v] && !a) { viewContent(v); const c = PAGES[v]; setHead(c.title, c.desc()); }
-  else if (v === 'saviaa' || v === 'admin' || v === 'crm') { viewAdmin(); setHead('Atelier Operations CRM · Saviaa', '', false); }
+  /*ADMIN*/else if (v === 'saviah') { viewAdmin(); setHead('Atelier Operations CRM · Saviaa', '', false); }/*/ADMIN*/
   else { history.replaceState(null, '', '/'); route(); return; }
   scrollTo(0, 0); set(); tape();
 }

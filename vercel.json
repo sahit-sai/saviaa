@@ -4,14 +4,35 @@
   "framework": null,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/booking", "destination": "/book/index.html" },
-    { "source": "/appointments", "destination": "/book/index.html" },
-    { "source": "/:path(checkout|order/.*|saviaa|admin|crm)", "destination": "/app.html" }
+    {
+      "source": "/booking",
+      "destination": "/book/index.html"
+    },
+    {
+      "source": "/appointments",
+      "destination": "/book/index.html"
+    },
+    {
+      "source": "/:path(checkout|order/.*)",
+      "destination": "/app.html"
+    }
   ],
   "redirects": [
-    { "source": "/index.html", "destination": "/", "permanent": true }
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    }
   ],
   "headers": [
-    { "source": "/(saviaa|admin|crm|checkout|order/.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
+    {
+      "source": "/(checkout|order/.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
   ]
 }
