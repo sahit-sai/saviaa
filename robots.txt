@@ -1,9 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /admin/
-Disallow: /crm/
-Disallow: /api/
-Disallow: /savia2026
-Disallow: /saviaa/
-
-Sitemap: https://saviaa.in/sitemap.xml
