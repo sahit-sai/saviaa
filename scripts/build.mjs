@@ -1,119 +1,152 @@
-// Builds dist/: one real HTML file per page, each with its own title, description,
-// canonical, Open Graph and schema.org data, plus sitemap.xml and robots.txt.
-// Run: node scripts/build.mjs   (Vercel runs this automatically, see vercel.json)
+// Builds dist/ for Vercel. For every public page it writes a real HTML file that
+// already contains the page's content (so Google and AI crawlers that don't run
+// JavaScript can read it), plus its own title, description, canonical, Open Graph
+// and schema.org data. Also writes sitemap.xml, robots.txt, llms.txt and logo.svg.
+// Run locally: npm install && npm run build
 import fs from 'node:fs';
 import path from 'node:path';
-import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
+import { JSDOM, VirtualConsole } from 'jsdom';
 
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'dist');
 const cfg = JSON.parse(fs.readFileSync(path.join(root, 'site.config.json'), 'utf8'));
 let src = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const D = cfg.domain.replace(/\/$/, '');
-const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-
-// ---- read catalogue straight from index.html so there is one source of truth
-const grab = name => {
-  const m = src.match(new RegExp(`const ${name} = ([\\[{][\\s\\S]*?[\\]}]);\\n`));
-  if (!m) throw new Error(`Could not find const ${name} in index.html`);
-  return vm.runInNewContext('(' + m[1] + ')');
-};
-const CATS = grab('CATS');
-const P = grab('P');
+const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const strip = s => String(s).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 const IMG = (id, w = 1200) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`;
 
-// ---- business details
+// ---------- business details -> page placeholders + window SITE
 const digits = String(cfg.whatsapp || cfg.phone || '').replace(/\D/g, '').slice(-10);
+const phoneDisplay = digits ? `+91 ${digits.slice(0, 5)} ${digits.slice(5)}` : '';
+const ig = String(cfg.instagram || '').replace(/^@/, '').trim();
 const missing = [];
-const fill = (val, label) => { if (!val) missing.push(label); return val || `[${label}]`; };
-const ig = String(cfg.instagram || '').replace(/^@/, '');
+const need = (v, label) => { if (!v) missing.push(label); return v || `[${label}]`; };
 const tokens = {
-  street: esc(fill(cfg.street, 'street')),
-  hours: esc(fill(cfg.hours, 'hours')),
-  phoneDisplay: digits ? `+91 ${digits.slice(0, 5)} ${digits.slice(5)}` : fill('', 'whatsapp'),
-  instagramHandle: ig ? '@' + esc(ig) : fill('', 'instagram'),
+  street: esc(need(cfg.street, 'street')), hours: esc(need(cfg.hours, 'hours')),
+  phoneDisplay: phoneDisplay || need('', 'whatsapp'), instagramHandle: ig ? '@' + esc(ig) : need('', 'instagram'),
   instagramUrl: ig ? `https://instagram.com/${encodeURIComponent(ig)}` : '/#top',
   whatsappUrl: digits ? `https://wa.me/91${digits}` : '/#top'
 };
+if (!cfg.stitchingDays) missing.push('stitchingDays');
 src = src.replace(/\{\{(\w+)\}\}/g, (m, k) => (k in tokens ? tokens[k] : m));
-const pub = { domain: D, whatsapp: digits, instagram: ig };
+const pub = { domain: D, whatsapp: digits, instagram: ig, street: cfg.street, hours: cfg.hours, phoneDisplay, stitchingDays: cfg.stitchingDays };
 src = src.replace(/\/\*SITE\*\/[\s\S]*?\/\*\/SITE\*\//, JSON.stringify(pub));
 
-// ---- schema.org
+// ---------- run the site in jsdom to render each page exactly as the browser does
+const quiet = new VirtualConsole();
+const errors = [];
+quiet.on('jsdomError', e => errors.push(e.message));
+function renderIn(url) {
+  const dom = new JSDOM(src, {
+    url: D + url, runScripts: 'dangerously', pretendToBeVisual: true, virtualConsole: quiet,
+    beforeParse(w) {
+      w.scrollTo = () => {}; w.HTMLElement.prototype.scrollIntoView = () => {};
+      w.matchMedia = () => ({ matches: false, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} });
+      w.IntersectionObserver = class { observe() {} unobserve() {} disconnect() {} };
+      w.ResizeObserver = class { observe() {} unobserve() {} disconnect() {} };
+      w.open = () => null;
+    }
+  });
+  const d = dom.window.document;
+  const res = { page: d.getElementById('page')?.innerHTML || '', view: d.body.dataset.view, win: dom.window };
+  return res;
+}
+const base = renderIn('/');
+const { PAGES, FAQ, faqsFor, MEASURE_STEPS, AREAS, priceSpan } = base.win.__SEO;
+const P = base.win.eval('P'), CATS = base.win.eval('CATS'), DELIVERY = base.win.eval('DELIVERY');
+
+// ---------- schema.org
+const all = priceSpan();
 const address = {
-  '@type': 'PostalAddress',
-  ...(cfg.street && { streetAddress: cfg.street }),
-  addressLocality: `${cfg.locality}, ${cfg.city}`,
-  addressRegion: cfg.region,
-  ...(cfg.postalCode && { postalCode: cfg.postalCode }),
-  addressCountry: 'IN'
+  '@type': 'PostalAddress', ...(cfg.street && { streetAddress: cfg.street }),
+  addressLocality: cfg.locality, addressRegion: cfg.region,
+  ...(cfg.postalCode && { postalCode: cfg.postalCode }), addressCountry: 'IN'
 };
+const BIZ = D + '/#business';
 const business = {
-  '@context': 'https://schema.org',
-  '@type': 'ClothingStore',
-  '@id': D + '/#business',
-  name: cfg.name,
-  alternateName: cfg.alternateNames,
-  description: 'Custom blouse stitching atelier and designer blouse boutique in Pendurthi, Visakhapatnam.',
-  url: D + '/',
-  image: IMG('1610030469983-98e550d6193c'),
-  address,
-  areaServed: ['Visakhapatnam', 'Pendurthi', 'Gajuwaka', 'Madhurawada', 'Andhra Pradesh', 'India'],
-  priceRange: cfg.priceRange,
-  ...(digits && { telephone: '+91' + digits }),
-  ...(cfg.openingHours?.length && cfg.hours && { openingHours: cfg.openingHours }),
+  '@context': 'https://schema.org', '@type': ['ClothingStore', 'LocalBusiness'], '@id': BIZ,
+  name: cfg.name, alternateName: cfg.alternateNames, description: cfg.description,
+  url: D + '/', logo: D + '/logo.svg', image: IMG('1610030469983-98e550d6193c'),
+  address, priceRange: cfg.priceRange, currenciesAccepted: 'INR', paymentAccepted: 'UPI',
+  areaServed: [{ '@type': 'City', name: 'Visakhapatnam' }, ...AREAS.map(a => ({ '@type': 'Place', name: `${a}, Visakhapatnam` })), { '@type': 'Country', name: 'India' }],
+  knowsAbout: ['Blouse stitching', 'Saree blouse design', 'Bridal blouses', 'Zari work', 'Custom tailoring', 'Blouse measurements'],
+  ...(digits && { telephone: '+91' + digits, contactPoint: { '@type': 'ContactPoint', telephone: '+91' + digits, contactType: 'customer service', availableLanguage: ['English', 'Telugu', 'Hindi'] } }),
+  ...(cfg.hours && cfg.openingHours?.length && { openingHours: cfg.openingHours }),
   ...(cfg.lat && cfg.lng && { geo: { '@type': 'GeoCoordinates', latitude: cfg.lat, longitude: cfg.lng } }),
   ...(cfg.googleMapsUrl && { hasMap: cfg.googleMapsUrl }),
   sameAs: [ig && `https://instagram.com/${ig}`, cfg.googleMapsUrl].filter(Boolean),
-  makesOffer: [
-    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Custom blouse stitching' } },
-    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Bridal blouse stitching' } },
-    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Blouse measurement and fitting appointment' } }
-  ]
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog', name: 'Saviaa blouses',
+    itemListElement: Object.entries(CATS).map(([k, v]) => ({ '@type': 'OfferCatalog', name: `${v} blouses`, url: `${D}/shop/${k}` }))
+  }
 };
-const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: cfg.name, alternateName: cfg.alternateNames, url: D + '/' };
-const crumbs = items => ({
-  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
-  itemListElement: items.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: D + url }))
-});
-const ld = obj => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
+const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': D + '/#website', name: cfg.name, alternateName: cfg.alternateNames, url: D + '/', publisher: { '@id': BIZ }, inLanguage: 'en-IN' };
+const crumbs = items => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: items.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: D + url })) });
+const faqLd = list => ({ '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: list.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: strip(f.a) } })) });
+const service = (name, url, desc, cat) => {
+  const s = priceSpan(cat);
+  return { '@context': 'https://schema.org', '@type': 'Service', name, serviceType: name, description: desc, url: D + url,
+    provider: { '@id': BIZ }, areaServed: url.includes('online') ? { '@type': 'Country', name: 'India' } : { '@type': 'City', name: 'Visakhapatnam' },
+    ...(s && { offers: { '@type': 'AggregateOffer', priceCurrency: 'INR', lowPrice: s[0], highPrice: s[1] } }) };
+};
+const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
 
-// ---- pages
+// ---------- page list
 const loc = 'Pendurthi, Visakhapatnam';
 const pages = [
   { url: '/', title: 'Saviaa · Custom Blouse Stitching & Designer Blouses in Vizag',
     desc: `Saviaa is a custom blouse stitching atelier in ${loc} (Vizag). Bridal, festive and party saree blouses cut to your measurements, with delivery across India.`,
-    image: IMG('1610030469983-98e550d6193c'), schema: [business, website], priority: '1.0' },
+    image: IMG('1610030469983-98e550d6193c'), schema: [business, website], pri: '1.0' },
   { url: '/shop', title: 'Shop Designer Blouses · Custom Stitched in Vizag · Saviaa',
     desc: `Designer and custom-stitched saree blouses from Saviaa, ${loc}. Bridal, festive, party and everyday styles cut to your measurements.`,
-    image: IMG(P[0].imgs[0]), schema: [crumbs([['Home', '/'], ['Shop', '/shop']])], priority: '0.9' },
+    image: IMG(P[0].imgs[0]), pri: '0.9',
+    schema: [crumbs([['Home', '/'], ['Shop', '/shop']]), { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: P.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${D}/product/${p.id}`, name: p.name })) }] },
   ...Object.entries(CATS).map(([k, v]) => ({
     url: `/shop/${k}`, title: `${v} Blouses · Custom Stitched in Vizag · Saviaa`,
     desc: `${v} blouses stitched to your measurements at Saviaa, ${loc}. Choose neck, sleeve and back, with delivery across India.`,
-    image: IMG((P.find(p => p.cat === k) || P[0]).imgs[0]),
-    schema: [crumbs([['Home', '/'], ['Shop', '/shop'], [v, `/shop/${k}`]])], priority: '0.8'
+    image: IMG((P.find(p => p.cat === k) || P[0]).imgs[0]), pri: '0.8',
+    schema: [crumbs([['Home', '/'], ['Shop', '/shop'], [`${v} blouses`, `/shop/${k}`]]),
+      { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: P.filter(p => p.cat === k).map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${D}/product/${p.id}`, name: p.name })) }]
   })),
   ...P.map(p => ({
-    url: `/product/${p.id}`, title: `${p.name} · Saviaa, Vizag`,
-    desc: `${p.desc} Stitched to your measurements in ${loc}.`.slice(0, 300),
-    image: IMG(p.imgs[0]), type: 'product', priority: '0.7',
+    url: `/product/${p.id}`, title: `${p.name} · Saviaa, Vizag`, type: 'product', pri: '0.7',
+    desc: `${p.desc} Stitched to your measurements in ${loc}.`.slice(0, 300), image: IMG(p.imgs[0]),
     schema: [
-      { '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.desc,
-        image: p.imgs.map(i => IMG(i)), sku: p.id, category: `${CATS[p.cat]} blouses`,
-        brand: { '@type': 'Brand', name: cfg.name },
-        offers: { '@type': 'Offer', priceCurrency: 'INR', price: p.price, availability: 'https://schema.org/InStock',
-          url: `${D}/product/${p.id}`, seller: { '@id': D + '/#business' } } },
-      crumbs([['Home', '/'], [CATS[p.cat], `/shop/${p.cat}`], [p.name, `/product/${p.id}`]])
+      { '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.desc, image: p.imgs.map(i => IMG(i)),
+        sku: p.id, category: `${CATS[p.cat]} blouses`, brand: { '@type': 'Brand', name: cfg.name },
+        additionalProperty: [{ '@type': 'PropertyValue', name: 'Neckline', value: p.neck }, { '@type': 'PropertyValue', name: 'Sleeve', value: p.sleeve }],
+        offers: { '@type': 'Offer', priceCurrency: 'INR', price: p.price, availability: 'https://schema.org/MadeToOrder', itemCondition: 'https://schema.org/NewCondition',
+          url: `${D}/product/${p.id}`, seller: { '@id': BIZ },
+          shippingDetails: { '@type': 'OfferShippingDetails', shippingRate: { '@type': 'MonetaryAmount', value: DELIVERY.india[2], currency: 'INR' },
+            shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'IN' } } } },
+      crumbs([['Home', '/'], [`${CATS[p.cat]} blouses`, `/shop/${p.cat}`], [p.name, `/product/${p.id}`]])
     ]
   })),
   { url: '/book', title: 'Book a Blouse Fitting in Pendurthi, Vizag · Saviaa',
     desc: `Book a free blouse measurement and fitting at the Saviaa atelier in ${loc}, or a WhatsApp video consultation from home.`,
-    image: IMG('1641699862936-be9f49b1c38d'), schema: [business, crumbs([['Home', '/'], ['Book a fitting', '/book']])], priority: '0.9' }
+    image: IMG('1641699862936-be9f49b1c38d'), pri: '0.9', schema: [business, crumbs([['Home', '/'], ['Book a fitting', '/book']])] },
+  ...Object.entries(PAGES).map(([slug, c]) => {
+    const url = '/' + slug, desc = c.desc(), faqs = c.faq ? faqsFor(c.faq) : [];
+    const schema = [crumbs([['Home', '/'], [c.crumb, url]])];
+    if (faqs.length) schema.push(faqLd(faqs));
+    if (c.service) schema.push(service(c.service, url, desc, c.faq === 'bridal' ? 'bridal' : undefined));
+    if (c.howto) schema.push({ '@context': 'https://schema.org', '@type': 'HowTo', name: c.h1, description: desc,
+      tool: [{ '@type': 'HowToTool', name: 'Soft measuring tape' }],
+      step: MEASURE_STEPS.map(([n, t], i) => ({ '@type': 'HowToStep', position: i + 1, name: n, text: t })) });
+    if (c.about) schema.push({ '@context': 'https://schema.org', '@type': 'AboutPage', url: D + url, name: c.title, about: { '@id': BIZ } }, business);
+    return { url, title: c.title, desc, image: IMG('1610030469983-98e550d6193c'), schema, pri: slug === 'blouse-stitching-vizag' ? '0.9' : '0.8', type: 'article' };
+  })
 ];
 
-function render(pg) {
-  const canon = D + (pg.url === '/' ? '/' : pg.url);
-  const head = [
+// ---------- write pages
+const shell = src.replace('<main id="top" data-view="home">', '<main id="top" data-view="home" hidden>');
+function head(pg) {
+  const canon = D + pg.url;
+  return src.match(/<title>/) && [
     `<meta property="og:site_name" content="${esc(cfg.name)}">`,
     `<meta property="og:type" content="${pg.type === 'product' ? 'product' : 'website'}">`,
     `<meta property="og:title" content="${esc(pg.title)}">`,
@@ -124,33 +157,75 @@ function render(pg) {
     `<meta name="twitter:card" content="summary_large_image">`,
     ...pg.schema.map(ld)
   ].join('\n');
-  let html = src
+}
+function build(pg, html) {
+  return html
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(pg.title)}</title>`)
     .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(pg.desc)}">`)
-    .replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${canon}">`)
-    .replace('<!--HEAD-->', head);
-  if (pg.url !== '/') html = html.replace('<main id="top" data-view="home">', '<main id="top" data-view="home" hidden>');
-  return html;
+    .replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${D + pg.url}">`)
+    .replace('<!--HEAD-->', head(pg));
 }
-
 fs.rmSync(out, { recursive: true, force: true });
+const seen = new Set();
 for (const pg of pages) {
+  let html;
+  if (pg.url === '/') html = build(pg, src);
+  else {
+    const r = renderIn(pg.url);
+    if (!r.page || r.view === 'home') throw new Error(`Page ${pg.url} did not render`);
+    html = build(pg, shell)
+      .replace('<main id="page" data-view="page" hidden></main>', `<main id="page" data-view="page">${r.page}</main>`)
+      .replace('<body>', `<body data-view="${esc(r.view)}">`);
+  }
+  for (const t of ['title', 'desc']) { if (seen.has(pg[t])) console.warn(`Duplicate ${t}: ${pg[t]}`); seen.add(pg[t]); }
+  if (pg.title.length > 65) console.warn(`Long title (${pg.title.length}): ${pg.title}`);
   const file = path.join(out, pg.url === '/' ? 'index.html' : pg.url.slice(1) + '/index.html');
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, render(pg));
+  fs.writeFileSync(file, html);
 }
-// app shell for pages that must not be indexed (checkout, orders, CRM)
 fs.writeFileSync(path.join(out, 'app.html'),
-  render({ url: '/', title: 'Saviaa', desc: '', image: '', schema: [] })
-    .replace('<meta name="robots" content="index,follow">', '<meta name="robots" content="noindex,nofollow">'));
+  shell.replace('<meta name="robots" content="index,follow">', '<meta name="robots" content="noindex,nofollow">').replace('<!--HEAD-->', ''));
 
+// ---------- logo
+const logo = src.match(/<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="136 82 646 111"[\s\S]*?<\/svg>/);
+if (logo) fs.writeFileSync(path.join(out, 'logo.svg'), logo[0].replace('<svg ', '<svg fill="#7A1F3D" '));
+
+// ---------- sitemap + robots (AI search crawlers explicitly welcome)
 const today = new Date().toISOString().slice(0, 10);
-fs.writeFileSync(path.join(out, 'sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  pages.map(pg => `  <url><loc>${D}${pg.url === '/' ? '/' : pg.url}</loc><lastmod>${today}</lastmod><priority>${pg.priority}</priority></url>`).join('\n') +
-  `\n</urlset>\n`);
-fs.writeFileSync(path.join(out, 'robots.txt'),
-  `User-agent: *\nAllow: /\nDisallow: /saviaa\nDisallow: /admin\nDisallow: /crm\nDisallow: /checkout\nDisallow: /order/\n\nSitemap: ${D}/sitemap.xml\n`);
+fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n` +
+  pages.map(pg => `  <url><loc>${D}${pg.url}</loc><lastmod>${today}</lastmod><priority>${pg.pri}</priority><image:image><image:loc>${esc(pg.image)}</image:loc></image:image></url>`).join('\n') + `\n</urlset>\n`);
+const disallow = ['/saviaa', '/admin', '/crm', '/checkout', '/order/', '/app.html'].map(p => `Disallow: ${p}`).join('\n');
+const bots = ['*', 'Googlebot', 'Bingbot', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended'];
+fs.writeFileSync(path.join(out, 'robots.txt'), bots.map(b => `User-agent: ${b}\nAllow: /\n${disallow}`).join('\n\n') + `\n\nSitemap: ${D}/sitemap.xml\n`);
 
-console.log(`Built ${pages.length} pages + sitemap.xml into dist/`);
+// ---------- llms.txt: a plain-language summary for AI assistants
+const llms = `# ${cfg.name}
+
+> ${cfg.description} ${cfg.name} stitches saree blouses to each customer’s measurements and delivers across India.
+
+## Key facts
+- Business: custom blouse stitching atelier and designer blouse boutique
+- Location: ${[cfg.street, cfg.locality, cfg.city, cfg.region, cfg.postalCode, 'India'].filter(Boolean).join(', ')}
+- Also known as: ${cfg.alternateNames.join(', ')}
+- Website: ${D}
+${phoneDisplay ? `- WhatsApp: ${phoneDisplay}\n` : ''}${cfg.hours ? `- Hours: ${cfg.hours} (fittings by appointment)\n` : '- Fittings by appointment\n'}${ig ? `- Instagram: https://instagram.com/${ig}\n` : ''}- Price: blouses from ₹${all[0].toLocaleString('en-IN')} to ₹${all[1].toLocaleString('en-IN')}, stitching included
+- Collections: ${Object.values(CATS).join(', ')}
+- Services: custom blouse stitching, bridal blouse stitching with zari work, online blouse stitching, free consultations, trial fittings, WhatsApp video consultations
+- Delivery: free pickup in Pendurthi; Visakhapatnam ₹${DELIVERY.vizag[2]} (${DELIVERY.vizag[1]}); all India ₹${DELIVERY.india[2]} (${DELIVERY.india[1]})
+- Payment: UPI (Google Pay, PhonePe, Paytm)
+- Areas served in Visakhapatnam: ${AREAS.join(', ')}
+
+## Pages
+${pages.filter(p => p.type !== 'product').map(p => `- [${p.title.split(' · ')[0]}](${D}${p.url}): ${p.desc}`).join('\n')}
+
+## Products
+${P.map(p => `- [${p.name}](${D}/product/${p.id}): ${CATS[p.cat]}, ₹${p.price.toLocaleString('en-IN')}. ${p.desc}`).join('\n')}
+
+## Frequently asked questions
+${FAQ.map(f => `### ${f.q}\n${strip(f.a())}`).join('\n\n')}
+`;
+fs.writeFileSync(path.join(out, 'llms.txt'), llms);
+
+console.log(`Built ${pages.length} pages, sitemap.xml, robots.txt, llms.txt and logo.svg into dist/`);
+if (errors.length) console.warn('Script errors while rendering:\n  ' + [...new Set(errors)].join('\n  '));
 if (missing.length) console.warn(`⚠  Fill these in site.config.json before going live: ${[...new Set(missing)].join(', ')}`);

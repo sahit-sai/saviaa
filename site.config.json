@@ -1,7 +1,12 @@
 {
   "domain": "https://saviaa.in",
   "name": "Saviaa",
-  "alternateNames": ["Savia", "Saviaa Blouses", "Saviaa Atelier", "Saviaa Vizag"],
+  "alternateNames": [
+    "Savia",
+    "Saviaa Blouses",
+    "Saviaa Atelier",
+    "Saviaa Vizag"
+  ],
   "whatsapp": "",
   "phone": "",
   "street": "",
@@ -10,10 +15,14 @@
   "region": "Andhra Pradesh",
   "postalCode": "531173",
   "hours": "",
-  "openingHours": ["Mo-Sa 10:00-20:00"],
+  "stitchingDays": "",
+  "openingHours": [
+    "Mo-Sa 10:00-20:00"
+  ],
   "instagram": "",
   "googleMapsUrl": "",
   "lat": null,
   "lng": null,
-  "priceRange": "₹₹"
+  "priceRange": "₹₹",
+  "description": "Custom blouse stitching atelier and designer blouse boutique in Pendurthi, Visakhapatnam (Vizag), Andhra Pradesh."
 }

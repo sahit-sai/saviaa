@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -245,6 +245,15 @@ footer .huge svg{width:100%;height:auto;display:block}
 .bagbtn{background:none;border:0;color:inherit;font:inherit;font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;cursor:pointer;padding:0}
 .bagbtn:hover{opacity:.65}
 main[data-view="page"]{padding-top:104px;min-height:70vh}
+.prose{max-width:780px;padding:8px var(--gut) 120px}
+.prose section{border-top:1px solid var(--line);padding:32px 0}
+.prose h2{margin:0 0 14px;font-weight:300;font-size:clamp(24px,2.4vw,32px);line-height:1.15;letter-spacing:-.02em}
+.prose p,.prose li{color:var(--stone);max-width:66ch}
+.prose ol,.prose ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px}
+.prose strong{color:var(--ink);font-weight:500}
+.prose a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.prose a:hover{color:var(--wine)}
+.prose .more{display:flex;flex-wrap:wrap;gap:10px 24px}
 .crumbs{display:flex;gap:10px;font-size:12px;color:var(--stone);padding:28px var(--gut) 0}
 .crumbs a:hover{color:var(--ink)}
 .pill{padding:10px 16px;border:1px solid var(--line);background:transparent;font:inherit;font-size:13px;line-height:18px;cursor:pointer;color:var(--ink);transition:border-color .2s,background .2s,color .2s}
@@ -583,7 +592,7 @@ main[data-view="page"]{padding-top:104px;min-height:70vh}
     <div class="cap" style="color:var(--wine)">Start from home</div>
     <h2>Measure yourself, the way our tailors do.</h2>
     <p>Slide each tape to your measurement. Fill what you know, skip the rest, and send it to us on WhatsApp. We'll call to check every number before we cut.</p>
-    <a class="link" href="/#bespoke">How to measure yourself</a>
+    <a class="link" href="/how-to-measure-blouse">How to measure yourself</a>
   </div>
   <form class="panel" id="mForm" autocomplete="off">
     <div class="mhead"><span class="cap">Your measurements</span><div class="seg" role="group" aria-label="Units"><button type="button" data-u="in" aria-pressed="true">Inches</button><button type="button" data-u="cm" aria-pressed="false">CM</button></div></div>
@@ -637,7 +646,8 @@ main[data-view="page"]{padding-top:104px;min-height:70vh}
     <div style="max-width:340px;display:flex;flex-direction:column;gap:14px"><span class="cap" style="color:#8f8a85">The atelier</span><p style="margin:0;font-size:22px;line-height:1.35;font-weight:300;color:var(--bone)">Custom blouses, cut to one woman at a time. Pendurthi, Visakhapatnam.</p></div>
     <div class="cols">
       <div><span class="cap">Shop</span><a href="/shop">Shop all</a><a href="/shop/bridal">Bridal</a><a href="/shop/festive">Festive</a><a href="/shop/party">Party</a><a href="/shop/everyday">Everyday</a></div>
-      <div><span class="cap">Client care</span><a href="/book">Book a fitting</a><a href="/#bespoke">Measurement guide</a><a href="/book">Contact</a></div>
+      <div><span class="cap">Client care</span><a href="/book">Book a fitting</a><a href="/how-to-measure-blouse">Measurement guide</a><a href="/faq">FAQ</a><a href="/about">About</a><a href="/book">Contact</a></div>
+      <div><span class="cap">Stitching</span><a href="/blouse-stitching-vizag">Blouse stitching in Vizag</a><a href="/bridal-blouse-stitching">Bridal blouses</a><a href="/online-blouse-stitching">Online stitching</a></div>
       <div><span class="cap">Follow</span><a href="{{instagramUrl}}" target="_blank" rel="noopener">Instagram</a><a href="{{whatsappUrl}}" target="_blank" rel="noopener">WhatsApp</a></div>
     </div>
   </div>
@@ -648,6 +658,8 @@ main[data-view="page"]{padding-top:104px;min-height:70vh}
 <script>
 /* Business details come from site.config.json (filled in at build time). */
 const SITE = /*SITE*/{}/*/SITE*/;
+/* Pages arrive pre-rendered for search engines. Clear that copy so the app renders it fresh with working buttons (same frame, no flicker). */
+document.getElementById('page').innerHTML = '';
 const WA = 'https://wa.me/' + (SITE.whatsapp ? '91' + String(SITE.whatsapp).replace(/\D/g, '').slice(-10) : '') + '?text=';
 const HOME_TITLE = 'Saviaa · Custom Blouse Stitching & Designer Blouses in Vizag';
 const HOME_DESC = 'Saviaa is a custom blouse stitching atelier in Pendurthi, Visakhapatnam (Vizag). Bridal, festive and party saree blouses cut to your measurements, with delivery across India.';
@@ -1027,7 +1039,7 @@ function viewProduct(id) {
         <div class="acc">
           <details><summary>Details</summary><p>Fully lined. Hooks at the front, adjustable side seams of 1 inch, finished by hand in our Pendurthi atelier.</p></details>
           <details><summary>Fabric &amp; care</summary><p>Dry clean silk and brocade. Hand wash cotton in cold water, dry in shade.</p></details>
-          <details><summary>Stitching &amp; delivery</summary><p>We call you within a day of your order to confirm measurements. Stitching takes [X working days]; we confirm the date on the call.</p></details>
+          <details><summary>Stitching &amp; delivery</summary><p>We call you within a day of your order to confirm measurements. ${SITE.stitchingDays ? 'Stitching usually takes ' + SITE.stitchingDays + '; we' : 'We'} confirm the stitching date on the call.</p></details>
         </div>
       </form>
     </div>
@@ -1856,6 +1868,145 @@ function viewAdmin() {
   render();
 }
 
+/* ================= SEO / AEO CONTENT =================
+   Service pages, measurement guide, FAQ and About. Facts come from the
+   catalogue (P), delivery options (DELIVERY) and site.config.json (SITE),
+   so prices and details update everywhere when you change them. */
+const inrPlain = n => '₹' + Number(n).toLocaleString('en-IN');
+const priceSpan = cat => { const l = P.filter(p => !cat || p.cat === cat).map(p => p.price); return l.length ? [Math.min(...l), Math.max(...l)] : null; };
+const span = cat => { const s = priceSpan(cat); return s ? `${inrPlain(s[0])} to ${inrPlain(s[1])}` : ''; };
+const AREAS = ['Pendurthi', 'Gopalapatnam', 'Vepagunta', 'Simhachalam', 'NAD Junction', 'Kancharapalem', 'Akkayyapalem', 'Gajuwaka', 'Dwaraka Nagar', 'Seethammadhara', 'MVP Colony', 'Madhurawada', 'Sabbavaram', 'Kothavalasa'];
+const stitchLine = () => SITE.stitchingDays ? `Stitching usually takes ${SITE.stitchingDays}, and we confirm your exact date on the call.` : 'We confirm your stitching date on the call after you order.';
+const addrLine = () => [SITE.street, 'Pendurthi, Visakhapatnam, Andhra Pradesh'].filter(Boolean).join(', ');
+const L = (href, t) => `<a href="${href}">${t}</a>`;
+
+const FAQ = [
+  { id: 'what', tags: ['faq', 'about', 'vizag'], q: 'What is Saviaa?',
+    a: () => `Saviaa is a custom blouse stitching atelier and designer blouse boutique in Pendurthi, Visakhapatnam (Vizag), Andhra Pradesh. Every saree blouse is cut to the customer’s own measurements and finished by hand. You can visit the atelier, book a WhatsApp video consultation, or order online with delivery across India.` },
+  { id: 'where', tags: ['faq', 'about', 'vizag'], q: 'Where is Saviaa located?',
+    a: () => `The Saviaa atelier is at ${addrLine()}. Fittings are by appointment${SITE.hours ? ` (${SITE.hours})` : ''}. ${L('/book', 'Book a fitting')} or message us on WhatsApp${SITE.phoneDisplay ? ` at ${SITE.phoneDisplay}` : ''}.` },
+  { id: 'cost', tags: ['faq', 'vizag', 'online'], q: 'How much does blouse stitching cost at Saviaa?',
+    a: () => `Blouses in the Saviaa shop currently range from ${span()} with stitching included. Everyday cotton blouses start at ${inrPlain(priceSpan('everyday')?.[0] || 0)}, and heavy zari bridal blouses cost more. Consultations at the atelier are free.` },
+  { id: 'time', tags: ['faq', 'vizag', 'bridal', 'online'], q: 'How long does blouse stitching take?',
+    a: () => `We call you within a day of your order to confirm measurements. ${stitchLine()} After stitching, delivery in Visakhapatnam takes ${DELIVERY.vizag[1].replace(' after stitching', '')} and delivery across India takes ${DELIVERY.india[1].replace(' after stitching', '')}. You can also pick up from the atelier in Pendurthi.` },
+  { id: 'delivery', tags: ['faq', 'online', 'vizag'], q: 'Do you deliver outside Vizag?',
+    a: () => `Yes. Saviaa delivers across India for ${inrPlain(DELIVERY.india[2])}, usually ${DELIVERY.india[1]}. Delivery within Visakhapatnam costs ${inrPlain(DELIVERY.vizag[2])}, and pickup from the Pendurthi atelier is free.` },
+  { id: 'online', tags: ['faq', 'online'], q: 'Can I get a blouse stitched online without visiting?',
+    a: () => `Yes. Take your measurements at home with our ${L('/how-to-measure-blouse', 'measurement guide')}, or book a free WhatsApp video consultation and our tailor will guide you through each measurement. Choose a design in the ${L('/shop', 'shop')}, pick the neckline, sleeves and back, pay by UPI, and we deliver to your door.` },
+  { id: 'measure', tags: ['faq', 'measure', 'online'], q: 'Which measurements are needed for a blouse?',
+    a: () => 'Saviaa uses eight measurements: bust, waist, shoulder, blouse length, sleeve length, arm round, front neck depth and back neck depth. Fill in what you know and our tailor calls to check every number before cutting.' },
+  { id: 'fit', tags: ['faq', 'vizag', 'bridal'], q: 'What if the blouse doesn’t fit?',
+    a: () => 'Every blouse has about 1 inch of adjustable side seam. For atelier orders we do a trial fitting before hand-finishing, where we pin the side seams and check the shoulder slope so the blouse doesn’t gape.' },
+  { id: 'saree', tags: ['faq', 'vizag', 'bridal'], q: 'Can I bring my own saree blouse fabric?',
+    a: () => 'Yes. Bring your saree or blouse piece to the atelier. We can cut the blouse from your saree’s own border, or use our fabric, and help you choose the neckline, sleeves, back and lining.' },
+  { id: 'bridal', tags: ['faq', 'bridal'], q: 'Do you stitch bridal blouses with zari work?',
+    a: () => `Yes. Saviaa makes bridal blouses in silk with zari work, high backs and custom sleeves. Bridal orders start with a free 60-minute trousseau consultation, and our zari bridal blouse includes two trial fittings. See the ${L('/shop/bridal', 'bridal collection')}.` },
+  { id: 'designs', tags: ['faq', 'vizag', 'online'], q: 'Which blouse designs can I choose?',
+    a: () => `You can choose round, boat, V, sweetheart, square or high necklines; sleeveless, short, elbow, three-quarter, full or puff sleeves; and plain, deep U, keyhole or tie-up backs with latkans. Collections include ${Object.values(CATS).join(', ').toLowerCase()} blouses.` },
+  { id: 'pay', tags: ['faq', 'online'], q: 'How do I pay?',
+    a: () => 'Online orders are paid by UPI, including Google Pay, PhonePe and Paytm.' },
+  { id: 'consult', tags: ['faq', 'vizag', 'bridal'], q: 'Is the consultation free?',
+    a: () => 'Yes. Bridal trousseau consultations and bespoke fitting appointments at the atelier are free, and trial fittings are included with your order.' }
+];
+const faqsFor = tag => FAQ.filter(f => f.tags.includes(tag)).map(f => ({ id: f.id, q: f.q, a: f.a() }));
+
+const PAGES = {
+  'blouse-stitching-vizag': {
+    crumb: 'Blouse stitching in Vizag', h1: 'Blouse stitching in Vizag',
+    title: 'Blouse Stitching in Vizag · Ladies Tailor, Pendurthi · Saviaa',
+    desc: () => `Custom blouse stitching in Visakhapatnam. Saree blouses cut to your measurements at the Saviaa atelier in Pendurthi, with free fittings and delivery across Vizag. ${span() ? 'From ' + inrPlain(priceSpan()[0]) + '.' : ''}`,
+    lede: () => 'Saviaa stitches saree blouses to your measurements at our atelier in Pendurthi, Visakhapatnam, with free consultations, trial fittings and delivery across the city.',
+    cta: ['/book', 'Book a fitting'], faq: 'vizag', service: 'Custom blouse stitching',
+    sections: () => [
+      ['What we stitch', `<p>Designer and custom saree blouses for every occasion: ${L('/shop/bridal', 'bridal blouses')} with zari work, ${L('/shop/festive', 'festive and pooja blouses')}, ${L('/shop/party', 'party and reception blouses')}, and ${L('/shop/everyday', 'everyday cotton blouses')} for work and weekly wear. Each one is cut to your measurements and finished by hand.</p>`],
+      ['How it works', `<ol><li>Consultation and measurements at the atelier, or a WhatsApp video call from home.</li><li>Choose the design, fabric and lining. Bring your own saree or blouse piece if you like.</li><li>Trial fitting, where we pin the side seams and check the shoulder slope.</li><li>The final blouse, finished by hand in Pendurthi.</li></ol>`],
+      ['Price', `<p>Blouses currently range from ${span()}, stitching included. Atelier consultations are free. See every design in the ${L('/shop', 'shop')}.</p>`],
+      ['Pickup and delivery in Visakhapatnam', `<p>Pick up free from the Pendurthi atelier, or get delivery anywhere in Visakhapatnam for ${inrPlain(DELIVERY.vizag[2])}, ${DELIVERY.vizag[1]}. Outside Vizag, we deliver across India.</p>`],
+      ['Areas we serve', `<p>Customers come to us from across Visakhapatnam, including ${AREAS.join(', ')}. Can’t visit? Try ${L('/online-blouse-stitching', 'online blouse stitching')}.</p>`]
+    ]
+  },
+  'bridal-blouse-stitching': {
+    crumb: 'Bridal blouse stitching', h1: 'Bridal blouse stitching',
+    title: 'Bridal Blouse Stitching in Vizag · Zari Work · Saviaa',
+    desc: () => 'Bridal blouse stitching in Visakhapatnam. Silk blouses with zari work, custom necklines and backs, a free trousseau consultation and trial fittings at the Saviaa atelier in Pendurthi.',
+    lede: () => 'Wedding blouses cut to you, with zari work, a free trousseau consultation and trial fittings at our atelier in Pendurthi, Visakhapatnam.',
+    cta: ['/book', 'Book a bridal consultation'], faq: 'bridal', service: 'Bridal blouse stitching',
+    sections: () => [
+      ['Your bridal consultation', '<p>A free 60-minute trousseau consultation with our master tailor covers fabric, neckline and sleeve styling, zari embroidery placement and your personal pattern. Bring your wedding sarees so every blouse is matched to its saree.</p>'],
+      ['Fittings', '<p>Bridal blouses get trial fittings before hand-finishing. Our zari bridal blouse includes two. We adjust the side seams and shoulder so the blouse sits flat under heavy silk sarees.</p>'],
+      ['Designs and price', `<p>Choose from high backs, deep U and keyhole backs, tie-ups with latkans, and elbow, three-quarter or full sleeves. Bridal blouses in the shop range from ${span('bridal')}. See the ${L('/shop/bridal', 'bridal collection')}.</p>`],
+      ['Plan ahead', `<p>Book your consultation as early as you can before the wedding so there is time for fittings. ${stitchLine()}</p>`]
+    ]
+  },
+  'online-blouse-stitching': {
+    crumb: 'Online blouse stitching', h1: 'Online blouse stitching',
+    title: 'Online Blouse Stitching · Delivered Across India · Saviaa',
+    desc: () => `Get a custom saree blouse stitched online. Measure at home or on a free WhatsApp video call, choose your design, pay by UPI and get delivery across India from Saviaa, Visakhapatnam.`,
+    lede: () => 'Get a blouse stitched to your measurements without leaving home. We guide your measurements on WhatsApp and deliver across India.',
+    cta: ['/shop', 'Shop blouses'], faq: 'online', service: 'Online blouse stitching',
+    sections: () => [
+      ['How online stitching works', `<ol><li>Measure yourself with our ${L('/how-to-measure-blouse', 'measurement guide')}, or book a free WhatsApp video consultation.</li><li>Choose a design in the ${L('/shop', 'shop')} and pick the neckline, sleeves, back and fabric.</li><li>Pay by UPI. We call within a day to check every measurement before cutting.</li><li>We stitch, finish by hand and deliver to your door.</li></ol>`],
+      ['Delivery', `<p>Across India: ${inrPlain(DELIVERY.india[2])}, ${DELIVERY.india[1]}. Within Visakhapatnam: ${inrPlain(DELIVERY.vizag[2])}, ${DELIVERY.vizag[1]}.</p>`],
+      ['Price', `<p>Blouses range from ${span()}, stitching included.</p>`]
+    ]
+  },
+  'how-to-measure-blouse': {
+    crumb: 'How to measure for a blouse', h1: 'How to measure yourself for a blouse',
+    title: 'How to Take Blouse Measurements at Home · 8-Step Guide · Saviaa',
+    desc: () => 'Take your saree blouse measurements at home: bust, waist, shoulder, blouse length, sleeve length, arm round, front and back neck depth. A step-by-step guide from Saviaa’s tailors.',
+    lede: () => 'The eight measurements our tailors use, and how to take each one at home with a soft measuring tape.',
+    cta: ['/#slip', 'Enter your measurements'], faq: 'measure', howto: true,
+    sections: () => [
+      ['Before you start', '<p>Use a soft cloth measuring tape and ask someone to help. Wear a well-fitting blouse or the bra you plan to wear under it, stand straight and breathe normally. Keep the tape snug but not tight.</p>'],
+      ['The eight measurements', `<ol>${MEASURE_STEPS.map(([n, t]) => `<li><strong>${n}.</strong> ${t}</li>`).join('')}</ol>`],
+      ['Send them to us', `<p>Add your numbers to the ${L('/#slip', 'measurement slip')} on our homepage and send it on WhatsApp. Skip any you aren’t sure of. Our tailor calls to check every number before cutting, or you can book a free WhatsApp video consultation and we’ll measure with you.</p>`]
+    ]
+  },
+  'faq': {
+    crumb: 'FAQ', h1: 'Questions about blouse stitching',
+    title: 'Blouse Stitching FAQ · Price, Time, Delivery · Saviaa, Vizag',
+    desc: () => 'Answers about custom blouse stitching at Saviaa, Visakhapatnam: price, stitching time, delivery across India, measurements, fittings, bridal blouses and payment.',
+    lede: () => 'Price, stitching time, delivery, measurements and fittings at Saviaa.',
+    cta: ['/book', 'Book a fitting'], faq: 'faq', sections: () => []
+  },
+  'about': {
+    crumb: 'About', h1: 'About Saviaa',
+    title: 'About Saviaa · Custom Blouse Atelier in Pendurthi, Visakhapatnam',
+    desc: () => 'Saviaa is a custom blouse stitching atelier and designer blouse boutique in Pendurthi, Visakhapatnam, making saree blouses cut to each woman’s measurements.',
+    lede: () => 'A blouse atelier in Pendurthi, Visakhapatnam, cutting every blouse to one woman’s measurements.', about: true,
+    cta: ['/book', 'Visit the atelier'], faq: 'about',
+    sections: () => [
+      ['What we do', `<p>Saviaa makes custom saree blouses and designer ready-to-order blouses. Every piece is cut to the customer’s measurements and finished by hand, to sit beside the saree she loves: ${L('/bridal-blouse-stitching', 'bridal')}, festive, party and everyday.</p>`],
+      ['The atelier', `<p>Our atelier is in Pendurthi, Visakhapatnam, Andhra Pradesh. We see customers by appointment for consultations, measurements and trial fittings, and serve customers across India through ${L('/online-blouse-stitching', 'online blouse stitching')}.</p>`],
+      ['Contact', `<p>${addrLine()}${SITE.phoneDisplay ? `<br>WhatsApp ${SITE.phoneDisplay}` : ''}${SITE.hours ? `<br>${SITE.hours}` : ''}<br>${L('/book', 'Book a fitting')}</p>`]
+    ]
+  }
+};
+const MEASURE_STEPS = [
+  ['Bust', 'Wrap the tape around the fullest part of the bust, keeping it level across the back.'],
+  ['Waist', 'Measure around the body where the blouse will end, just under the bust.'],
+  ['Shoulder', 'Measure across the back from the edge of one shoulder to the other.'],
+  ['Blouse length', 'Measure from the highest point of the shoulder, next to the neck, down over the bust to where you want the blouse to end.'],
+  ['Sleeve length', 'Measure from the shoulder edge down the arm to where you want the sleeve to end.'],
+  ['Arm round', 'Wrap the tape around the upper arm at the sleeve’s end point, with one finger of ease.'],
+  ['Front neck depth', 'Measure from the base of the neck, at the shoulder, straight down to where you want the front neckline.'],
+  ['Back neck depth', 'Measure from the base of the neck at the back straight down to where you want the back neckline.']
+];
+const CONTENT_LINKS = [['/blouse-stitching-vizag', 'Blouse stitching in Vizag'], ['/bridal-blouse-stitching', 'Bridal blouse stitching'], ['/online-blouse-stitching', 'Online blouse stitching'], ['/how-to-measure-blouse', 'How to measure for a blouse'], ['/faq', 'FAQ'], ['/about', 'About Saviaa']];
+
+function viewContent(slug) {
+  const c = PAGES[slug]; const faqs = c.faq ? faqsFor(c.faq) : [];
+  page.innerHTML = `
+    <div class="crumbs"><a href="/">Home</a><span>/</span><span>${c.crumb}</span></div>
+    <div class="shop-head"><div><h1>${c.h1}</h1><p>${c.lede()}</p></div>${c.cta ? `<a class="btn-o" href="${c.cta[0]}">${c.cta[1]}</a>` : ''}</div>
+    <article class="prose">
+      ${c.sections().map(([h, b]) => `<section><h2>${h}</h2>${b}</section>`).join('')}
+      ${faqs.length ? `<section><h2>${slug === 'faq' ? 'All questions' : 'Common questions'}</h2><div class="acc">${faqs.map(f => `<details id="q-${f.id}"${slug === 'faq' ? ' open' : ''}><summary>${f.q}</summary><p>${f.a}</p></details>`).join('')}</div></section>` : ''}
+      <section><h2>More from Saviaa</h2><p class="more">${CONTENT_LINKS.filter(([h]) => h !== '/' + slug).map(([h, t]) => L(h, t)).join(' ')}</p></section>
+    </article>`;
+}
+window.__SEO = { PAGES, FAQ, faqsFor, MEASURE_STEPS, AREAS, priceSpan, CONTENT_LINKS };
+
 /* ---------- router (real URLs, so Google can index every page) ---------- */
 const META = {
   desc: document.querySelector('meta[name="description"]'),
@@ -1904,6 +2055,7 @@ function route() {
     viewBooking();
     setHead('Book a Blouse Fitting in Pendurthi, Vizag · Saviaa', `Book a free blouse measurement and fitting at the Saviaa atelier in ${loc}, or a WhatsApp video consultation from home.`, true, '/book');
   }
+  else if (PAGES[v] && !a) { viewContent(v); const c = PAGES[v]; setHead(c.title, c.desc()); }
   else if (v === 'saviaa' || v === 'admin' || v === 'crm') { viewAdmin(); setHead('Atelier Operations CRM · Saviaa', '', false); }
   else { history.replaceState(null, '', '/'); route(); return; }
   scrollTo(0, 0); set(); tape();
