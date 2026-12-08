@@ -26,7 +26,7 @@ const need = (v, label) => { if (!v) missing.push(label); return v || `[${label}
 const tokens = {
   street: esc(need(cfg.street, 'street')), hours: esc(need(cfg.hours, 'hours')),
   phoneDisplay: phoneDisplay || need('', 'whatsapp'), instagramHandle: ig ? '@' + esc(ig) : need('', 'instagram'),
-  instagramUrl: ig ? `https://instagram.com/${encodeURIComponent(ig)}` : '/#top',
+  youtubeUrl: cfg.youtube || '', instagramUrl: ig ? `https://www.instagram.com/${encodeURIComponent(ig)}/` : '/#top',
   whatsappUrl: digits ? `https://wa.me/91${digits}` : '/#top'
 };
 if (!cfg.stitchingDays) missing.push('stitchingDays');
@@ -82,7 +82,7 @@ const business = {
   ...(cfg.hours && cfg.openingHours?.length && { openingHours: cfg.openingHours }),
   ...(cfg.lat && cfg.lng && { geo: { '@type': 'GeoCoordinates', latitude: cfg.lat, longitude: cfg.lng } }),
   ...(cfg.googleMapsUrl && { hasMap: cfg.googleMapsUrl }),
-  sameAs: [ig && `https://instagram.com/${ig}`, cfg.googleMapsUrl].filter(Boolean),
+  sameAs: [ig && `https://www.instagram.com/${ig}/`, cfg.youtube, cfg.googleMapsUrl].filter(Boolean),
   hasOfferCatalog: {
     '@type': 'OfferCatalog', name: 'Saviaa blouses',
     itemListElement: Object.entries(CATS).map(([k, v]) => ({ '@type': 'OfferCatalog', name: `${v} blouses`, url: `${D}/shop/${k}` }))
@@ -226,7 +226,7 @@ const llms = `# ${cfg.name}
 - Location: ${[cfg.street, cfg.locality, cfg.city, cfg.region, cfg.postalCode, 'India'].filter(Boolean).join(', ')}
 - Also known as: ${cfg.alternateNames.join(', ')}
 - Website: ${D}
-${phoneDisplay ? `- WhatsApp: ${phoneDisplay}\n` : ''}${cfg.hours ? `- Hours: ${cfg.hours} (fittings by appointment)\n` : '- Fittings by appointment\n'}${ig ? `- Instagram: https://instagram.com/${ig}\n` : ''}- Price: blouses from ₹${all[0].toLocaleString('en-IN')} to ₹${all[1].toLocaleString('en-IN')}, stitching included
+${phoneDisplay ? `- WhatsApp: ${phoneDisplay}\n` : ''}${cfg.hours ? `- Hours: ${cfg.hours} (fittings by appointment)\n` : '- Fittings by appointment\n'}${ig ? `- Instagram: https://www.instagram.com/${ig}/\n` : ''}${cfg.youtube ? `- YouTube: ${cfg.youtube}\n` : ''}- Price: blouses from ₹${all[0].toLocaleString('en-IN')} to ₹${all[1].toLocaleString('en-IN')}, stitching included
 - Collections: ${Object.values(CATS).join(', ')}
 - Services: custom blouse stitching, bridal blouse stitching with zari work, online blouse stitching, free consultations, trial fittings, WhatsApp video consultations
 - Delivery: free pickup in Pendurthi; Visakhapatnam ₹${DELIVERY.vizag[2]} (${DELIVERY.vizag[1]}); all India ₹${DELIVERY.india[2]} (${DELIVERY.india[1]})
