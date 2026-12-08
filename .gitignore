@@ -1,8 +1,8 @@
 # Node / Python / OS junk
-node_modules/
-__pycache__/
 *.pyc
 .DS_Store
-.vscode/
 .idea/
+.vscode/
+__pycache__/
 dist/
+node_modules/

@@ -143,7 +143,11 @@ const pages = [
 ];
 
 // ---------- write pages
-const shell = src.replace('<main id="top" data-view="home">', '<main id="top" data-view="home" hidden>');
+// Inner pages: park the homepage markup in a <template> so crawlers don't index a hidden
+// copy of the homepage on every URL. The app restores it on load, so the site works the same.
+const shell = src.replace(/<main id="top" data-view="home">([\s\S]*?)<\/main>/,
+  (m, inner) => `<template id="homeTpl">${inner}</template>\n<main id="top" data-view="home" hidden></main>`);
+if (!shell.includes('id="homeTpl"')) throw new Error('Could not move home section into a template');
 function head(pg) {
   const canon = D + pg.url;
   return src.match(/<title>/) && [

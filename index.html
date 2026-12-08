@@ -656,6 +656,8 @@ main[data-view="page"]{padding-top:104px;min-height:70vh}
 </footer>
 
 <script>
+/* Inner pages ship the homepage markup in a template (kept out of search results). Put it back before anything uses it. */
+(() => { const t = document.getElementById('homeTpl'); if (t) { document.getElementById('top').replaceChildren(t.content.cloneNode(true)); t.remove(); } })();
 /* Business details come from site.config.json (filled in at build time). */
 const SITE = /*SITE*/{}/*/SITE*/;
 /* Pages arrive pre-rendered for search engines. Clear that copy so the app renders it fresh with working buttons (same frame, no flicker). */
