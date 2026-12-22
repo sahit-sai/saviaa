@@ -15,8 +15,8 @@ const call = async (name, method = 'GET', body, headers = {}) => {
 };
 const phone = () => '9' + String(Math.floor(Math.random() * 1e9)).padStart(9, '0');
 const freeSlots = async () => {
-  const { taken } = await call('bookings');
-  return fittingDays(taken).flatMap(d => d.groups.flatMap(g => g.slots.filter(s => s.open).map(s => ({ date: d.date, slot: s.time }))));
+  const { taken, closed } = await call('bookings');
+  return fittingDays(taken, closed).flatMap(d => d.groups.flatMap(g => g.slots.filter(s => s.open).map(s => ({ date: d.date, slot: s.time }))));
 };
 const booking = o => ({ key: randomUUID(), name: 'Test Person', phone: phone(), service: 'Trial Fitting & Adjustments', notes: '', ...o });
 const order = o => ({ key: randomUUID(), name: 'Test Person', phone: phone(), items: [{ id: 'p1', qty: 1, extra: 0, opts: { neck: 'Boat' } }], ship: 'pickup', pay: 'UPI', total: 3450, note: '', ...o });
@@ -57,6 +57,45 @@ test('API', { skip }, async t => {
     assert.equal((await call('admin', 'PATCH', { type: 'bookings', id: bk.id, status: 'New' }, h)).status, 409);
     assert.equal((await call('admin', 'DELETE', { type: 'orders', id: o.id }, h)).status, 200);
     assert.equal((await call('admin', 'PATCH', { type: 'constructor', id: 'x', status: 'New' }, h)).status, 400);
+  });
+  await t.test('products and photos saved in the admin panel come back', async () => {
+    const h = await admin(), act = b => call('admin', 'POST', b, h);
+    const jpg = Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(200, 1)]).toString('base64');
+    assert.equal((await act({ action: 'savePhoto', small: 'aGk=', large: jpg })).status, 400);
+    const { id: photo } = await act({ action: 'savePhoto', small: jpg, large: jpg });
+    const img = await (await load('photo')).fetch(new Request(`http://x.test/api/photo?file=${photo.slice(8)}-900.jpg`));
+    assert.equal(img.headers.get('content-type'), 'image/jpeg');
+    assert.equal(Buffer.from(await img.arrayBuffer()).toString('base64'), jpg);
+    const product = { name: 'Test <b>Blouse', price: 2500, cat: 'festive', desc: 'A blouse made for this test.', imgs: [photo], ai: false };
+    for (const bad of [{ price: 0 }, { price: 10.5 }, { imgs: [] }, { imgs: ['https://evil.example/x.jpg'] }, { cat: 'hats' }, { name: '' }]) assert.equal((await act({ action: 'saveProduct', product: { ...product, ...bad } })).status, 400);
+    const { id } = await act({ action: 'saveProduct', product });
+    assert.equal((await act({ action: 'saveProduct', id, product: { ...product, price: 2600 }, hidden: true })).id, id);
+    const saved = (await call('admin', 'GET', undefined, h)).products.find(p => p.id === id);
+    assert.deepEqual([saved.data.name, saved.data.price, saved.hidden], ['Test bBlouse', 2600, true]);
+    assert.equal((await act({ action: 'saveProduct', id: '../x', product })).status, 400);
+    assert.equal((await act({ action: 'toString' })).status, 400);
+    assert.equal((await act({ action: 'publish' })).status, 503);
+  });
+  await t.test('a fitting can be moved to a free time only, and a day off takes no bookings', async () => {
+    const h = await admin(), act = b => call('admin', 'POST', b, h), [a, b, c] = (await freeSlots()).reverse();
+    const x = await call('bookings', 'POST', booking(a)), y = await call('bookings', 'POST', booking(b));
+    assert.equal((await act({ action: 'moveBooking', id: x.id, ...b })).status, 409);
+    assert.equal((await act({ action: 'moveBooking', id: x.id, ...c })).status, 200);
+    assert.equal((await call('bookings', 'POST', booking(a))).status, 200);
+    const off = await act({ action: 'closeDay', date: b.date });
+    assert.ok(y.id && off.booked >= 1);
+    assert.ok(!(await freeSlots()).some(s => s.date === b.date));
+    assert.equal((await call('bookings', 'POST', booking(b))).status, 409);
+    assert.equal((await act({ action: 'openDay', date: b.date })).status, 200);
+    assert.ok((await freeSlots()).some(s => s.date === b.date));
+  });
+  await t.test('an order price can be set and cleared', async () => {
+    const h = await admin(), o = await call('orders', 'POST', order());
+    for (const total of [4100, null]) {
+      assert.equal((await call('admin', 'POST', { action: 'setPrice', id: o.id, total }, h)).status, 200);
+      assert.equal((await call('admin', 'GET', undefined, h)).orders.find(x => x.id === o.id).total, total);
+    }
+    assert.equal((await call('admin', 'POST', { action: 'setPrice', id: o.id, total: -1 }, h)).status, 400);
   });
   await t.test('bad input and other websites are refused', async () => {
     assert.equal((await call('orders', 'POST', order({ phone: '12345' }))).status, 400);
