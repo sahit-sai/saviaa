@@ -1910,12 +1910,18 @@ const FAQ = [
     a: () => `Yes. Take your measurements at home with our ${L('/how-to-measure-blouse', 'measurement guide')}, or book a free WhatsApp video consultation and our tailor will guide you through each measurement. Choose a design in the ${L('/shop', 'shop')}, pick the neckline, sleeves and back, pay by UPI, and we deliver to your door.` },
   { id: 'measure', tags: ['faq', 'measure', 'online'], q: 'Which measurements are needed for a blouse?',
     a: () => 'Saviaa uses eight measurements: bust, waist, shoulder, blouse length, sleeve length, arm round, front neck depth and back neck depth. Fill in what you know and our tailor calls to check every number before cutting.' },
-  { id: 'fit', tags: ['faq', 'vizag', 'bridal'], q: 'What if the blouse doesn’t fit?',
-    a: () => 'Every blouse has about 1 inch of adjustable side seam. For atelier orders we do a trial fitting before hand-finishing, where we pin the side seams and check the shoulder slope so the blouse doesn’t gape.' },
+  { id: 'urgent', tags: ['faq', 'vizag', 'bridal', 'online'], q: 'Do you take urgent blouse orders?',
+    a: () => `Yes, Saviaa takes urgent orders. Message us on WhatsApp${SITE.phoneDisplay ? ` at ${SITE.phoneDisplay}` : ''} with the date you need the blouse, and we’ll confirm whether we can make it.` },
+  { id: 'fit', tags: ['faq', 'vizag', 'bridal', 'online'], q: 'What if the blouse doesn’t fit?',
+    a: () => 'Every blouse has about 1 inch of adjustable side seam. For atelier orders we do a trial fitting before hand-finishing, where we pin the side seams and check the shoulder slope so the blouse doesn’t gape. If a blouse we couriered to you doesn’t fit, we alter it up to two times for free.' },
   { id: 'saree', tags: ['faq', 'vizag', 'bridal'], q: 'Can I bring my own saree blouse fabric?',
     a: () => 'Yes. Bring your saree or blouse piece to the atelier. We can cut the blouse from your saree’s own border, or use our fabric, and help you choose the neckline, sleeves, back and lining.' },
   { id: 'bridal', tags: ['faq', 'bridal'], q: 'Do you stitch bridal blouses with zari work?',
     a: () => `Yes. Saviaa makes bridal blouses in silk with zari work, high backs and custom sleeves. Bridal orders start with a free 60-minute trousseau consultation, and our zari bridal blouse includes two trial fittings. See the ${L('/shop/bridal', 'bridal collection')}.` },
+  { id: 'embroidery', tags: ['faq', 'vizag', 'bridal'], q: 'Do you do maggam and aari work on blouses?',
+    a: () => 'Yes. Saviaa does maggam work, aari work and computer embroidery on blouses, all in our own shop in Pendurthi, Visakhapatnam. Bring your saree or blouse piece, or send us a photo of the design you like on WhatsApp.' },
+  { id: 'who', tags: ['faq', 'about'], q: 'Who stitches the blouses at Saviaa?',
+    a: () => 'Devi Pothala stitches the blouses at Saviaa and has 8 years of experience.' },
   { id: 'designs', tags: ['faq', 'vizag', 'online'], q: 'Which blouse designs can I choose?',
     a: () => `You can choose round, boat, V, sweetheart, square or high necklines; sleeveless, short, elbow, three-quarter, full or puff sleeves; and plain, deep U, keyhole or tie-up backs with latkans. Collections include ${Object.values(CATS).join(', ').toLowerCase()} blouses.` },
   { id: 'pay', tags: ['faq', 'online'], q: 'How do I pay?',
@@ -1934,6 +1940,7 @@ const PAGES = {
     cta: ['/book', 'Book a fitting'], faq: 'vizag', service: 'Custom blouse stitching',
     sections: () => [
       ['What we stitch', `<p>Designer and custom saree blouses for every occasion: ${L('/shop/bridal', 'bridal blouses')} with zari work, ${L('/shop/festive', 'festive and pooja blouses')}, ${L('/shop/party', 'party and reception blouses')}, and ${L('/shop/everyday', 'everyday cotton blouses')} for work and weekly wear. Each one is cut to your measurements and finished by hand.</p>`],
+      ['Maggam, aari and computer embroidery', '<p>We do maggam work, aari work and computer embroidery in our own shop, so the same place that stitches your blouse also decorates it.</p>'],
       ['How it works', `<ol><li>Consultation and measurements at the atelier, or a WhatsApp video call from home.</li><li>Choose the design, fabric and lining. Bring your own saree or blouse piece if you like.</li><li>Trial fitting, where we pin the side seams and check the shoulder slope.</li><li>The final blouse, finished by hand in Pendurthi.</li></ol>`],
       ['Price', `<p>Blouses currently range from ${span()}, stitching included. Atelier consultations are free. See every design in the ${L('/shop', 'shop')}.</p>`],
       ['Pickup and delivery in Visakhapatnam', `<p>Pick up free from the Pendurthi atelier, or get delivery anywhere in Visakhapatnam for ${inrPlain(DELIVERY.vizag[2])}, ${DELIVERY.vizag[1]}. Outside Vizag, we deliver across India.</p>`],
@@ -1949,6 +1956,7 @@ const PAGES = {
     sections: () => [
       ['Your bridal consultation', '<p>A free 60-minute trousseau consultation with our master tailor covers fabric, neckline and sleeve styling, zari embroidery placement and your personal pattern. Bring your wedding sarees so every blouse is matched to its saree.</p>'],
       ['Fittings', '<p>Bridal blouses get trial fittings before hand-finishing. Our zari bridal blouse includes two. We adjust the side seams and shoulder so the blouse sits flat under heavy silk sarees.</p>'],
+      ['Maggam and aari work', '<p>Maggam work, aari work and computer embroidery are all done in our Pendurthi shop. Bring your saree so we can match the work to it.</p>'],
       ['Designs and price', `<p>Choose from high backs, deep U and keyhole backs, tie-ups with latkans, and elbow, three-quarter or full sleeves. Bridal blouses in the shop range from ${span('bridal')}. See the ${L('/shop/bridal', 'bridal collection')}.</p>`],
       ['Plan ahead', `<p>Book your consultation as early as you can before the wedding so there is time for fittings. ${stitchLine()}</p>`]
     ]
@@ -1962,6 +1970,7 @@ const PAGES = {
     sections: () => [
       ['How online stitching works', `<ol><li>Measure yourself with our ${L('/how-to-measure-blouse', 'measurement guide')}, or book a free WhatsApp video consultation.</li><li>Choose a design in the ${L('/shop', 'shop')} and pick the neckline, sleeves, back and fabric.</li><li>Pay by UPI. We call within a day to check every measurement before cutting.</li><li>We stitch, finish by hand and deliver to your door.</li></ol>`],
       ['Delivery', `<p>Across India: ${inrPlain(DELIVERY.india[2])}, ${DELIVERY.india[1]}. Within Visakhapatnam: ${inrPlain(DELIVERY.vizag[2])}, ${DELIVERY.vizag[1]}.</p>`],
+      ['If it doesn’t fit', '<p>If the blouse we courier to you doesn’t fit, we alter it up to two times for free.</p>'],
       ['Price', `<p>Blouses range from ${span()}, stitching included.</p>`]
     ]
   },
@@ -1992,6 +2001,7 @@ const PAGES = {
     cta: ['/book', 'Visit the atelier'], faq: 'about',
     sections: () => [
       ['What we do', `<p>Saviaa makes custom saree blouses and designer ready-to-order blouses. Every piece is cut to the customer’s measurements and finished by hand, to sit beside the saree she loves: ${L('/bridal-blouse-stitching', 'bridal')}, festive, party and everyday.</p>`],
+      ['Who stitches your blouse', '<p>Devi Pothala stitches the blouses at Saviaa and has 8 years of experience. Maggam work, aari work and computer embroidery are done in the same shop.</p>'],
       ['The atelier', `<p>Our atelier is in Pendurthi, Visakhapatnam, Andhra Pradesh. We see customers by appointment for consultations, measurements and trial fittings, and serve customers across India through ${L('/online-blouse-stitching', 'online blouse stitching')}.</p>`],
       ['Contact', `<p>${addrLine()}${SITE.callDisplay ? `<br>Call ${SITE.callDisplay}` : ''}${SITE.phoneDisplay ? `<br>WhatsApp ${SITE.phoneDisplay}` : ''}${SITE.hours ? `<br>${SITE.hours}` : ''}<br>${L('/book', 'Book a fitting')}</p>`]
     ]
