@@ -16,10 +16,11 @@
   "city": "Visakhapatnam",
   "region": "Andhra Pradesh",
   "postalCode": "531173",
-  "hours": "Mon–Sat 9 am–8 pm, Sunday afternoons by appointment",
+  "hours": "Mon–Sat 9 am–8 pm, Sun 3 pm–8 pm",
   "stitchingDays": "about 7 days",
   "openingHours": [
-    "Mo-Sa 09:00-20:00"
+    "Mo-Sa 09:00-20:00",
+    "Su 15:00-20:00"
   ],
   "instagram": "savia_tailors",
   "googleMapsUrl": "https://www.google.com/maps?cid=6532800339142471437",
@@ -27,5 +28,7 @@
   "lng": 83.1872578,
   "priceRange": "₹₹",
   "description": "Custom blouse stitching atelier and designer blouse boutique in Pendurthi, Visakhapatnam (Vizag), Andhra Pradesh.",
+  "linkedin": "https://www.linkedin.com/company/saviaa/",
+  "contentUpdated": "2026-12-22",
   "youtube": "https://www.youtube.com/channel/UCai7rVijDR1t9CuEwOg14Vg"
 }
