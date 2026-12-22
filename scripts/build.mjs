@@ -89,7 +89,7 @@ const business = {
   ...(cfg.hours && cfg.openingHours?.length && { openingHours: cfg.openingHours }),
   ...(cfg.lat && cfg.lng && { geo: { '@type': 'GeoCoordinates', latitude: cfg.lat, longitude: cfg.lng } }),
   ...(cfg.googleMapsUrl && { hasMap: cfg.googleMapsUrl }),
-  sameAs: [ig && `https://www.instagram.com/${ig}/`, cfg.youtube, cfg.googleMapsUrl].filter(Boolean),
+  sameAs: [ig && `https://www.instagram.com/${ig}/`, cfg.linkedin, cfg.youtube, cfg.googleMapsUrl].filter(Boolean),
   hasOfferCatalog: {
     '@type': 'OfferCatalog', name: 'Saviaa blouses',
     itemListElement: Object.entries(CATS).map(([k, v]) => ({ '@type': 'OfferCatalog', name: `${v} blouses`, url: `${D}/shop/${k}` }))
@@ -111,7 +111,7 @@ const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(
 // ---------- page list
 const loc = 'Pendurthi, Visakhapatnam';
 const pages = [
-  { url: '/', title: 'Saviaa · Custom Blouse Stitching & Designer Blouses in Vizag',
+  { url: '/', title: 'Custom Blouse Stitching in Pendurthi, Vizag · Saviaa',
     desc: `Saviaa is a custom blouse stitching atelier in ${loc} (Vizag). Bridal, festive and party saree blouses cut to your measurements, with delivery across India.`,
     image: IMG('1610030469983-98e550d6193c'), schema: [business, website], pri: '1.0' },
   { url: '/shop', title: 'Shop Designer Blouses · Custom Stitched in Vizag · Saviaa',
@@ -147,11 +147,12 @@ const pages = [
     const schema = [crumbs([['Home', '/'], [c.crumb, url]])];
     if (faqs.length) schema.push(faqLd(faqs));
     if (c.service) schema.push(service(c.service, url, desc, c.faq === 'bridal' ? 'bridal' : undefined));
+    if (c.biz) schema.push(business);
     if (c.howto) schema.push({ '@context': 'https://schema.org', '@type': 'HowTo', name: c.h1, description: desc,
       tool: [{ '@type': 'HowToTool', name: 'Soft measuring tape' }],
       step: MEASURE_STEPS.map(([n, t], i) => ({ '@type': 'HowToStep', position: i + 1, name: n, text: t })) });
     if (c.about) schema.push({ '@context': 'https://schema.org', '@type': 'AboutPage', url: D + url, name: c.title, about: { '@id': BIZ } }, business);
-    return { url, title: c.title, desc, image: IMG('1610030469983-98e550d6193c'), schema, pri: slug === 'blouse-stitching-vizag' ? '0.9' : '0.8', type: 'article' };
+    return { url, title: c.title, desc, image: IMG('1610030469983-98e550d6193c'), schema, pri: ['blouse-stitching-vizag', 'ladies-tailor-pendurthi'].includes(slug) ? '0.9' : '0.8', type: 'article' };
   })
 ];
 
@@ -216,9 +217,8 @@ const logo = src.match(/<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="1
 if (logo) fs.writeFileSync(path.join(out, 'logo.svg'), logo[0].replace('<svg ', '<svg fill="#7A1F3D" '));
 
 // ---------- sitemap + robots (AI search crawlers explicitly welcome)
-const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n` +
-  pages.map(pg => `  <url><loc>${D}${pg.url}</loc><lastmod>${today}</lastmod><priority>${pg.pri}</priority><image:image><image:loc>${esc(pg.image)}</image:loc></image:image></url>`).join('\n') + `\n</urlset>\n`);
+  pages.map(pg => `  <url><loc>${D}${pg.url}</loc><lastmod>${cfg.contentUpdated}</lastmod><priority>${pg.pri}</priority><image:image><image:loc>${esc(pg.image)}</image:loc></image:image></url>`).join('\n') + `\n</urlset>\n`);
 // The admin path is deliberately not listed here: robots.txt is public and would advertise it.
 const disallow = ['/api/', '/checkout', '/order/', '/app.html'].map(p => `Disallow: ${p}`).join('\n');
 const bots = ['*', 'Googlebot', 'Bingbot', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended'];
@@ -234,12 +234,12 @@ const llms = `# ${cfg.name}
 - Location: ${[cfg.street, cfg.locality, cfg.city, cfg.region, cfg.postalCode, 'India'].filter(Boolean).join(', ')}
 - Also known as: ${cfg.alternateNames.join(', ')}
 - Website: ${D}
-${callDisplay ? `- Phone: ${callDisplay}\n` : ''}${phoneDisplay ? `- WhatsApp: ${phoneDisplay}\n` : ''}${cfg.hours ? `- Hours: ${cfg.hours} (fittings by appointment)\n` : '- Fittings by appointment\n'}${ig ? `- Instagram: https://www.instagram.com/${ig}/\n` : ''}${cfg.youtube ? `- YouTube: ${cfg.youtube}\n` : ''}${cfg.googleMapsUrl ? `- Google Maps: ${cfg.googleMapsUrl}\n` : ''}- Price: blouses from ₹${all[0].toLocaleString('en-IN')} to ₹${all[1].toLocaleString('en-IN')}, stitching included
+${callDisplay ? `- Phone: ${callDisplay}\n` : ''}${phoneDisplay ? `- WhatsApp: ${phoneDisplay}\n` : ''}${cfg.hours ? `- Hours: ${cfg.hours} (fittings by appointment)\n` : '- Fittings by appointment\n'}${ig ? `- Instagram: https://www.instagram.com/${ig}/\n` : ''}${cfg.linkedin ? `- LinkedIn: ${cfg.linkedin}\n` : ''}${cfg.youtube ? `- YouTube: ${cfg.youtube}\n` : ''}${cfg.googleMapsUrl ? `- Google Maps: ${cfg.googleMapsUrl}\n` : ''}- Price: blouses from ₹${all[0].toLocaleString('en-IN')} to ₹${all[1].toLocaleString('en-IN')}, stitching included
 - Collections: ${Object.values(CATS).join(', ')}
 - Services: custom blouse stitching, bridal blouse stitching with zari work, maggam work, aari work, computer embroidery, urgent orders, online blouse stitching, free consultations, trial fittings, WhatsApp video consultations
 - Delivery: free pickup in Pendurthi; Visakhapatnam ₹${DELIVERY.vizag[2]} (${DELIVERY.vizag[1]}); all India ₹${DELIVERY.india[2]} (${DELIVERY.india[1]})
 - Payment: UPI (Google Pay, PhonePe, Paytm)
-- Areas served in Visakhapatnam: ${AREAS.join(', ')}
+- Nearby areas, all within about 5 km of the shop: ${AREAS.join(', ')}
 
 ## Pages
 ${pages.filter(p => p.type !== 'product').map(p => `- [${p.title.split(' · ')[0]}](${D}${p.url}): ${p.desc}`).join('\n')}
