@@ -20,18 +20,21 @@ const IMG = (id, w = 1200) => `https://images.unsplash.com/photo-${id}?auto=form
 // ---------- business details -> page placeholders + window SITE
 const digits = String(cfg.whatsapp || cfg.phone || '').replace(/\D/g, '').slice(-10);
 const phoneDisplay = digits ? `+91 ${digits.slice(0, 5)} ${digits.slice(5)}` : '';
+const callDigits = String(cfg.phone || cfg.whatsapp || '').replace(/\D/g, '').slice(-10);
+const callDisplay = callDigits ? `+91 ${callDigits.slice(0, 5)} ${callDigits.slice(5)}` : '';
 const ig = String(cfg.instagram || '').replace(/^@/, '').trim();
 const missing = [];
 const need = (v, label) => { if (!v) missing.push(label); return v || `[${label}]`; };
 const tokens = {
   street: esc(need(cfg.street, 'street')), hours: esc(need(cfg.hours, 'hours')),
   phoneDisplay: phoneDisplay || need('', 'whatsapp'), instagramHandle: ig ? '@' + esc(ig) : need('', 'instagram'),
+  postalCode: esc(cfg.postalCode), googleMapsUrl: esc(cfg.googleMapsUrl || '/book'), callTel: callDigits ? '+91' + callDigits : '', callDisplay,
   youtubeUrl: cfg.youtube || '', instagramUrl: ig ? `https://www.instagram.com/${encodeURIComponent(ig)}/` : '/#top',
   whatsappUrl: digits ? `https://wa.me/91${digits}` : '/#top'
 };
 if (!cfg.stitchingDays) missing.push('stitchingDays');
 src = src.replace(/\{\{(\w+)\}\}/g, (m, k) => (k in tokens ? tokens[k] : m));
-const pub = { domain: D, whatsapp: digits, instagram: ig, street: cfg.street, hours: cfg.hours, phoneDisplay, stitchingDays: cfg.stitchingDays };
+const pub = { domain: D, whatsapp: digits, instagram: ig, street: cfg.street, hours: cfg.hours, phoneDisplay, callTel: tokens.callTel, callDisplay, postalCode: cfg.postalCode, googleMapsUrl: tokens.googleMapsUrl, stitchingDays: cfg.stitchingDays };
 src = src.replace(/\/\*SITE\*\/[\s\S]*?\/\*\/SITE\*\//, JSON.stringify(pub));
 
 // ---------- admin code is kept out of every customer page. It is built into its own
@@ -78,7 +81,8 @@ const business = {
   address, priceRange: cfg.priceRange, currenciesAccepted: 'INR', paymentAccepted: 'UPI',
   areaServed: [{ '@type': 'City', name: 'Visakhapatnam' }, ...AREAS.map(a => ({ '@type': 'Place', name: `${a}, Visakhapatnam` })), { '@type': 'Country', name: 'India' }],
   knowsAbout: ['Blouse stitching', 'Saree blouse design', 'Bridal blouses', 'Zari work', 'Custom tailoring', 'Blouse measurements'],
-  ...(digits && { telephone: '+91' + digits, contactPoint: { '@type': 'ContactPoint', telephone: '+91' + digits, contactType: 'customer service', availableLanguage: ['English', 'Telugu', 'Hindi'] } }),
+  ...(callDigits && { telephone: '+91' + callDigits }),
+  ...(digits && { contactPoint: { '@type': 'ContactPoint', telephone: '+91' + digits, contactType: 'customer service', availableLanguage: ['English', 'Telugu', 'Hindi'] } }),
   ...(cfg.hours && cfg.openingHours?.length && { openingHours: cfg.openingHours }),
   ...(cfg.lat && cfg.lng && { geo: { '@type': 'GeoCoordinates', latitude: cfg.lat, longitude: cfg.lng } }),
   ...(cfg.googleMapsUrl && { hasMap: cfg.googleMapsUrl }),
@@ -226,7 +230,7 @@ const llms = `# ${cfg.name}
 - Location: ${[cfg.street, cfg.locality, cfg.city, cfg.region, cfg.postalCode, 'India'].filter(Boolean).join(', ')}
 - Also known as: ${cfg.alternateNames.join(', ')}
 - Website: ${D}
-${phoneDisplay ? `- WhatsApp: ${phoneDisplay}\n` : ''}${cfg.hours ? `- Hours: ${cfg.hours} (fittings by appointment)\n` : '- Fittings by appointment\n'}${ig ? `- Instagram: https://www.instagram.com/${ig}/\n` : ''}${cfg.youtube ? `- YouTube: ${cfg.youtube}\n` : ''}- Price: blouses from ₹${all[0].toLocaleString('en-IN')} to ₹${all[1].toLocaleString('en-IN')}, stitching included
+${callDisplay ? `- Phone: ${callDisplay}\n` : ''}${phoneDisplay ? `- WhatsApp: ${phoneDisplay}\n` : ''}${cfg.hours ? `- Hours: ${cfg.hours} (fittings by appointment)\n` : '- Fittings by appointment\n'}${ig ? `- Instagram: https://www.instagram.com/${ig}/\n` : ''}${cfg.youtube ? `- YouTube: ${cfg.youtube}\n` : ''}${cfg.googleMapsUrl ? `- Google Maps: ${cfg.googleMapsUrl}\n` : ''}- Price: blouses from ₹${all[0].toLocaleString('en-IN')} to ₹${all[1].toLocaleString('en-IN')}, stitching included
 - Collections: ${Object.values(CATS).join(', ')}
 - Services: custom blouse stitching, bridal blouse stitching with zari work, online blouse stitching, free consultations, trial fittings, WhatsApp video consultations
 - Delivery: free pickup in Pendurthi; Visakhapatnam ₹${DELIVERY.vizag[2]} (${DELIVERY.vizag[1]}); all India ₹${DELIVERY.india[2]} (${DELIVERY.india[1]})

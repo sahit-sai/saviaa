@@ -626,8 +626,8 @@ main[data-view="page"]{padding-top:104px;min-height:70vh}
 </section>
 
 <section class="visit" id="visit">
-  <div><h3>The atelier</h3><p>{{street}}<br>Pendurthi, Visakhapatnam</p></div>
-  <div><h3>Fittings by appointment</h3><p>{{hours}}<br>WhatsApp {{phoneDisplay}}</p></div>
+  <div><h3>The atelier</h3><p>{{street}}<br>Pendurthi, Visakhapatnam {{postalCode}}<br><a class="link" style="margin-top:10px" href="{{googleMapsUrl}}" target="_blank" rel="noopener">Get directions</a></p></div>
+  <div><h3>Fittings by appointment</h3><p>{{hours}}<br>Call <a href="tel:{{callTel}}">{{callDisplay}}</a><br>WhatsApp <a href="{{whatsappUrl}}" target="_blank" rel="noopener">{{phoneDisplay}}</a></p></div>
   <div><h3>Shop online</h3><p>saviaa.in<br>Delivery across India</p></div>
 </section>
 
@@ -1263,11 +1263,11 @@ function viewBooking() {
         </div>
         <div class="atelier-box">
           <h3>The Pendurthi Atelier</h3>
-          <p>Main Road, Near Railway Station<br>Pendurthi, Visakhapatnam, AP 530051</p>
+          <p>${esc(SITE.street)}<br>Pendurthi, Visakhapatnam, AP ${esc(SITE.postalCode)}<br><a href="${esc(SITE.googleMapsUrl)}" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">Get directions</a></p>
           <div style="font-size:13px;border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:4px">
-            <span style="font-weight:500">Consultation Hours</span>
-            <span style="color:var(--stone)">Monday – Saturday: 10:00 AM – 8:00 PM</span>
-            <span style="color:var(--stone)">Sunday: By appointment only</span>
+            <span style="font-weight:500">Shop hours</span>
+            ${SITE.hours.split(', ').map(h => `<span style="color:var(--stone)">${esc(h)}</span>`).join('')}
+            <span style="color:var(--stone)">Call <a href="tel:${esc(SITE.callTel)}">${esc(SITE.callDisplay)}</a></span>
           </div>
           <div style="border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:10px">
             <span style="font-weight:500;font-size:13px">Tips for your fitting:</span>
@@ -1353,7 +1353,7 @@ function viewBooking() {
           <div style="font-size:13px;line-height:1.8">
             <div><span style="color:var(--stone)">Service:</span> <strong>${esc(appointment.service)}</strong></div>
             <div><span style="color:var(--stone)">When:</span> <strong>${esc(appointment.date)} at ${esc(appointment.slot)}</strong></div>
-            <div><span style="color:var(--stone)">Location:</span> <strong>Saviaa Atelier, Main Road, Pendurthi</strong></div>
+            <div><span style="color:var(--stone)">Location:</span> <strong>Saviaa Atelier, ${esc(addrLine())}</strong></div>
             ${appointment.notes ? `<div><span style="color:var(--stone)">Notes:</span> "${esc(appointment.notes)}"</div>` : ''}
           </div>
         </div>
@@ -1883,14 +1883,14 @@ const priceSpan = cat => { const l = P.filter(p => !cat || p.cat === cat).map(p 
 const span = cat => { const s = priceSpan(cat); return s ? `${inrPlain(s[0])} to ${inrPlain(s[1])}` : ''; };
 const AREAS = ['Pendurthi', 'Gopalapatnam', 'Vepagunta', 'Simhachalam', 'NAD Junction', 'Kancharapalem', 'Akkayyapalem', 'Gajuwaka', 'Dwaraka Nagar', 'Seethammadhara', 'MVP Colony', 'Madhurawada', 'Sabbavaram', 'Kothavalasa'];
 const stitchLine = () => SITE.stitchingDays ? `Stitching usually takes ${SITE.stitchingDays}, and we confirm your exact date on the call.` : 'We confirm your stitching date on the call after you order.';
-const addrLine = () => [SITE.street, 'Pendurthi, Visakhapatnam, Andhra Pradesh'].filter(Boolean).join(', ');
+const addrLine = () => [SITE.street, 'Pendurthi, Visakhapatnam, Andhra Pradesh'].filter(Boolean).join(', ') + (SITE.postalCode ? ' ' + SITE.postalCode : '');
 const L = (href, t) => `<a href="${href}">${t}</a>`;
 
 const FAQ = [
   { id: 'what', tags: ['faq', 'about', 'vizag'], q: 'What is Saviaa?',
     a: () => `Saviaa is a custom blouse stitching atelier and designer blouse boutique in Pendurthi, Visakhapatnam (Vizag), Andhra Pradesh. Every saree blouse is cut to the customer’s own measurements and finished by hand. You can visit the atelier, book a WhatsApp video consultation, or order online with delivery across India.` },
   { id: 'where', tags: ['faq', 'about', 'vizag'], q: 'Where is Saviaa located?',
-    a: () => `The Saviaa atelier is at ${addrLine()}. Fittings are by appointment${SITE.hours ? ` (${SITE.hours})` : ''}. ${L('/book', 'Book a fitting')} or message us on WhatsApp${SITE.phoneDisplay ? ` at ${SITE.phoneDisplay}` : ''}.` },
+    a: () => `The address of the Saviaa atelier is ${addrLine()}. Fittings are by appointment${SITE.hours ? ` (${SITE.hours})` : ''}. ${L('/book', 'Book a fitting')} or message us on WhatsApp${SITE.phoneDisplay ? ` at ${SITE.phoneDisplay}` : ''}.` },
   { id: 'cost', tags: ['faq', 'vizag', 'online'], q: 'How much does blouse stitching cost at Saviaa?',
     a: () => `Blouses in the Saviaa shop currently range from ${span()} with stitching included. Everyday cotton blouses start at ${inrPlain(priceSpan('everyday')?.[0] || 0)}, and heavy zari bridal blouses cost more. Consultations at the atelier are free.` },
   { id: 'time', tags: ['faq', 'vizag', 'bridal', 'online'], q: 'How long does blouse stitching take?',
@@ -1984,7 +1984,7 @@ const PAGES = {
     sections: () => [
       ['What we do', `<p>Saviaa makes custom saree blouses and designer ready-to-order blouses. Every piece is cut to the customer’s measurements and finished by hand, to sit beside the saree she loves: ${L('/bridal-blouse-stitching', 'bridal')}, festive, party and everyday.</p>`],
       ['The atelier', `<p>Our atelier is in Pendurthi, Visakhapatnam, Andhra Pradesh. We see customers by appointment for consultations, measurements and trial fittings, and serve customers across India through ${L('/online-blouse-stitching', 'online blouse stitching')}.</p>`],
-      ['Contact', `<p>${addrLine()}${SITE.phoneDisplay ? `<br>WhatsApp ${SITE.phoneDisplay}` : ''}${SITE.hours ? `<br>${SITE.hours}` : ''}<br>${L('/book', 'Book a fitting')}</p>`]
+      ['Contact', `<p>${addrLine()}${SITE.callDisplay ? `<br>Call ${SITE.callDisplay}` : ''}${SITE.phoneDisplay ? `<br>WhatsApp ${SITE.phoneDisplay}` : ''}${SITE.hours ? `<br>${SITE.hours}` : ''}<br>${L('/book', 'Book a fitting')}</p>`]
     ]
   }
 };

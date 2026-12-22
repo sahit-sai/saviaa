@@ -9,10 +9,6 @@
       "destination": "/book/index.html"
     },
     {
-      "source": "/appointments",
-      "destination": "/book/index.html"
-    },
-    {
       "source": "/:path(checkout|order/.*)",
       "destination": "/app.html"
     }
@@ -20,6 +16,36 @@
   "redirects": [
     {
       "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/appointments",
+      "destination": "/book",
+      "permanent": true
+    },
+    {
+      "source": "/atelier",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/customizer",
+      "destination": "/online-blouse-stitching",
+      "permanent": true
+    },
+    {
+      "source": "/lookbook",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/cart",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/journal",
       "destination": "/",
       "permanent": true
     }
