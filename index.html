@@ -484,6 +484,8 @@ main[data-view="page"]{padding-top:104px;min-height:70vh}
 .slots-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .slot-btn{border:1px solid var(--line);background:#fff;padding:12px 14px;font:inherit;font-size:13px;cursor:pointer;text-align:center;transition:all .2s;font-variant-numeric:tabular-nums;color:var(--ink)}
 .slot-btn:hover{border-color:var(--ink)}
+.slot-btn:disabled,.date-pill:disabled{opacity:.4;cursor:not-allowed;border-color:var(--line)}.slot-btn:disabled{text-decoration:line-through}
+.save-err{color:var(--wine);font-size:14px;line-height:1.5;margin-top:12px}
 .slot-btn[aria-pressed="true"]{background:var(--wine);border-color:var(--wine);color:var(--bone)}
 
 .book-aside{grid-column:8 / span 5;position:sticky;top:124px;display:flex;flex-direction:column;gap:24px}
@@ -667,6 +669,8 @@ main[data-view="page"]{padding-top:104px;min-height:70vh}
 (() => { const t = document.getElementById('homeTpl'); if (t) { document.getElementById('top').replaceChildren(t.content.cloneNode(true)); t.remove(); } })();
 /* Business details come from site.config.json (filled in at build time). */
 const SITE = /*SITE*/{}/*/SITE*/;
+/* Fitting times and rules come from lib/schedule.js (filled in at build time). */
+/*SCHEDULE*//*/SCHEDULE*/
 /* Pages arrive pre-rendered for search engines. Clear that copy so the app renders it fresh with working buttons (same frame, no flicker). */
 document.getElementById('page').innerHTML = '';
 const WA = 'https://wa.me/' + (SITE.whatsapp ? '91' + String(SITE.whatsapp).replace(/\D/g, '').slice(-10) : '') + '?text=';
@@ -712,20 +716,8 @@ document.getElementById('mForm').addEventListener('submit',e=>{
     measObj[document.querySelector('label[for="'+x.id+'"]').textContent] = `${fmt(+x.value)} ${unit}`;
   });
   if (Object.keys(measObj).length) {
-    try {
-      const slips = getSlips();
-      slips.unshift({
-        id: 'SLIP-' + Date.now().toString().slice(-4),
-        name: 'Client (WhatsApp)',
-        phone: '',
-        date: 'Today, ' + new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }),
-        unit,
-        measurements: measObj,
-        notes,
-        status: 'New'
-      });
-      saveSlips(slips);
-    } catch(err) {}
+    // Copy for the admin panel. The customer sends the same slip on WhatsApp below, so a failure here loses nothing.
+    api('/api/slips', { key: newKey(), measurements: measObj, notes }).catch(() => {});
   }
   const msg='Hi Saviaa, here are my blouse measurements:\n'+rows.join('\n')+(notes?'\nNotes: '+notes:'');
   window.open(WA+encodeURIComponent(msg),'_blank','noopener');
@@ -778,176 +770,22 @@ const page = document.getElementById('page'), home = document.getElementById('to
 
 document.querySelectorAll('[data-price]').forEach(el => { const p = byId(el.dataset.price); if (p) el.textContent = inr(p.price); });
 
-/* ---------- CRM & Atelier Operations Storage ---------- */
-const DEFAULT_ORDERS = [
-  {
-    no: 'SV924102',
-    name: 'Ananya Sharma',
-    phone: '9848022331',
-    date: 'Today, 10:15 AM',
-    items: [
-      { id: 'p1', qty: 1, opts: { colour: 'Wine', neck: 'Boat', sleeve: 'Elbow', back: 'Deep U', fabric: 'Raw silk', fit: 'My measurements', meas: 'Bust 36in, Waist 28in, Shoulder 14.5in, Sleeve 11in, Front neck 7in, Back neck 9in' }, extra: 0 }
-    ],
-    ship: 'vizag',
-    pay: 'UPI',
-    total: 3550,
-    note: 'Matching wedding reception saree. Needs trial fitting by Friday.',
-    status: 'Pattern Cutting'
-  },
-  {
-    no: 'SV883190',
-    name: 'Divya Rao',
-    phone: '9989012345',
-    date: 'Yesterday, 4:30 PM',
-    items: [
-      { id: 'p5', qty: 1, opts: { colour: 'Rose', neck: 'Round', sleeve: 'Elbow', back: 'Tie-up with latkans', fabric: 'Use Saviaa fabric', fit: 'Fitting at the atelier', meas: '' }, extra: 1050 }
-    ],
-    ship: 'pickup',
-    pay: 'Pay at atelier',
-    total: 7500,
-    note: 'Bridal muhurtham piece. Advance deposit received at Pendurthi boutique.',
-    status: 'Tailoring & Zari'
-  },
-  {
-    no: 'SV719324',
-    name: 'Priya Reddy',
-    phone: '9440187654',
-    date: '02 Nov, 2:10 PM',
-    items: [
-      { id: 'p2', qty: 1, opts: { colour: 'Ivory', neck: 'Round', sleeve: 'Elbow', back: 'Plain', fabric: 'I\'ll send my saree / fabric', fit: 'Standard size', size: 'M (36)', meas: '' }, extra: 0 }
-    ],
-    ship: 'vizag',
-    pay: 'UPI',
-    total: 2950,
-    note: 'Temple pooja wear. Border carefully matched.',
-    status: 'Trial Fitting'
-  },
-  {
-    no: 'SV650119',
-    name: 'Sneha Varma',
-    phone: '9121098765',
-    date: '01 Nov, 11:45 AM',
-    items: [
-      { id: 'p7', qty: 1, opts: { colour: 'Peacock', neck: 'Sweetheart', sleeve: 'Puff', back: 'Keyhole', fabric: 'Use Saviaa fabric', fit: 'My measurements', meas: 'Bust 34in, Waist 27in, Length 14in' }, extra: 800 }
-    ],
-    ship: 'india',
-    pay: 'Card',
-    total: 4700,
-    note: 'Sangeet function in Hyderabad.',
-    status: 'Pending Review'
-  },
-  {
-    no: 'SV541289',
-    name: 'Kavitha Naidu',
-    phone: '9866123456',
-    date: '28 Oct, 6:00 PM',
-    items: [
-      { id: 'p10', qty: 2, opts: { colour: 'Black', neck: 'Round', sleeve: 'Short', back: 'Plain', fabric: 'I\'ll send my saree / fabric', fit: 'Standard size', size: 'L (38)', meas: '' }, extra: 0 }
-    ],
-    ship: 'pickup',
-    pay: 'UPI',
-    total: 2500,
-    note: 'Comfort daily office blouses.',
-    status: 'Delivered'
-  }
-];
-
-const DEFAULT_SLIPS = [
-  {
-    id: 'SLIP-4019',
-    name: 'Meera Chalasani',
-    phone: '9701234567',
-    date: 'Today, 9:20 AM',
-    unit: 'in',
-    measurements: { 'Bust': '35 in', 'Waist': '28.5 in', 'Shoulder': '14 in', 'Blouse length': '14.5 in', 'Sleeve length': '10.5 in', 'Arm round': '12.5 in', 'Front neck depth': '7 in', 'Back neck depth': '8.5 in' },
-    notes: 'Kanjeevaram silk border to be placed precisely along the sleeve hem.',
-    status: 'Confirmed'
-  },
-  {
-    id: 'SLIP-3982',
-    name: 'Lavanya Kumari',
-    phone: '9849112233',
-    date: '03 Nov, 5:15 PM',
-    unit: 'in',
-    measurements: { 'Bust': '38 in', 'Waist': '32 in', 'Shoulder': '15.5 in', 'Blouse length': '15 in', 'Sleeve length': '11 in', 'Arm round': '13.5 in', 'Front neck depth': '6.5 in', 'Back neck depth': '10 in' },
-    notes: 'Deep back with custom handmade silk dori and matching latkans.',
-    status: 'New'
-  }
-];
-
-const getOrders = () => {
-  try {
-    const s = localStorage.getItem('saviaa-orders');
-    return s ? JSON.parse(s) : DEFAULT_ORDERS;
-  } catch (e) {
-    return DEFAULT_ORDERS;
-  }
-};
-const saveOrders = (orders) => {
-  try {
-    localStorage.setItem('saviaa-orders', JSON.stringify(orders));
-  } catch (e) {}
-};
-const getSlips = () => {
-  try {
-    const s = localStorage.getItem('saviaa-measurements');
-    return s ? JSON.parse(s) : DEFAULT_SLIPS;
-  } catch (e) {
-    return DEFAULT_SLIPS;
-  }
-};
-const saveSlips = (slips) => {
-  try {
-    localStorage.setItem('saviaa-measurements', JSON.stringify(slips));
-  } catch (e) {}
-};
-
-const DEFAULT_APPOINTMENTS = [
-  {
-    id: 'BK-5201',
-    name: 'Radhika Varma',
-    phone: '9848123456',
-    service: 'Bridal Trousseau Consultation',
-    date: 'Tomorrow, 06 Nov',
-    slot: '11:30 AM',
-    notes: 'Bringing 3 Kanjeevaram sarees for December wedding reception.',
-    status: 'Confirmed'
-  },
-  {
-    id: 'BK-5188',
-    name: 'Sravani Gottipati',
-    phone: '9440987654',
-    service: 'Bespoke Blouse Fitting & Cut',
-    date: 'Friday, 07 Nov',
-    slot: '04:45 PM',
-    notes: 'Boat neck pattern drafting with tissue silk fabric.',
-    status: 'New'
-  },
-  {
-    id: 'BK-5142',
-    name: 'Deepika Mohan',
-    phone: '9989554433',
-    service: 'Trial Fitting & Adjustments',
-    date: 'Saturday, 08 Nov',
-    slot: '02:30 PM',
-    notes: 'Checking sleeve fit for wedding reception blouse.',
-    status: 'Confirmed'
-  }
-];
-
-const getAppointments = () => {
-  try {
-    const s = localStorage.getItem('saviaa-appointments');
-    return s ? JSON.parse(s) : DEFAULT_APPOINTMENTS;
-  } catch (e) {
-    return DEFAULT_APPOINTMENTS;
-  }
-};
-const saveAppointments = (apts) => {
-  try {
-    localStorage.setItem('saviaa-appointments', JSON.stringify(apts));
-  } catch (e) {}
-};
+/* ---------- saving orders, bookings and slips (api/ folder, stored in the shop's database) ---------- */
+async function api(path, body, method = 'POST') {
+  const r = await fetch(path, body ? { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), keepalive: true } : { cache: 'no-store' });
+  const data = await r.json().catch(() => null);
+  if (!r.ok || !data) throw Object.assign(new Error(data?.error || 'Request failed'), { status: r.status, code: data?.code });
+  return data;
+}
+const newKey = () => { const h = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join(''); return h.replace(/^(.{8})(.{4})(.{4})(.{4})/, '$1-$2-$3-$4-'); };
+/* Same details keep the same key, so trying again never saves an order or booking twice. */
+const withKey = () => { let sig, key; return data => { const s = JSON.stringify(data); if (s !== sig) { sig = s; key = newKey(); } return { ...data, key }; }; };
+/* Tells the customer plainly that nothing was saved, and gives them WhatsApp as the way through. */
+function showSaveError(el, err, what, waMsg) {
+  const known = err.status >= 400 && err.status < 500;
+  el.hidden = false;
+  el.innerHTML = `<p style="margin:0 0 12px">${known ? esc(err.message) : `We couldn't save your ${what}, so it hasn't reached us yet. Try again, or send it on WhatsApp.`}</p><a class="btn-o" target="_blank" rel="noopener" href="${WA}${encodeURIComponent(waMsg)}">Send on WhatsApp</a>`;
+}
 
 /* ---------- cart (saved in this browser) ---------- */
 let cart = [];
@@ -956,7 +794,7 @@ const save = () => { try { localStorage.setItem('saviaa-cart', JSON.stringify(ca
 const unitPrice = it => byId(it.id).price + (it.extra || 0);
 const subtotal = () => cart.reduce((a, it) => a + unitPrice(it) * it.qty, 0);
 const cartCount = () => cart.reduce((a, it) => a + it.qty, 0);
-const optText = o => [o.colour === AS_SHOWN ? 'Colour as shown' : o.colour, o.neck === AS_SHOWN ? 'Neck as shown' : o.neck + ' neck', o.sleeve === AS_SHOWN ? 'Sleeves as shown' : o.sleeve === 'Sleeveless' ? 'Sleeveless' : o.sleeve + ' sleeves', o.back === AS_SHOWN ? 'Back as shown' : o.back !== 'Plain' ? o.back + ' back' : null, o.fabric, o.fit === 'Standard size' ? 'Size ' + o.size : o.fit].filter(Boolean).join(' · ');
+const optText = o => [o.colour === AS_SHOWN ? 'Colour as shown' : o.colour, o.neck === AS_SHOWN ? 'Neck as shown' : o.neck && o.neck + ' neck', o.sleeve === AS_SHOWN ? 'Sleeves as shown' : o.sleeve === 'Sleeveless' ? 'Sleeveless' : o.sleeve && o.sleeve + ' sleeves', o.back === AS_SHOWN ? 'Back as shown' : o.back && o.back !== 'Plain' ? o.back + ' back' : null, o.fabric, o.fit === 'Standard size' ? 'Size ' + o.size : o.fit].filter(Boolean).join(' · ');
 
 function addToCart(id, opts, qty) {
   const key = id + '|' + JSON.stringify(opts);
@@ -1108,6 +946,7 @@ function viewCheckout() {
           <div class="fld"><label for="c-note">Order note (optional)</label><textarea id="c-note" rows="2" placeholder="Event date, saree details"></textarea></div>
         </fieldset>
         <button class="btn-k" type="submit" style="align-self:flex-start;min-width:280px">Place order · <span id="cotot"></span></button>
+        <div class="save-err" role="alert" hidden></div>
       </form>
       <aside class="summary" aria-label="Order summary">
         <div class="cap">Order summary</div>
@@ -1120,48 +959,49 @@ function viewCheckout() {
   const f = document.getElementById('cform');
   const totals = () => { const k = f.ship.value; const c = DELIVERY[k][2]; document.getElementById('coship').textContent = c ? inr(c) : 'Free'; const t = inr(subtotal() + c); document.getElementById('cototal').textContent = t; document.getElementById('cotot').textContent = t; document.getElementById('addr').hidden = k === 'pickup'; try { sessionStorage.setItem('saviaa-ship', k); } catch (e) {} };
   f.addEventListener('change', totals); totals();
-  f.addEventListener('submit', e => {
+  const keyed = withKey();
+  f.addEventListener('submit', async e => {
     e.preventDefault();
     const need = [['name', v => v.trim().length > 1, 'Enter your name'], ['phone', v => /^[6-9]\d{9}$/.test(v.replace(/\D/g, '').slice(-10)), 'Enter a 10-digit mobile number']];
     if (f.ship.value !== 'pickup') need.push(['address', v => v.trim().length > 5, 'Enter your address'], ['pin', v => /^\d{6}$/.test(v.trim()), 'Enter a 6-digit PIN code']);
     let ok = true, first;
     need.forEach(([k, test, msg]) => { const w = document.getElementById('f-' + k), i = w.querySelector('input'); const good = test(i.value); w.classList.toggle('bad', !good); w.querySelector('.err').textContent = good ? '' : msg; if (!good) { ok = false; first = first || i; } });
     if (!ok) { first.focus(); return; }
-    const no = 'SV' + Date.now().toString().slice(-6);
-    const order = { 
-      no, 
-      items: [...cart], 
-      ship: f.ship.value, 
-      pay: f.pay.value, 
-      name: f.name.value.trim(), 
-      phone: f.phone.value.trim(), 
-      total: subtotal() + DELIVERY[f.ship.value][2], 
-      note: document.getElementById('c-note').value.trim(),
-      status: 'Pending Review',
-      date: 'Today, ' + new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })
+    const away = f.ship.value !== 'pickup';
+    const order = {
+      items: cart.map(({ id, qty, extra, opts }) => ({ id, qty, extra, opts })),
+      ship: f.ship.value,
+      ...(away && { address: f.address.value.trim(), city: f.city.value.trim(), pin: f.pin.value.trim() }),
+      pay: f.pay.value,
+      name: document.getElementById('c-name').value.trim(),
+      phone: f.phone.value.replace(/\D/g, '').slice(-10),
+      email: f.email.value.trim(),
+      total: subtotal() + DELIVERY[f.ship.value][2],
+      note: document.getElementById('c-note').value.trim()
     };
-    try {
-      sessionStorage.setItem('saviaa-order', JSON.stringify(order));
-      const ords = getOrders();
-      ords.unshift(order);
-      saveOrders(ords);
-    } catch (e) {}
+    const btn = f.querySelector('[type=submit]'), errBox = f.querySelector('.save-err');
+    btn.disabled = true; errBox.hidden = true;
+    let no;
+    try { no = order.no = (await api('/api/orders', keyed(order))).id; }
+    catch (err) { btn.disabled = false; showSaveError(errBox, err, 'order', orderMessage(order)); return; }
+    try { sessionStorage.setItem('saviaa-order', JSON.stringify(order)); } catch (e) {}
     window._lastOrder = order;
     cart = []; save(); renderCart();
     go('/order/' + no);
   });
 }
 
+const orderMessage = o => `Hi Saviaa, ${o.no ? `I placed order ${o.no}` : 'I would like to place this order'}.\n` + o.items.map(it => `• ${byId(it.id).name} × ${it.qty} — ${optText(it.opts)}${it.opts.meas ? ' — ' + it.opts.meas : ''}`).join('\n') + (o.total == null ? '' : `\nTotal: ${inr(o.total)}`) + `\nDelivery: ${DELIVERY[o.ship][0]}` + (o.address ? `\nAddress: ${[o.address, o.city, o.pin].filter(Boolean).join(', ')}` : '') + `\nPayment: ${o.pay}\nName: ${o.name}, ${o.phone}` + (o.note ? `\nNote: ${o.note}` : '');
 function viewOrder(no) {
   let o = window._lastOrder; try { o = o || JSON.parse(sessionStorage.getItem('saviaa-order')); } catch (e) {}
   if (!o || o.no !== no) { page.innerHTML = `<div class="done"><h1>Order not found.</h1><a class="btn-k" href="/shop">Shop blouses</a></div>`; return; }
-  const msg = `Hi Saviaa, I placed order ${o.no}.\n` + o.items.map(it => `• ${byId(it.id).name} × ${it.qty} — ${optText(it.opts)}${it.opts.meas ? ' — ' + it.opts.meas : ''}`).join('\n') + `\nTotal: ${inr(o.total)}\nDelivery: ${DELIVERY[o.ship][0]}\nPayment: ${o.pay}\nName: ${o.name}, ${o.phone}` + (o.note ? `\nNote: ${o.note}` : '');
+  const msg = orderMessage(o);
   page.innerHTML = `
     <div class="done">
       <div class="no">Order ${o.no}</div>
       <h1>Thank you, ${esc(o.name.split(' ')[0])}.</h1>
       <p class="note" style="font-size:15px;max-width:480px">We've received your order. Our tailor will call you on ${esc(o.phone)} within a day to confirm your measurements and stitching date.</p>
-      <div class="box">${o.items.map(it => { const p = byId(it.id); return `<div class="line" style="grid-template-columns:64px minmax(0,1fr)"><div class="ph"><img loading="lazy" decoding="async" src="${IMG(p.imgs[0], 140, 70)}" alt=""></div><div><div class="nm"><span>${esc(p.name)} × ${it.qty}</span><span>${inr(unitPrice(it) * it.qty)}</span></div><div class="opts">${esc(optText(it.opts))}</div></div></div>`; }).join('')}<div class="sumrow big" style="padding:16px 0"><span>Total</span><span>${inr(o.total)}</span></div></div>
+      <div class="box">${o.items.map(it => { const p = byId(it.id); return `<div class="line" style="grid-template-columns:64px minmax(0,1fr)"><div class="ph"><img loading="lazy" decoding="async" src="${IMG(p.imgs[0], 140, 70)}" alt=""></div><div><div class="nm"><span>${esc(p.name)} × ${it.qty}</span><span>${inr(unitPrice(it) * it.qty)}</span></div><div class="opts">${esc(optText(it.opts))}</div></div></div>`; }).join('')}<div class="sumrow big" style="padding:16px 0"><span>Total</span><span>${o.total == null ? 'To be confirmed' : inr(o.total)}</span></div></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><a class="btn-k" target="_blank" rel="noopener" href="${WA}${encodeURIComponent(msg)}">Send order on WhatsApp</a><a class="btn-o" href="/shop">Keep shopping</a></div>
     </div>`;
 }
@@ -1175,29 +1015,9 @@ function viewBooking() {
     { id: 'virtual', name: 'WhatsApp Video Consultation', duration: '30 mins', fee: 'Virtual session', desc: 'Consult live with our tailor from home. We guide you step-by-step through taking your blouse measurements.' }
   ];
 
-  // Upcoming 7 days
-  const days = [];
-  const now = new Date();
-  for (let i = 0; i < 7; i++) {
-    const d = new Date(now);
-    d.setDate(now.getDate() + i);
-    const dayName = i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : d.toLocaleDateString('en-IN', { weekday: 'short' });
-    const dateStr = d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short' });
-    const fullDate = d.toLocaleDateString('en-IN', { weekday: 'short', day: '2-digit', month: 'short' });
-    days.push({ dayName, dateStr, fullDate, sunday: d.getDay() === 0 });
-  }
-
-  const timeSlots = [
-    { label: 'Morning slots', slots: ['10:30 AM', '11:30 AM', '12:15 PM'] },
-    { label: 'Afternoon slots', slots: ['02:30 PM', '03:45 PM', '04:45 PM'] },
-    { label: 'Evening slots', slots: ['05:30 PM', '06:30 PM', '07:15 PM'] }
-  ];
-
-  const st = {
-    service: services[0].name,
-    date: days[1].fullDate,
-    slot: '11:30 AM'
-  };
+  let days = fittingDays();
+  const isOpen = d => d.groups.some(g => g.slots.some(s => s.open));
+  const st = { service: services[0].name, date: (days.slice(1).find(isOpen) || days[0]).date, slot: '' };
 
   page.innerHTML = `
     <div class="crumbs"><a href="/">Home</a><span>/</span><span>Book a fitting</span></div>
@@ -1226,28 +1046,19 @@ function viewBooking() {
           <div>
             <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--stone);margin-bottom:12px;font-weight:500">2. Select Date</div>
             <div class="date-rail">
-              ${days.map((d, idx) => `
-                <button type="button" class="date-pill" data-date="${esc(d.fullDate)}" aria-pressed="${idx === 1}">
-                  <span class="day">${esc(d.dayName)}</span>
-                  <span class="num">${esc(d.dateStr.split(' ')[0])}</span>
-                  <span style="font-size:10px;opacity:.7">${esc(d.dateStr.split(' ')[1])}</span>
-                </button>
-              `).join('')}
+              ${days.map((d, i) => { const [, num, mon] = fittingDateLabel(d.date).match(/(\d+)\s+(\S+)/); return `
+                <button type="button" class="date-pill" data-date="${d.date}">
+                  <span class="day">${i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : fittingDateLabel(d.date).slice(0, 3)}</span>
+                  <span class="num">${num}</span>
+                  <span style="font-size:10px;opacity:.7">${mon}</span>
+                </button>`; }).join('')}
             </div>
           </div>
 
           <div>
             <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--stone);margin-bottom:12px;font-weight:500">3. Select Time Slot</div>
-            <div style="display:flex;flex-direction:column;gap:14px">
-              ${timeSlots.map(grp => `
-                <div${grp.label === 'Morning slots' ? ' data-morning' : ''}>
-                  <div style="font-size:11px;color:var(--stone);margin-bottom:6px;letter-spacing:.1em;text-transform:uppercase">${grp.label}</div>
-                  <div class="slots-grid">
-                    ${grp.slots.map(t => `<button type="button" class="slot-btn" data-slot="${t}" aria-pressed="${t === st.slot}">${t}</button>`).join('')}
-                  </div>
-                </div>
-              `).join('')}
-            </div>
+            <div id="slots" style="display:flex;flex-direction:column;gap:14px"></div>
+            <div id="slot-err" class="save-err" role="alert" hidden></div>
           </div>
 
           <fieldset class="fs" style="border-top:1px solid var(--line);padding-top:24px">
@@ -1262,6 +1073,7 @@ function viewBooking() {
           <div style="display:flex;flex-direction:column;gap:12px">
             <button class="btn-k" type="submit" style="align-self:flex-start;min-width:300px">Confirm Atelier Appointment</button>
             <div style="font-size:12px;color:var(--stone)">Zero consultation fees. Our tailor will call on WhatsApp to confirm your slot before you arrive.</div>
+            <div class="save-err" role="alert" hidden></div>
           </div>
         </form>
       </div>
@@ -1299,33 +1111,34 @@ function viewBooking() {
     };
   });
 
-  page.querySelectorAll('.date-pill').forEach(b => {
-    b.onclick = () => {
-      st.date = b.dataset.date;
-      page.querySelectorAll('.date-pill').forEach(x => x.setAttribute('aria-pressed', x === b));
-      syncSlots();
-    };
-  });
-
-  page.querySelectorAll('.slot-btn').forEach(b => {
-    b.onclick = () => {
-      st.slot = b.dataset.slot;
-      page.querySelectorAll('.slot-btn').forEach(x => x.setAttribute('aria-pressed', x === b));
-    };
-  });
-
-  // Sundays are open 3 pm to 8 pm: hide earlier slots and move the selection to the first open one.
-  function syncSlots() {
-    const morning = page.querySelector('[data-morning]');
-    const sunday = !!days.find(d => d.fullDate === st.date)?.sunday;
-    const early = page.querySelector('.slot-btn[data-slot="02:30 PM"]');
-    morning.hidden = early.hidden = sunday;
-    if (sunday && (early.getAttribute('aria-pressed') === 'true' || morning.querySelector('[aria-pressed="true"]'))) page.querySelector('.slot-btn[data-slot="03:45 PM"]').click();
+  const slotsEl = document.getElementById('slots'), slotErr = document.getElementById('slot-err');
+  // Shows only what can really be booked, and moves the choice on if its time is gone.
+  function renderSlots() {
+    const day = days.find(d => d.date === st.date) || (days.find(isOpen) || days[0]);
+    st.date = day.date;
+    const open = day.groups.flatMap(g => g.slots).filter(s => s.open);
+    if (!open.some(s => s.time === st.slot)) st.slot = open[0]?.time || '';
+    page.querySelectorAll('.date-pill').forEach(b => {
+      const d = days.find(x => x.date === b.dataset.date);
+      b.disabled = !d || !isOpen(d); b.setAttribute('aria-pressed', b.dataset.date === st.date);
+    });
+    slotsEl.innerHTML = day.groups.map(g => `
+      <div>
+        <div style="font-size:11px;color:var(--stone);margin-bottom:6px;letter-spacing:.1em;text-transform:uppercase">${g.label}</div>
+        <div class="slots-grid">${g.slots.map(s => `<button type="button" class="slot-btn" data-slot="${s.time}" aria-pressed="${s.time === st.slot}" ${s.open ? '' : 'disabled aria-label="' + s.time + ', not available"'}>${s.time}</button>`).join('')}</div>
+      </div>`).join('') + (open.length ? '' : '<p class="note" style="margin:0">No times left on this day. Please choose another day.</p>');
   }
-  syncSlots();
+  const refreshSlots = () => api('/api/bookings').then(r => { days = fittingDays(r.taken); if (slotsEl.isConnected) renderSlots(); }).catch(() => {});
+  page.querySelectorAll('.date-pill').forEach(b => b.onclick = () => { st.date = b.dataset.date; slotErr.hidden = true; renderSlots(); });
+  slotsEl.onclick = e => {
+    const b = e.target.closest('.slot-btn'); if (!b) return;
+    st.slot = b.dataset.slot; slotErr.hidden = true;
+    slotsEl.querySelectorAll('.slot-btn').forEach(x => x.setAttribute('aria-pressed', x === b));
+  };
+  renderSlots(); refreshSlots();
 
-  const form = document.getElementById('book-form');
-  form.onsubmit = e => {
+  const form = document.getElementById('book-form'), keyed = withKey();
+  form.onsubmit = async e => {
     e.preventDefault();
     const nameEl = document.getElementById('b-name');
     const phoneEl = document.getElementById('b-phone');
@@ -1344,25 +1157,24 @@ function viewBooking() {
     if (!nameGood) { nameEl.focus(); return; }
     if (!phoneGood) { phoneEl.focus(); return; }
 
-    const id = 'BK-' + Date.now().toString().slice(-4);
-    const appointment = {
-      id,
-      name: nameEl.value.trim(),
-      phone: phoneEl.value.trim(),
-      service: st.service,
-      date: st.date,
-      slot: st.slot,
-      notes: notesEl.value.trim(),
-      status: 'New'
-    };
+    if (!st.slot) { slotErr.hidden = false; slotErr.textContent = 'Please choose a day and time.'; slotErr.scrollIntoView({ block: 'center' }); return; }
 
-    try {
-      const apts = getAppointments();
-      apts.unshift(appointment);
-      saveAppointments(apts);
-    } catch(err) {}
-
-    const waMsg = `Hi Saviaa Atelier, I have booked a fitting appointment.\nReference: ${id}\nName: ${appointment.name}\nPhone: ${appointment.phone}\nService: ${appointment.service}\nDate: ${appointment.date}\nTime: ${appointment.slot}` + (appointment.notes ? `\nNotes: ${appointment.notes}` : '');
+    const booking = { name: nameEl.value.trim(), phone: phoneEl.value.replace(/\D/g, '').slice(-10), service: st.service, date: st.date, slot: st.slot, notes: notesEl.value.trim() };
+    const appointment = { ...booking, date: fittingDateLabel(st.date) };
+    const waText = (first, id) => `Hi Saviaa Atelier, ${first}` + (id ? `\nReference: ${id}` : '') + `\nName: ${appointment.name}\nPhone: ${appointment.phone}\nService: ${appointment.service}\nDate: ${appointment.date}\nTime: ${appointment.slot}` + (appointment.notes ? `\nNotes: ${appointment.notes}` : '');
+    const btn = form.querySelector('[type=submit]'), errBox = form.querySelector('[type=submit] ~ .save-err');
+    btn.disabled = true; errBox.hidden = slotErr.hidden = true;
+    let id;
+    try { id = (await api('/api/bookings', keyed(booking))).id; }
+    catch (err) {
+      btn.disabled = false;
+      if (err.code === 'slot_unavailable') {
+        await refreshSlots();
+        slotErr.hidden = false; slotErr.textContent = err.message; slotErr.scrollIntoView({ block: 'center' });
+      } else showSaveError(errBox, err, 'booking', waText('I would like to book a fitting.'));
+      return;
+    }
+    const waMsg = waText('I have booked a fitting appointment.', id);
 
     page.innerHTML = `
       <div class="done">
@@ -1393,22 +1205,42 @@ function viewAdmin() {
   let currentTab = sessionStorage.getItem('saviaa-crm-tab') || 'orders';
   let statusFilter = sessionStorage.getItem('saviaa-crm-filter') || 'all';
   let searchQuery = '';
+  let currentOrders = [], currentSlips = [], currentAppointments = [], snapshot = '';
+  const when = t => new Date(t).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+  const today = () => fittingDays()[0].date;
+  const isUpcoming = a => a.status !== 'Cancelled' && a.day >= today();
+  // What an order costs at the website's prices, to point out a total that doesn't match.
+  const listPrice = o => (o.items || []).reduce((sum, it) => { const p = byId(it.id), x = it.opts || {}; const add = (l, v) => (l.find(e => e[0] === v) || [0, 0])[1]; return p ? sum + (p.price + add(OPT.backs, x.back) + add(OPT.fabric, x.fabric)) * it.qty : sum; }, DELIVERY[o.ship]?.[2] || 0);
+
+  const load = async () => {
+    let d;
+    try { d = await api('/api/admin'); }
+    catch (err) {
+      if (err.status === 401) { location.href = '/saviah'; return; }
+      const msg = err.status === 503 ? 'Storage is not connected yet, so orders and bookings can\'t be saved. In Vercel, open the Storage tab, connect a Neon database to this project, then redeploy.' : 'Could not load the latest orders and bookings. Check your connection and refresh.';
+      if (snapshot) toast(msg); else page.innerHTML = `<div class="done"><h1>Admin panel</h1><p class="note" style="font-size:15px;max-width:520px" role="alert">${msg}</p><button type="button" class="btn-k" onclick="location.reload()">Refresh</button></div>`;
+      return;
+    }
+    const s = JSON.stringify(d); if (s === snapshot) return;
+    snapshot = s;
+    currentOrders = d.orders.map(o => ({ ...o, no: o.id, date: when(o.created_at) }));
+    currentSlips = d.slips.map(x => ({ ...x, date: when(x.created_at) }));
+    currentAppointments = d.bookings.map(a => ({ ...a, day: a.date, date: fittingDateLabel(a.date) }));
+    // Upcoming fittings first, soonest at the top; past and cancelled ones below.
+    currentAppointments.sort((a, b) => isUpcoming(b) - isUpcoming(a) || (isUpcoming(a) ? 1 : -1) * (slotStart(a.day, a.slot) - slotStart(b.day, b.slot)));
+    render();
+  };
+  // Saves one change, then shows what is really stored.
+  const change = async (method, body, done) => {
+    try { await api('/api/admin', body, method); toast(done); }
+    catch (err) { toast(err.status && err.status < 500 ? err.message : 'That was not saved. Please try again.'); snapshot = ' '; }
+    await load();
+  };
 
   const render = () => {
-    const currentOrders = getOrders();
-    const currentSlips = getSlips();
-    const currentAppointments = getAppointments();
-    const totalRev = currentOrders.reduce((sum, o) => sum + (o.total || 0), 0);
+    const liveOrders = currentOrders.filter(o => o.status !== 'Cancelled');
+    const totalRev = liveOrders.reduce((sum, o) => sum + (o.total || 0), 0);
     const activeOrders = currentOrders.filter(o => o.status !== 'Delivered' && o.status !== 'Cancelled').length;
-    let customCount = 0, totalItems = 0;
-    currentOrders.forEach(o => {
-      (o.items || []).forEach(it => {
-        totalItems += (it.qty || 1);
-        if (it.opts && (it.opts.fit === 'My measurements' || it.opts.meas)) customCount += (it.qty || 1);
-      });
-    });
-    const bespokeRate = totalItems > 0 ? Math.round((customCount / totalItems) * 100) : 75;
-
     let filteredOrders = currentOrders.filter(o => {
       const matchStatus = statusFilter === 'all' || o.status === statusFilter;
       const q = searchQuery.toLowerCase().trim();
@@ -1421,7 +1253,7 @@ function viewAdmin() {
       return matchStatus && matchSearch;
     });
 
-    const statusOptions = ['Pending Review', 'Pattern Cutting', 'Tailoring & Zari', 'Trial Fitting', 'Shipped', 'Delivered'];
+    const statusOptions = ['Pending Review', 'Pattern Cutting', 'Tailoring & Zari', 'Trial Fitting', 'Shipped', 'Delivered', 'Cancelled'];
     const getChipClass = (st) => {
       if (st === 'Pending Review') return 'chip-pending';
       if (st === 'Pattern Cutting') return 'chip-cutting';
@@ -1446,16 +1278,16 @@ function viewAdmin() {
           <div class="crm-actions">
             <a class="btn-crm" href="/" data-full>← Back to Store</a><a class="btn-crm" href="/saviah/logout" data-full>Log out</a>
             <a class="btn-crm" href="/book">+ Book Fitting Page</a>
-            <button type="button" class="btn-crm btn-crm-wine" id="btn-quick-order">+ Quick Bespoke Order</button>
-            <button type="button" class="btn-crm" id="btn-reset-crm" title="Reset sample data">Reset Data</button>
+            <button type="button" class="btn-crm btn-crm-wine" id="btn-quick-order">+ Add Walk-in Order</button>
+            <button type="button" class="btn-crm" id="btn-refresh-crm">Refresh</button>
           </div>
         </div>
 
         <div class="crm-kpis">
           <div class="crm-kpi">
-            <span class="label">Total Pipeline Revenue</span>
+            <span class="label">Total Order Value</span>
             <span class="value">${inr(totalRev)}</span>
-            <span class="hint">${currentOrders.length} customer orders logged</span>
+            <span class="hint">${liveOrders.length} order${liveOrders.length === 1 ? "" : "s"}, not counting cancelled</span>
           </div>
           <div class="crm-kpi">
             <span class="label">Active In Tailoring</span>
@@ -1464,8 +1296,8 @@ function viewAdmin() {
           </div>
           <div class="crm-kpi">
             <span class="label">Scheduled Fittings</span>
-            <span class="value">${currentAppointments.length}</span>
-            <span class="hint">Private atelier consultations</span>
+            <span class="value">${currentAppointments.filter(isUpcoming).length}</span>
+            <span class="hint">Upcoming, not counting cancelled</span>
           </div>
           <div class="crm-kpi">
             <span class="label">Measurement Slips</span>
@@ -1476,7 +1308,7 @@ function viewAdmin() {
 
         <div class="crm-nav">
           <button type="button" class="crm-tab ${currentTab === 'orders' ? 'active' : ''}" data-tab="orders">Orders Pipeline <span class="count">${currentOrders.length}</span></button>
-          <button type="button" class="crm-tab ${currentTab === 'appointments' ? 'active' : ''}" data-tab="appointments">Fittings Booked <span class="count">${currentAppointments.length}</span></button>
+          <button type="button" class="crm-tab ${currentTab === 'appointments' ? 'active' : ''}" data-tab="appointments">Fittings Booked <span class="count">${currentAppointments.filter(isUpcoming).length}</span></button>
           <button type="button" class="crm-tab ${currentTab === 'slips' ? 'active' : ''}" data-tab="slips">Measurement Slips <span class="count">${currentSlips.length}</span></button>
           <button type="button" class="crm-tab ${currentTab === 'catalogue' ? 'active' : ''}" data-tab="catalogue">Atelier Pieces <span class="count">${P.length}</span></button>
         </div>
@@ -1531,6 +1363,8 @@ function viewAdmin() {
                             </a>
                           </div>
                           <div style="font-size:11px;color:var(--stone);margin-top:2px">${esc(DELIVERY[o.ship]?.[0] || o.ship || 'Pickup')}</div>
+                          ${o.address ? `<div style="font-size:12px;margin-top:4px;max-width:200px">${esc([o.address, o.city, o.pin].filter(Boolean).join(', '))}</div>` : ''}
+                          ${o.email ? `<div style="font-size:11px;color:var(--stone);margin-top:2px">${esc(o.email)}</div>` : ''}
                         </td>
                         <td>
                           <div style="display:flex;flex-direction:column;gap:8px">
@@ -1556,7 +1390,8 @@ function viewAdmin() {
                           ${o.note ? `<div style="font-size:11px;color:var(--stone);margin-top:6px;font-style:italic">Note: "${esc(o.note)}"</div>` : ''}
                         </td>
                         <td>
-                          <div style="font-weight:500;font-variant-numeric:tabular-nums">${inr(o.total || 0)}</div>
+                          <div style="font-weight:500;font-variant-numeric:tabular-nums">${o.total == null ? 'To be agreed' : inr(o.total)}</div>
+                          ${o.total != null && o.total !== listPrice(o) ? `<div style="font-size:11px;color:var(--wine);margin-top:4px">Website price: ${inr(listPrice(o))}</div>` : ''}
                         </td>
                         <td>
                           <div style="display:flex;flex-direction:column;gap:6px">
@@ -1573,7 +1408,7 @@ function viewAdmin() {
                           </div>
                         </td>
                       </tr>`;
-                  }).join('') : `<tr><td colspan="7" style="text-align:center;padding:48px;color:var(--stone)">No orders found matching your filter criteria.</td></tr>`}
+                  }).join('') : `<tr><td colspan="7" style="text-align:center;padding:48px;color:var(--stone)">${currentOrders.length ? 'No orders found matching your filter criteria.' : 'No orders yet. Orders placed on the website will show up here.'}</td></tr>`}
                 </tbody>
               </table>
             </div>
@@ -1626,8 +1461,9 @@ function viewAdmin() {
                         <td>
                           <div style="display:flex;flex-direction:column;gap:6px">
                             <a class="btn-crm btn-crm-sm" href="${waLink}" target="_blank" rel="noopener">WhatsApp Client</a>
+                            ${a.status === 'Cancelled' ? `<button type="button" class="btn-crm btn-crm-sm btn-crm-danger crm-del-apt" data-aptid="${esc(a.id)}">Delete</button>` : `
                             <button type="button" class="btn-crm btn-crm-sm crm-toggle-apt" data-aptid="${esc(a.id)}">${a.status === 'Confirmed' ? 'Mark New' : 'Mark Confirmed'}</button>
-                            <button type="button" class="btn-crm btn-crm-sm btn-crm-danger crm-del-apt" data-aptid="${esc(a.id)}">Cancel</button>
+                            <button type="button" class="btn-crm btn-crm-sm btn-crm-danger crm-cancel-apt" data-aptid="${esc(a.id)}">Cancel</button>`}
                           </div>
                         </td>
                       </tr>`;
@@ -1653,7 +1489,7 @@ function viewAdmin() {
                   </tr>
                 </thead>
                 <tbody>
-                  ${currentSlips.map(s => {
+                  ${currentSlips.length ? currentSlips.map(s => {
                     const waNum = (s.phone || '').replace(/\D/g, '').slice(-10);
                     const waLink = `https://wa.me/91${waNum}?text=${encodeURIComponent(`Hi ${s.name || ''}, Saviaa Atelier here to confirm your custom measurements slip (${s.id}).`)}`;
                     return `
@@ -1683,7 +1519,7 @@ function viewAdmin() {
                           </div>
                         </td>
                       </tr>`;
-                  }).join('')}
+                  }).join('') : `<tr><td colspan="6" style="text-align:center;padding:48px;color:var(--stone)">No measurement slips yet.</td></tr>`}
                 </tbody>
               </table>
             </div>
@@ -1718,8 +1554,8 @@ function viewAdmin() {
                       </td>
                       <td><span class="cap" style="font-size:10px">${CATS[p.cat]}</span></td>
                       <td style="font-weight:500;font-variant-numeric:tabular-nums">${inr(p.price)}</td>
-                      <td style="font-size:12px;color:var(--stone)">Neck: ${esc(p.neck || p.back)} · Sleeve: ${esc(p.sleeve)}</td>
-                      <td style="font-size:12px">Hand-cut & stitched · 3–5 days</td>
+                      <td style="font-size:12px;color:var(--stone)">${esc([p.neck ? 'Neck: ' + p.neck : p.back && 'Back: ' + p.back, p.sleeve && 'Sleeve: ' + p.sleeve].filter(Boolean).join(' · '))}</td>
+                      <td style="font-size:12px">${esc(SITE.stitchingDays || 'Confirmed on the call')}</td>
                       <td><a class="btn-crm btn-crm-sm" href="/product/${p.id}">View in Store</a></td>
                     </tr>
                   `).join('')}
@@ -1759,138 +1595,50 @@ function viewAdmin() {
       };
     }
 
-    // Status change listener
-    page.querySelectorAll('.crm-status-change').forEach(sel => {
-      sel.onchange = () => {
-        const orderNo = sel.dataset.orderno;
-        const newStatus = sel.value;
-        const list = getOrders();
-        const ord = list.find(o => o.no === orderNo);
-        if (ord) {
-          ord.status = newStatus;
-          saveOrders(list);
-          toast(`Order ${orderNo} status updated to ${newStatus}`);
-          render();
-        }
-      };
-    });
-
-    // Delete order
-    page.querySelectorAll('.crm-del-order').forEach(btn => {
-      btn.onclick = () => {
-        const orderNo = btn.dataset.orderno;
-        if (confirm(`Are you sure you want to delete order ${orderNo}?`)) {
-          const list = getOrders().filter(o => o.no !== orderNo);
-          saveOrders(list);
-          toast(`Order ${orderNo} deleted`);
-          render();
-        }
-      };
-    });
-
-    // Toggle appointment status
-    page.querySelectorAll('.crm-toggle-apt').forEach(btn => {
-      btn.onclick = () => {
-        const aptId = btn.dataset.aptid;
-        const list = getAppointments();
-        const a = list.find(x => x.id === aptId);
-        if (a) {
-          a.status = a.status === 'Confirmed' ? 'New' : 'Confirmed';
-          saveAppointments(list);
-          toast(`Appointment ${aptId} marked as ${a.status}`);
-          render();
-        }
-      };
-    });
-
-    // Delete appointment
-    page.querySelectorAll('.crm-del-apt').forEach(btn => {
-      btn.onclick = () => {
-        const aptId = btn.dataset.aptid;
-        if (confirm(`Are you sure you want to cancel appointment ${aptId}?`)) {
-          const list = getAppointments().filter(x => x.id !== aptId);
-          saveAppointments(list);
-          toast(`Appointment ${aptId} cancelled`);
-          render();
-        }
-      };
-    });
-
-    // Toggle slip status
-    page.querySelectorAll('.crm-toggle-slip').forEach(btn => {
-      btn.onclick = () => {
-        const slipId = btn.dataset.slipid;
-        const list = getSlips();
-        const s = list.find(x => x.id === slipId);
-        if (s) {
-          s.status = s.status === 'Confirmed' ? 'New' : 'Confirmed';
-          saveSlips(list);
-          toast(`Slip ${slipId} marked as ${s.status}`);
-          render();
-        }
-      };
-    });
-
-    // Delete slip
-    page.querySelectorAll('.crm-del-slip').forEach(btn => {
-      btn.onclick = () => {
-        const slipId = btn.dataset.slipid;
-        if (confirm(`Are you sure you want to delete slip ${slipId}?`)) {
-          const list = getSlips().filter(x => x.id !== slipId);
-          saveSlips(list);
-          toast(`Slip ${slipId} deleted`);
-          render();
-        }
-      };
-    });
-
-    // Quick Order Simulation
-    const btnQuick = document.getElementById('btn-quick-order');
-    if (btnQuick) {
-      btnQuick.onclick = () => {
-        const custName = prompt('Enter customer name:', 'Lakshmi Prasanna');
-        if (!custName) return;
-        const custPhone = prompt('Enter 10-digit WhatsApp phone:', '9848123456');
-        if (!custPhone) return;
-        const newNo = 'SV' + Date.now().toString().slice(-6);
-        const newOrd = {
-          no: newNo,
-          name: custName.trim(),
-          phone: custPhone.trim(),
-          date: 'Just now',
-          items: [
-            { id: 'p1', qty: 1, opts: { colour: 'Wine', neck: 'Boat', sleeve: 'Elbow', back: 'Deep U', fabric: 'Raw silk', fit: 'My measurements', meas: 'Bust 36in, Waist 28in, Sleeve 11in' } }
-          ],
-          ship: 'vizag',
-          pay: 'UPI',
-          total: 3550,
-          note: 'Walk-in bespoke client',
-          status: 'Pattern Cutting'
-        };
-        const list = getOrders();
-        list.unshift(newOrd);
-        saveOrders(list);
-        toast(`Bespoke order ${newNo} created`);
-        render();
-      };
-    }
-
-    // Reset Data
-    const btnReset = document.getElementById('btn-reset-crm');
-    if (btnReset) {
-      btnReset.onclick = () => {
-        if (confirm('Reset to default atelier demo orders, appointments, and measurement slips?')) {
-          localStorage.removeItem('saviaa-orders');
-          localStorage.removeItem('saviaa-appointments');
-          localStorage.removeItem('saviaa-measurements');
-          toast('Atelier CRM reset to sample data');
-          render();
-        }
-      };
-    }
+    const on = (sel, ev, fn) => page.querySelectorAll(sel).forEach(el => el[ev] = () => fn(el));
+    on('.crm-status-change', 'onchange', el => change('PATCH', { type: 'orders', id: el.dataset.orderno, status: el.value }, `Order ${el.dataset.orderno} is now ${el.value}`));
+    on('.crm-del-order', 'onclick', el => { const id = el.dataset.orderno; if (confirm(`Delete order ${id} for good? To keep a record, set its status to Cancelled instead.`)) change('DELETE', { type: 'orders', id }, `Order ${id} deleted`); });
+    on('.crm-toggle-apt', 'onclick', el => { const id = el.dataset.aptid, status = currentAppointments.find(x => x.id === id).status === 'Confirmed' ? 'New' : 'Confirmed'; change('PATCH', { type: 'bookings', id, status }, `Booking ${id} marked as ${status}`); });
+    on('.crm-cancel-apt', 'onclick', el => { const id = el.dataset.aptid; if (confirm(`Cancel booking ${id}? Its time opens up for other customers. The customer is not told automatically.`)) change('PATCH', { type: 'bookings', id, status: 'Cancelled' }, `Booking ${id} cancelled`); });
+    on('.crm-del-apt', 'onclick', el => { const id = el.dataset.aptid; if (confirm(`Delete booking ${id} for good?`)) change('DELETE', { type: 'bookings', id }, `Booking ${id} deleted`); });
+    on('.crm-toggle-slip', 'onclick', el => { const id = el.dataset.slipid, status = currentSlips.find(x => x.id === id).status === 'Confirmed' ? 'New' : 'Confirmed'; change('PATCH', { type: 'slips', id, status }, `Slip ${id} marked as ${status}`); });
+    on('.crm-del-slip', 'onclick', el => { const id = el.dataset.slipid; if (confirm(`Delete slip ${id} for good?`)) change('DELETE', { type: 'slips', id }, `Slip ${id} deleted`); });
+    on('#btn-refresh-crm', 'onclick', async () => { await load(); toast('Up to date'); });
+    on('#btn-quick-order', 'onclick', walkIn);
   };
 
-  render();
+  // Adds an order taken at the shop or by phone.
+  const walkIn = () => {
+    const d = document.createElement('dialog'), keyed = withKey();
+    d.style.cssText = 'border:1px solid var(--line);padding:28px;width:min(440px,92vw);background:var(--bone);color:var(--ink)';
+    const fld = (id, label, attrs) => `<div class="fld"><label for="w-${id}">${label}</label><input id="w-${id}" ${attrs}></div>`;
+    d.innerHTML = `<form style="display:flex;flex-direction:column;gap:16px"><h2 style="margin:0;font-weight:400;font-size:22px">Add walk-in order</h2>
+      ${fld('name', 'Customer name', 'required minlength="2" autocomplete="off"')}${fld('phone', 'Mobile (WhatsApp)', 'required type="tel" inputmode="numeric" autocomplete="off" placeholder="10 digits"')}
+      <div class="fld"><label for="w-item">Blouse</label><select id="w-item" class="crm-select">${P.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></div>
+      ${fld('total', 'Agreed price (₹, optional)', 'type="number" min="0" step="1"')}${fld('note', 'Measurements or notes', 'autocomplete="off"')}
+      <div class="save-err" role="alert" hidden style="margin:0"></div>
+      <div style="display:flex;gap:10px"><button class="btn-k" type="submit">Save order</button><button class="btn-o" type="button" id="w-close">Close</button></div></form>`;
+    document.body.append(d);
+    const v = id => d.querySelector('#w-' + id), close = v('close');
+    close.onclick = () => d.close(); d.onclose = () => d.remove();
+    d.querySelector('form').onsubmit = async e => {
+      e.preventDefault();
+      const btn = d.querySelector('[type=submit]'), errBox = d.querySelector('.save-err'); btn.disabled = true; errBox.hidden = true;
+      try {
+        const { id } = await api('/api/admin', keyed({ name: v('name').value, phone: v('phone').value, items: [{ id: v('item').value, qty: 1, extra: 0, opts: {} }], ship: 'pickup', pay: 'Pay at atelier', total: v('total').value === '' ? null : +v('total').value, note: v('note').value }));
+        d.close(); toast(`Order ${id} saved`); load();
+      } catch (err) { btn.disabled = false; errBox.hidden = false; errBox.textContent = err.status && err.status < 500 ? err.message : 'The order was not saved. Please try again.'; }
+    };
+    d.showModal();
+  };
+
+  page.innerHTML = '<div class="done"><p class="note">Loading orders and bookings…</p></div>';
+  load();
+  // New orders and bookings appear by themselves within a minute, unless something is being typed or picked.
+  const timer = setInterval(() => {
+    if (document.body.dataset.view !== 'saviah') return clearInterval(timer);
+    if (!document.hidden && !document.querySelector('dialog[open]') && !page.contains(document.activeElement?.closest('input,select'))) load();
+  }, 60000);
 }
 
 /*/ADMIN*/
