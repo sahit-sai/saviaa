@@ -9,10 +9,6 @@
       "destination": "/book/index.html"
     },
     {
-      "source": "/appointments",
-      "destination": "/book/index.html"
-    },
-    {
       "source": "/:path(checkout|order/.*)",
       "destination": "/app.html"
     }
@@ -20,6 +16,229 @@
   "redirects": [
     {
       "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/appointments",
+      "destination": "/book",
+      "permanent": true
+    },
+    {
+      "source": "/atelier",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/customizer",
+      "destination": "/online-blouse-stitching",
+      "permanent": true
+    },
+    {
+      "source": "/lookbook",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/cart",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/journal",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/shop.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "cat",
+          "value": "bridal"
+        }
+      ],
+      "destination": "/shop/bridal",
+      "permanent": true
+    },
+    {
+      "source": "/shop.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "cat",
+          "value": "festive"
+        }
+      ],
+      "destination": "/shop/festive",
+      "permanent": true
+    },
+    {
+      "source": "/shop.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "cat",
+          "value": "party"
+        }
+      ],
+      "destination": "/shop/party",
+      "permanent": true
+    },
+    {
+      "source": "/shop.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "cat",
+          "value": "everyday"
+        }
+      ],
+      "destination": "/shop/everyday",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "temple-border-saree-set"
+        }
+      ],
+      "destination": "/shop/festive",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "banarasi-brocade-blouse"
+        }
+      ],
+      "destination": "/shop/festive",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "chanderi-gold-zari"
+        }
+      ],
+      "destination": "/shop/festive",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "sheer-organza-blouse"
+        }
+      ],
+      "destination": "/shop/party",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "cotton-silk-office-blouse"
+        }
+      ],
+      "destination": "/shop/everyday",
+      "permanent": true
+    },
+    {
+      "source": "/shop.html",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/collections.html",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/lookbook.html",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/wishlist.html",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/cart.html",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/bridal.html",
+      "destination": "/bridal-blouse-stitching",
+      "permanent": true
+    },
+    {
+      "source": "/bespoke.html",
+      "destination": "/blouse-stitching-vizag",
+      "permanent": true
+    },
+    {
+      "source": "/custom.html",
+      "destination": "/blouse-stitching-vizag",
+      "permanent": true
+    },
+    {
+      "source": "/customizer.html",
+      "destination": "/online-blouse-stitching",
+      "permanent": true
+    },
+    {
+      "source": "/appointments.html",
+      "destination": "/book",
+      "permanent": true
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/about.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/atelier.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/house.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/journal.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/stories.html",
       "destination": "/",
       "permanent": true
     }
