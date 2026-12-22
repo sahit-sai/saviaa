@@ -1175,7 +1175,7 @@ function viewBooking() {
     const dayName = i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : d.toLocaleDateString('en-IN', { weekday: 'short' });
     const dateStr = d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short' });
     const fullDate = d.toLocaleDateString('en-IN', { weekday: 'short', day: '2-digit', month: 'short' });
-    days.push({ dayName, dateStr, fullDate });
+    days.push({ dayName, dateStr, fullDate, sunday: d.getDay() === 0 });
   }
 
   const timeSlots = [
@@ -1231,7 +1231,7 @@ function viewBooking() {
             <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--stone);margin-bottom:12px;font-weight:500">3. Select Time Slot</div>
             <div style="display:flex;flex-direction:column;gap:14px">
               ${timeSlots.map(grp => `
-                <div>
+                <div${grp.label === 'Morning slots' ? ' data-morning' : ''}>
                   <div style="font-size:11px;color:var(--stone);margin-bottom:6px;letter-spacing:.1em;text-transform:uppercase">${grp.label}</div>
                   <div class="slots-grid">
                     ${grp.slots.map(t => `<button type="button" class="slot-btn" data-slot="${t}" aria-pressed="${t === st.slot}">${t}</button>`).join('')}
@@ -1267,7 +1267,6 @@ function viewBooking() {
           <div style="font-size:13px;border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:4px">
             <span style="font-weight:500">Shop hours</span>
             ${SITE.hours.split(', ').map(h => `<span style="color:var(--stone)">${esc(h)}</span>`).join('')}
-            <span style="color:var(--stone)">Sunday afternoon fittings by appointment</span>
             <span style="color:var(--stone)">Call <a href="tel:${esc(SITE.callTel)}">${esc(SITE.callDisplay)}</a></span>
           </div>
           <div style="border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:10px">
@@ -1295,6 +1294,7 @@ function viewBooking() {
     b.onclick = () => {
       st.date = b.dataset.date;
       page.querySelectorAll('.date-pill').forEach(x => x.setAttribute('aria-pressed', x === b));
+      syncSlots();
     };
   });
 
@@ -1304,6 +1304,14 @@ function viewBooking() {
       page.querySelectorAll('.slot-btn').forEach(x => x.setAttribute('aria-pressed', x === b));
     };
   });
+
+  // No Sunday mornings: hide those slots and move the selection to the first afternoon one.
+  function syncSlots() {
+    const morning = page.querySelector('[data-morning]');
+    morning.hidden = !!days.find(d => d.fullDate === st.date)?.sunday;
+    if (morning.hidden && morning.querySelector('[aria-pressed="true"]')) page.querySelector('div:not([data-morning]) > .slots-grid .slot-btn').click();
+  }
+  syncSlots();
 
   const form = document.getElementById('book-form');
   form.onsubmit = e => {
@@ -1891,7 +1899,7 @@ const FAQ = [
   { id: 'what', tags: ['faq', 'about', 'vizag'], q: 'What is Saviaa?',
     a: () => `Saviaa is a custom blouse stitching atelier and designer blouse boutique in Pendurthi, Visakhapatnam (Vizag), Andhra Pradesh. Every saree blouse is cut to the customer’s own measurements and finished by hand. You can visit the atelier, book a WhatsApp video consultation, or order online with delivery across India.` },
   { id: 'where', tags: ['faq', 'about', 'vizag'], q: 'Where is Saviaa located?',
-    a: () => `The address of the Saviaa atelier is ${addrLine()}. ${SITE.hours ? `The shop is open ${SITE.hours}. ` : ''}Fittings are by appointment, including Sunday afternoons. ${L('/book', 'Book a fitting')} or message us on WhatsApp${SITE.phoneDisplay ? ` at ${SITE.phoneDisplay}` : ''}.` },
+    a: () => `The address of the Saviaa atelier is ${addrLine()}. ${SITE.hours ? `The shop is open ${SITE.hours}. ` : ''}Fittings are by appointment. ${L('/book', 'Book a fitting')} or message us on WhatsApp${SITE.phoneDisplay ? ` at ${SITE.phoneDisplay}` : ''}.` },
   { id: 'cost', tags: ['faq', 'vizag', 'online'], q: 'How much does blouse stitching cost at Saviaa?',
     a: () => `Blouses in the Saviaa shop currently range from ${span()} with stitching included. Everyday cotton blouses start at ${inrPlain(priceSpan('everyday')?.[0] || 0)}, and heavy zari bridal blouses cost more. Consultations at the atelier are free.` },
   { id: 'time', tags: ['faq', 'vizag', 'bridal', 'online'], q: 'How long does blouse stitching take?',
