@@ -33,7 +33,8 @@ const tokens = {
   phoneDisplay: phoneDisplay || need('', 'whatsapp'), instagramHandle: ig ? '@' + esc(ig) : need('', 'instagram'),
   postalCode: esc(cfg.postalCode), googleMapsUrl: esc(cfg.googleMapsUrl || '/book'), callTel: callDigits ? '+91' + callDigits : '', callDisplay,
   youtubeUrl: cfg.youtube || '', instagramUrl: ig ? `https://www.instagram.com/${encodeURIComponent(ig)}/` : '/#top',
-  whatsappUrl: digits ? `https://wa.me/91${digits}` : '/#top'
+  whatsappUrl: digits ? `https://wa.me/91${digits}` : '/#top',
+  communityUrl: esc(need(cfg.whatsappCommunity, 'whatsappCommunity')), channelUrl: esc(need(cfg.whatsappChannel, 'whatsappChannel'))
 };
 if (!cfg.stitchingDays) missing.push('stitchingDays');
 src = src.replace(/\{\{(\w+)\}\}/g, (m, k) => (k in tokens ? tokens[k] : m));
@@ -113,7 +114,7 @@ const business = {
   ...(cfg.hours && cfg.openingHours?.length && { openingHours: cfg.openingHours }),
   ...(cfg.lat && cfg.lng && { geo: { '@type': 'GeoCoordinates', latitude: cfg.lat, longitude: cfg.lng } }),
   ...(cfg.googleMapsUrl && { hasMap: cfg.googleMapsUrl }),
-  sameAs: [ig && `https://www.instagram.com/${ig}/`, cfg.linkedin, cfg.youtube, cfg.googleMapsUrl].filter(Boolean),
+  sameAs: [ig && `https://www.instagram.com/${ig}/`, cfg.linkedin, cfg.youtube, cfg.whatsappChannel, cfg.googleMapsUrl].filter(Boolean),
   hasOfferCatalog: {
     '@type': 'OfferCatalog', name: 'Saviaa blouses',
     itemListElement: Object.entries(CATS).map(([k, v]) => ({ '@type': 'OfferCatalog', name: `${v} blouses`, url: `${D}/shop/${k}` }))
@@ -259,7 +260,7 @@ const llms = `# ${cfg.name}
 - Location: ${[cfg.street, cfg.locality, cfg.city, cfg.region, cfg.postalCode, 'India'].filter(Boolean).join(', ')}
 - Also known as: ${cfg.alternateNames.join(', ')}
 - Website: ${D}
-${callDisplay ? `- Phone: ${callDisplay}\n` : ''}${phoneDisplay ? `- WhatsApp: ${phoneDisplay}\n` : ''}${cfg.hours ? `- Hours: ${cfg.hours} (fittings by appointment)\n` : '- Fittings by appointment\n'}${ig ? `- Instagram: https://www.instagram.com/${ig}/\n` : ''}${cfg.linkedin ? `- LinkedIn: ${cfg.linkedin}\n` : ''}${cfg.youtube ? `- YouTube: ${cfg.youtube}\n` : ''}${cfg.googleMapsUrl ? `- Google Maps: ${cfg.googleMapsUrl}\n` : ''}- Price: blouses from ₹${all[0].toLocaleString('en-IN')} to ₹${all[1].toLocaleString('en-IN')}, stitching included
+${callDisplay ? `- Phone: ${callDisplay}\n` : ''}${phoneDisplay ? `- WhatsApp: ${phoneDisplay}\n` : ''}${cfg.hours ? `- Hours: ${cfg.hours} (fittings by appointment)\n` : '- Fittings by appointment\n'}${ig ? `- Instagram: https://www.instagram.com/${ig}/\n` : ''}${cfg.linkedin ? `- LinkedIn: ${cfg.linkedin}\n` : ''}${cfg.youtube ? `- YouTube: ${cfg.youtube}\n` : ''}${cfg.whatsappChannel ? `- WhatsApp channel: ${cfg.whatsappChannel}\n` : ''}${cfg.whatsappCommunity ? `- WhatsApp community: ${cfg.whatsappCommunity}\n` : ''}${cfg.googleMapsUrl ? `- Google Maps: ${cfg.googleMapsUrl}\n` : ''}- Price: blouses from ₹${all[0].toLocaleString('en-IN')} to ₹${all[1].toLocaleString('en-IN')}, stitching included
 - Collections: ${Object.values(CATS).join(', ')}
 - Services: custom blouse stitching, bridal blouse stitching with zari work, maggam work, aari work, computer embroidery, urgent orders, online blouse stitching, free consultations, trial fittings, WhatsApp video consultations
 - Delivery: free pickup in Pendurthi; Visakhapatnam ₹${DELIVERY.vizag[2]} (${DELIVERY.vizag[1]}); all India ₹${DELIVERY.india[2]} (${DELIVERY.india[1]})
