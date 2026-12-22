@@ -1314,11 +1314,13 @@ function viewBooking() {
     };
   });
 
-  // No Sunday mornings: hide those slots and move the selection to the first afternoon one.
+  // Sundays are open 3 pm to 8 pm: hide earlier slots and move the selection to the first open one.
   function syncSlots() {
     const morning = page.querySelector('[data-morning]');
-    morning.hidden = !!days.find(d => d.fullDate === st.date)?.sunday;
-    if (morning.hidden && morning.querySelector('[aria-pressed="true"]')) page.querySelector('div:not([data-morning]) > .slots-grid .slot-btn').click();
+    const sunday = !!days.find(d => d.fullDate === st.date)?.sunday;
+    const early = page.querySelector('.slot-btn[data-slot="02:30 PM"]');
+    morning.hidden = early.hidden = sunday;
+    if (sunday && (early.getAttribute('aria-pressed') === 'true' || morning.querySelector('[aria-pressed="true"]'))) page.querySelector('.slot-btn[data-slot="03:45 PM"]').click();
   }
   syncSlots();
 
@@ -1934,7 +1936,7 @@ const FAQ = [
   { id: 'near', tags: ['faq', 'pendurthi', 'vizag'], q: 'Is there a blouse tailor near Sujatha Nagar, Chinnamushidiwada or Vepagunta?',
     a: () => `Yes. The Saviaa shop is near Ramalayam in Rampuram, Pendurthi, about 2 km from Chinnamushidiwada, 3 km from Sujatha Nagar and 4 km from Vepagunta in a straight line. ${L('/ladies-tailor-pendurthi', 'See how to visit')}.` },
   { id: 'sunday', tags: ['faq', 'pendurthi'], q: 'Are you open on Sunday?',
-    a: () => 'We do fittings on Sunday afternoons by appointment. We are not available on Sunday mornings.' },
+    a: () => 'Yes, from 3 pm to 8 pm on Sundays. We are closed on Sunday mornings. Book a fitting before you come, so we can keep time for you.' },
   { id: 'price', tags: ['pendurthi', 'maggam'], q: 'How do I get a price for my blouse?',
     a: () => `The price depends on the design, the fabric and how much handwork it needs. Send a photo of what you want on WhatsApp${SITE.phoneDisplay ? ` to ${SITE.phoneDisplay}` : ''} and we’ll tell you the price before we start.` },
   { id: 'maggamtime', tags: ['maggam'], q: 'How long does a maggam work blouse take?',
@@ -1956,11 +1958,11 @@ const PAGES = {
   'ladies-tailor-pendurthi': {
     crumb: 'Ladies tailor in Pendurthi', h1: 'Ladies tailor in Pendurthi', biz: true,
     title: 'Ladies Tailor in Pendurthi, Vizag · Saree Blouses · Saviaa',
-    desc: () => 'Saviaa stitches saree blouses to your measurements near Ramalayam, Rampuram, Pendurthi. Open Monday to Saturday, 9 am to 8 pm, and Sunday afternoons by appointment.',
+    desc: () => 'Saviaa stitches saree blouses to your measurements near Ramalayam, Rampuram, Pendurthi. Open Monday to Saturday, 9 am to 8 pm, and Sunday, 3 pm to 8 pm.',
     lede: () => `Saviaa is a ladies tailor and blouse boutique near Ramalayam in Rampuram, Pendurthi. We stitch saree blouses to your own measurements, usually in ${SITE.stitchingDays || 'about 7 days'}.`,
     cta: ['/book', 'Book a fitting'], faq: 'pendurthi', service: 'Ladies tailoring and blouse stitching',
     sections: () => [
-      ['Visit the shop', `<ul><li><strong>Address:</strong> ${addrLine()}</li><li><strong>Monday to Saturday:</strong> 9 am to 8 pm</li><li><strong>Sunday:</strong> afternoon fittings by appointment</li>${SITE.callDisplay ? `<li><strong>Call:</strong> <a href="tel:${SITE.callTel}">${SITE.callDisplay}</a></li>` : ''}${SITE.phoneDisplay ? `<li><strong>WhatsApp:</strong> <a href="https://wa.me/91${SITE.whatsapp}" target="_blank" rel="noopener">${SITE.phoneDisplay}</a></li>` : ''}<li><a href="${SITE.googleMapsUrl}" target="_blank" rel="noopener">Get directions on Google Maps</a></li></ul>`],
+      ['Visit the shop', `<ul><li><strong>Address:</strong> ${addrLine()}</li><li><strong>Monday to Saturday:</strong> 9 am to 8 pm</li><li><strong>Sunday:</strong> 3 pm to 8 pm</li>${SITE.callDisplay ? `<li><strong>Call:</strong> <a href="tel:${SITE.callTel}">${SITE.callDisplay}</a></li>` : ''}${SITE.phoneDisplay ? `<li><strong>WhatsApp:</strong> <a href="https://wa.me/91${SITE.whatsapp}" target="_blank" rel="noopener">${SITE.phoneDisplay}</a></li>` : ''}<li><a href="${SITE.googleMapsUrl}" target="_blank" rel="noopener">Get directions on Google Maps</a></li></ul>`],
       ['What we stitch', `<p>Blouses for weddings, festivals, parties and everyday wear. Bring your own saree or blouse piece, and choose the neckline, sleeves and back with us. We also do ${L('/maggam-work-blouse-vizag', 'maggam work, aari work and computer embroidery')} in the same shop. For weddings, see ${L('/bridal-blouse-stitching', 'bridal blouse stitching')}.</p>`],
       ['Who stitches your blouse', '<p>Devi Pothala stitches the blouses at Saviaa and has 8 years of experience.</p>'],
       ['Your first visit', `<ol><li>${L('/book', 'Book a time online')}, or message us on WhatsApp.</li><li>Bring your saree or blouse piece, and the innerwear you plan to wear with it.</li><li>We take your measurements and settle the design with you.</li><li>We confirm your date before we start stitching.</li><li>You come back for a trial fitting, and we adjust the blouse before finishing it.</li></ol>`],
