@@ -15,7 +15,7 @@ let src = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const D = cfg.domain.replace(/\/$/, '');
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const strip = s => String(s).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
-const IMG = (id, w = 1200) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`;
+const IMG = (id, w = 1200) => id[0] === '/' ? `${D}${id}.jpg` : `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`;
 
 // ---------- business details -> page placeholders + window SITE
 const digits = String(cfg.whatsapp || cfg.phone || '').replace(/\D/g, '').slice(-10);
@@ -128,7 +128,7 @@ const pages = [
     schema: [
       { '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.desc, image: p.imgs.map(i => IMG(i)),
         sku: p.id, category: `${CATS[p.cat]} blouses`, brand: { '@type': 'Brand', name: cfg.name },
-        additionalProperty: [{ '@type': 'PropertyValue', name: 'Neckline', value: p.neck }, { '@type': 'PropertyValue', name: 'Sleeve', value: p.sleeve }],
+        additionalProperty: [['Neckline', p.neck], ['Back', p.back], ['Sleeve', p.sleeve]].filter(([, v]) => v).map(([name, value]) => ({ '@type': 'PropertyValue', name, value })),
         offers: { '@type': 'Offer', priceCurrency: 'INR', price: p.price, availability: 'https://schema.org/MadeToOrder', itemCondition: 'https://schema.org/NewCondition',
           url: `${D}/product/${p.id}`, seller: { '@id': BIZ },
           shippingDetails: { '@type': 'OfferShippingDetails', shippingRate: { '@type': 'MonetaryAmount', value: DELIVERY.india[2], currency: 'INR' },
@@ -180,6 +180,7 @@ function build(pg, html) {
     .replace('<!--HEAD-->', head(pg));
 }
 fs.rmSync(out, { recursive: true, force: true });
+fs.cpSync(path.join(root, 'images'), path.join(out, 'images'), { recursive: true });
 const seen = new Set();
 for (const pg of pages) {
   let html;
