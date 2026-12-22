@@ -33,9 +33,9 @@ test('API', { skip }, async t => {
     const r = await Promise.all([call('bookings', 'POST', b), call('bookings', 'POST', b)]);
     assert.equal(r[0].id, r[1].id); assert.match(r[0].id, /^BK-\d{6}$/);
   });
-  await t.test('Sunday morning, past and made-up times are refused', async () => {
+  await t.test('Sunday before 3 pm, past and made-up times are refused', async () => {
     const sunday = fittingDays().find(d => new Date(d.date).getUTCDay() === 0).date;
-    for (const s of [{ date: sunday, slot: '10:30 AM' }, { date: '2020-01-01', slot: '02:30 PM' }, { date: sunday, slot: '03:00 AM' }]) assert.equal((await call('bookings', 'POST', booking(s))).status, 409);
+    for (const s of [{ date: sunday, slot: '10:30 AM' }, { date: sunday, slot: '02:30 PM' }, { date: '2020-01-01', slot: '02:30 PM' }, { date: sunday, slot: '03:00 AM' }]) assert.equal((await call('bookings', 'POST', booking(s))).status, 409);
   });
   await t.test('one phone number holds at most 3 fittings', async () => {
     const slots = await freeSlots(), p = phone(), got = [];

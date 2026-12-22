@@ -12,9 +12,9 @@ test('slot times are Vizag time', () => {
 test('days start from today in Vizag, not UTC', () => {
   assert.equal(fittingDays([], Date.parse('2026-12-22T19:00:00Z'))[0].date, '2026-12-23');
 });
-test('no Sunday mornings', () => {
+test('Sundays start at 3 pm', () => {
   const sunday = at('2026-12-27', Date.parse('2026-12-22T00:00:00Z'));
-  assert.deepEqual(sunday.groups.map(g => g.label), ['Afternoon slots', 'Evening slots']);
+  assert.deepEqual(open(sunday), ['03:45 PM', '04:45 PM', '05:30 PM', '06:30 PM', '07:15 PM']);
   assert.equal(at('2026-12-26', Date.parse('2026-12-22T00:00:00Z')).groups.length, 3);
 });
 test('past and taken times are closed', () => {
