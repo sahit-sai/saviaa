@@ -3,12 +3,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/build.mjs"
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.mjs"
   },
   "devDependencies": {
     "jsdom": "25.0.1"
   },
   "dependencies": {
-    "@vercel/functions": "^3.12.2"
+    "@vercel/functions": "^3.12.2",
+    "pg": "^8.23.1"
   }
 }

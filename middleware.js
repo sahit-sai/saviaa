@@ -8,42 +8,12 @@
 //   ADMIN_SECRET    a long random string used to sign the login cookie
 // Changing ADMIN_PASSWORD or ADMIN_SECRET logs out every device.
 import { next, rewrite } from '@vercel/functions';
+import { COOKIE, DAYS, isConfigured, isLoggedIn, makeToken, same } from './lib/admin-auth.js';
 
 export const config = { matcher: ['/saviah', '/saviah/:path*', '/_saviah', '/_saviah/:path*'] };
 
-const COOKIE = 'sv_admin';
-const DAYS = 7;
-const enc = new TextEncoder();
-
-const b64url = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-async function hmac(key, msg) {
-  const k = await crypto.subtle.importKey('raw', enc.encode(key), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
-  return b64url(await crypto.subtle.sign('HMAC', k, enc.encode(msg)));
-}
-// Compare two strings without leaking how much of them matched.
-async function same(a, b) {
-  const [x, y] = await Promise.all([hmac('cmp', String(a)), hmac('cmp', String(b))]);
-  let d = x.length ^ y.length;
-  for (let i = 0; i < x.length; i++) d |= x.charCodeAt(i) ^ y.charCodeAt(i);
-  return d === 0;
-}
-const signingKey = env => env.ADMIN_SECRET + '|' + env.ADMIN_PASSWORD;
-
-async function makeToken(env) {
-  const exp = Date.now() + DAYS * 864e5;
-  return `${exp}.${await hmac(signingKey(env), 'saviah:' + exp)}`;
-}
-async function validToken(env, token) {
-  const [exp, sig] = String(token || '').split('.');
-  if (!exp || !sig || !(Number(exp) > Date.now())) return false;
-  return same(sig, await hmac(signingKey(env), 'saviah:' + exp));
-}
-function readCookie(req, name) {
-  const m = (req.headers.get('cookie') || '').match(new RegExp('(?:^|;\\s*)' + name + '=([^;]+)'));
-  return m ? decodeURIComponent(m[1]) : '';
-}
-
-const PRIVATE = { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'no-referrer', 'X-Frame-Options': 'DENY' };
+// Not 'no-referrer': with that, browsers send "Origin: null" and the login check below refuses everyone.
+const PRIVATE = { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'same-origin', 'X-Frame-Options': 'DENY' };
 const html = (body, status = 200, extra = {}) =>
   new Response(body, { status, headers: { 'Content-Type': 'text/html; charset=utf-8', ...PRIVATE, ...extra } });
 const redirect = (to, cookie) =>
@@ -78,10 +48,10 @@ export default async function middleware(request) {
   const path = url.pathname.replace(/\/+$/, '') || '/';
 
   // Fail closed: without credentials configured, nobody gets in.
-  if (!env.ADMIN_USER || !env.ADMIN_PASSWORD || !env.ADMIN_SECRET) {
+  if (!isConfigured(env)) {
     return html('<p style="font-family:sans-serif;padding:40px">Admin login is not set up yet. Add ADMIN_USER, ADMIN_PASSWORD and ADMIN_SECRET in Vercel, then redeploy.</p>', 503);
   }
-  const loggedIn = await validToken(env, readCookie(request, COOKIE));
+  const loggedIn = await isLoggedIn(request, env);
   const secure = url.protocol === 'https:' ? '; Secure' : '';
 
   // The built admin file is only reachable through /saviah.
