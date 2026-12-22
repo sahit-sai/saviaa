@@ -6,7 +6,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
 import { JSDOM, VirtualConsole } from 'jsdom';
+import { mergeCatalogue } from '../lib/catalogue.js';
+import { closeDb, query, T } from '../lib/db.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'dist');
@@ -15,7 +18,7 @@ let src = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const D = cfg.domain.replace(/\/$/, '');
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const strip = s => String(s).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
-const IMG = (id, w = 1200) => id[0] === '/' ? `${D}${id}.jpg` : `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`;
+const IMG = (id, w = 1200) => id.startsWith('/photos/') ? `${D}${id}-900.jpg` : id[0] === '/' ? `${D}${id}.jpg` : `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`;
 
 // ---------- business details -> page placeholders + window SITE
 const digits = String(cfg.whatsapp || cfg.phone || '').replace(/\D/g, '').slice(-10);
@@ -39,6 +42,27 @@ src = src.replace(/\/\*SITE\*\/[\s\S]*?\/\*\/SITE\*\//, JSON.stringify(pub));
 const schedule = fs.readFileSync(path.join(root, 'lib/schedule.js'), 'utf8').replace(/^export /gm, '');
 src = src.replace('/*SCHEDULE*//*/SCHEDULE*/', () => schedule);
 if (!src.includes('function fittingDays')) throw new Error('Fitting times were not added to the page');
+
+// ---------- products: the list in index.html, plus what was changed in the admin panel.
+// If the database can't be read the build stops, and the current site stays live as it is.
+const builtAt = Date.now();
+const listed = src.match(/^const P = (\[[\s\S]*?^\]);/m);
+let catalogue = vm.runInNewContext(listed[1]);
+if (process.env.DATABASE_URL || process.env.POSTGRES_URL) {
+  catalogue = mergeCatalogue(catalogue, await query(`select id, data, hidden from ${T.products} order by created_at desc`));
+  await closeDb();
+  if (!catalogue.length) throw new Error('Every product is hidden, so the shop would be empty');
+  src = src.replace(listed[0], () => `const P = ${JSON.stringify(catalogue).replace(/</g, '\\u003c')};`);
+}
+const isAi = p => p.ai ?? !!p.design, shownId = new Set(catalogue.map(p => p.id));
+// Homepage: the four new pieces follow the catalogue, and links to hidden products go to the shop.
+const front = [...catalogue.filter(p => /^p\d{6}$/.test(p.id)), ...['p4', 'p1', 'p12', 'p9'].map(id => catalogue.find(p => p.id === id)).filter(Boolean), ...catalogue];
+const pieces = [...new Set(front)].slice(0, 4);
+const photo = id => id.startsWith('/photos/') ? `${id}-900.jpg` : id[0] === '/' ? `${id}-900.webp` : IMG(id, 600);
+src = src.replace(/(<div class="grid4">)[\s\S]*?(\n  <\/div>\n<\/section>)/, (m, a, b) => a + pieces.map(p => `
+    <a href="/product/${p.id}"><div class="ph"><img loading="lazy" decoding="async" src="${esc(photo(p.imgs[0]))}" alt="${esc(p.name)}"></div><div class="t"><span>${esc(p.name)}</span><span data-price="${p.id}"></span></div></a>`).join('') + b)
+  .replace('Our own designs. These images were made with AI.', () => pieces.every(isAi) ? 'Our own designs. These images were made with AI.' : pieces.some(isAi) ? 'Our own designs. Some of these images were made with AI.' : 'Our own designs.')
+  .replace(/href="\/product\/(p\d+)"/g, (m, id) => (shownId.has(id) ? m : 'href="/shop"'));
 
 // ---------- admin code is kept out of every customer page. It is built into its own
 // file (dist/_saviah/index.html) that middleware.js serves only after login.
@@ -210,7 +234,8 @@ fs.mkdirSync(path.join(out, '_saviah'), { recursive: true });
 fs.writeFileSync(path.join(out, '_saviah', 'index.html'), adminSrc
   .replace(/<title>[\s\S]*?<\/title>/, '<title>Atelier Operations CRM · Saviaa</title>')
   .replace('<meta name="robots" content="index,follow">', '<meta name="robots" content="noindex,nofollow">')
-  .replace(/<link rel="canonical"[^>]*>\n?/, '').replace('<!--HEAD-->', ''));
+  .replace(/<link rel="canonical"[^>]*>\n?/, '').replace('/*BUILT*/0/*/BUILT*/', builtAt).replace('<!--HEAD-->', '<link rel="manifest" href="/alerts.webmanifest">'));
+fs.cpSync(path.join(root, 'static'), out, { recursive: true });
 
 // ---------- logo
 const logo = src.match(/<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="136 82 646 111"[\s\S]*?<\/svg>/);

@@ -6,6 +6,10 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/photos/:file",
+      "destination": "/api/photo?file=:file"
+    },
+    {
       "source": "/booking",
       "destination": "/book/index.html"
     },
