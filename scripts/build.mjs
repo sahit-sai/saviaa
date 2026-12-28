@@ -108,7 +108,7 @@ const business = {
   url: D + '/', logo: D + '/logo.svg', image: IMG('1610030469983-98e550d6193c'),
   address, priceRange: cfg.priceRange, currenciesAccepted: 'INR', paymentAccepted: 'UPI',
   areaServed: [{ '@type': 'City', name: 'Visakhapatnam' }, ...AREAS.map(a => ({ '@type': 'Place', name: `${a}, Visakhapatnam` })), { '@type': 'Country', name: 'India' }],
-  knowsAbout: ['Blouse stitching', 'Saree blouse design', 'Bridal blouses', 'Zari work', 'Maggam work', 'Aari work', 'Computer embroidery', 'Custom tailoring', 'Blouse measurements'],
+  knowsAbout: ['Blouse stitching', 'Saree blouse design', 'Bridal blouses', 'Zari work', 'Maggam work', 'Aari work', 'Computer embroidery', 'Lehenga stitching', 'Half saree stitching', 'Saree fall and pico', 'Kuchu', 'Alterations', 'Custom tailoring', 'Blouse measurements'],
   ...(callDigits && { telephone: '+91' + callDigits }),
   ...(digits && { contactPoint: { '@type': 'ContactPoint', telephone: '+91' + digits, contactType: 'customer service', availableLanguage: ['English', 'Telugu', 'Hindi'] } }),
   ...(cfg.hours && cfg.openingHours?.length && { openingHours: cfg.openingHours }),
@@ -262,7 +262,7 @@ const llms = `# ${cfg.name}
 - Website: ${D}
 ${callDisplay ? `- Phone: ${callDisplay}\n` : ''}${phoneDisplay ? `- WhatsApp: ${phoneDisplay}\n` : ''}${cfg.hours ? `- Hours: ${cfg.hours} (fittings by appointment)\n` : '- Fittings by appointment\n'}${ig ? `- Instagram: https://www.instagram.com/${ig}/\n` : ''}${cfg.linkedin ? `- LinkedIn: ${cfg.linkedin}\n` : ''}${cfg.youtube ? `- YouTube: ${cfg.youtube}\n` : ''}${cfg.whatsappChannel ? `- WhatsApp channel: ${cfg.whatsappChannel}\n` : ''}${cfg.whatsappCommunity ? `- WhatsApp community: ${cfg.whatsappCommunity}\n` : ''}${cfg.googleMapsUrl ? `- Google Maps: ${cfg.googleMapsUrl}\n` : ''}- Price: blouses from ₹${all[0].toLocaleString('en-IN')} to ₹${all[1].toLocaleString('en-IN')}, stitching included
 - Collections: ${Object.values(CATS).join(', ')}
-- Services: custom blouse stitching, bridal blouse stitching with zari work, maggam work, aari work, computer embroidery, urgent orders, online blouse stitching, free consultations, trial fittings, WhatsApp video consultations
+- Services: custom blouse stitching, bridal blouse stitching with zari work, maggam work, aari work, computer embroidery, lehenga and half saree stitching, children’s frocks and birthday outfits, saree fall, pico and kuchu, alterations, urgent orders, online blouse stitching, free consultations, trial fittings, WhatsApp video consultations
 - Delivery: free pickup in Pendurthi; Visakhapatnam ₹${DELIVERY.vizag[2]} (${DELIVERY.vizag[1]}); all India ₹${DELIVERY.india[2]} (${DELIVERY.india[1]})
 - Payment: UPI (Google Pay, PhonePe, Paytm)
 - Nearby areas, all within about 5 km of the shop: ${AREAS.join(', ')}

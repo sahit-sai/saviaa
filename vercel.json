@@ -246,6 +246,31 @@
       "source": "/stories.html",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/ready-made.html",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/customization-studio.html",
+      "destination": "/online-blouse-stitching",
+      "permanent": true
+    },
+    {
+      "source": "/custom-blouses.html",
+      "destination": "/blouse-stitching-vizag",
+      "permanent": true
+    },
+    {
+      "source": "/blog.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/images/blouses/:name([a-z0-9-]+)",
+      "destination": "/images/blouses/:name.jpg",
+      "permanent": true
     }
   ],
   "headers": [
